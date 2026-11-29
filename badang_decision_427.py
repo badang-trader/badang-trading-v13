@@ -389,7 +389,14 @@ def pullback_wave_candidates(turns, bars, tf):
         if any(((b[3] if sign>0 else b[2])-origin)*sign<=0 or ((b[2] if sign>0 else b[3])-extreme)*sign>0 for b in later):continue
         ratio=abs(extreme-current)/leg
         levels=[{'ratio':q,'price':extreme-sign*leg*q} for q in (.236,.382,.5,.618,.786) if (extreme-sign*leg*q-origin)*sign>0]
+        impulse=[b for b in bars if piv[-2]['time']<b[0]<=piv[-1]['time']]
+        correction=[b for b in bars if b[0]>piv[-1]['time']]
+        impulse_mean=sum(b[5] for b in impulse)/len(impulse) if impulse else None
+        correction_mean=sum(b[5] for b in correction)/len(correction) if correction else None
+        volume_ratio=correction_mean/impulse_mean if impulse_mean and correction_mean is not None else None
         out.append({'wave':wave,'direction':'UP' if sign>0 else 'DOWN','status':'HYPOTHESIS',
+                    'volume_context':{'ratio':volume_ratio,'impulse_bars':len(impulse),
+                                      'correction_bars':len(correction),'used_in_score':False},
                     'timeframe':tf,'retrace_ratio':ratio,'structural_invalidation':origin,
                     'pivot_prices':p,'known_at_ms':piv[-1]['confirmed_at']+FRAME_MS[tf],
                     'retracement_levels':levels,'used_in_score':False})
