@@ -273,6 +273,7 @@ def confirmation_review(zone, side, rows, touched_index):
     maxima={'candle':15,'volume':0,'retest':0,'structure':0,'momentum':0}
     if span>0 and body>0 and wick>=span*.35 and outside:
         components['candle']=15
+    avg=None
     if len(rows)>=21:
         avg=sum(x[5] for x in rows[-21:-1])/20
         if avg>0:
@@ -320,6 +321,11 @@ def confirmation_review(zone, side, rows, touched_index):
             'confirmation_divergence_evidence': {'matches': matches, 'conflicts': conflicts,
                 'points': components['divergence'], 'status': ('INSUFFICIENT_HISTORY' if len(rows)<40 else
                     'CONFLICT' if matches and conflicts else 'AWARDED' if matches else 'NO_MATCH')},
+            'confirmation_volume_evidence':{'relative_volume_20':b[5]/avg if avg and avg>0 else None,
+                'close_location':(b[4]-b[3])/span if span>0 else None,
+                'directional_body':body,'closed_outside_zone':outside,
+                'points':components['volume'],'source':'CLOSED_CANDLE_OHLCV',
+                'is_trade_side_flow':False},
             'confirmation_version':CONFIRMATION_VERSION,
             'state':'TOUCHED','touch_time':observed[0][0],'evaluated_at':b[0],
             'target_times':targets,'unverified':['OI/CVD'],
