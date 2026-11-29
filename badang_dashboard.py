@@ -24,7 +24,7 @@ HTML = r'''<!doctype html>
 <section class="panel"><div class="toolbar"><label>분석 모드 <select id="mode"><option value="scalp">단타 (15m·30m·1H)</option><option value="swing">스윙 (1H·4H·1D)</option></select></label><button class="primary" id="load">분석 새로고침</button><button id="next" disabled>다음 종목</button></div>
 <form class="search" id="search"><label>코인 이름 또는 거래쌍<input id="symbol" type="search" enterkeyhint="search" autocapitalize="characters" spellcheck="false" placeholder="예: BTC, ETHUSDT" required maxlength="29" autocomplete="off"></label><button id="search-button" type="submit">종목 조회</button></form>
 <div id="status" class="muted sub" role="status">분석을 시작하려면 종목을 조회하거나 새로고침을 눌러줘.</div><div id="updated" class="muted sub" style="margin-top:5px"></div></section>
-<div class="meta" style="justify-content:space-between;margin:22px 0 12px"><h2>종목별 분석</h2><div class="muted sub" id="range">한 종목씩 조회</div></div><div class="cards" id="cards"><div class="panel empty muted">데이터를 불러오지 않았어.</div></div>
+<div class="meta" style="justify-content:space-between;margin:22px 0 12px"><h2>종목별 분석</h2><div class="muted sub" id="range">한 종목씩 조회</div></div><div id="top-targets"></div><div class="cards" id="cards"><div class="panel empty muted">데이터를 불러오지 않았어.</div></div>
 <div id="research"></div>
 <p class="muted sub" style="margin-top:24px">OI는 현재 계약 수량이며 변화율이 아닙니다. 별도의 최근 체결 조회는 일부 표본을 제공하며 연속 CVD는 미검증입니다. VWAP은 봉 기반 근삿값입니다. 모든 판단은 연구용이며 투자 수익을 보장하지 않습니다.</p>
 </main><script>
@@ -151,7 +151,7 @@ function renderResearch(item){
   const labels={DOWN:'지지',UP:'저항'};
   const zones=(path.paths||[]).flatMap(({direction,zones})=>(zones||[]).map(zone=>{
     const summary=labels[direction]+' '+fmt(zone.low,8)+'~'+fmt(zone.high,8)
-      +' · 반전 근거 '+fmt(zone.expected_score,0)+'점'
+      +' · 반전 근거 '+fmt(zone.expected_score*100/60,0)+'/100점'
       +' · 이탈 기준 '+fmt(zone.invalidation,8)
       +' · 반전 참고 목표 '+fmt(zone.near_reversal_target,8);
     const details=zoneScoreText(zone).map(line=>'<p class="sub muted zone-score">'+esc(line)+'</p>');
@@ -160,8 +160,20 @@ function renderResearch(item){
   return `<section class="panel research"><h2>${esc(item.symbol)} · 파동과 반전 구간</h2>
     <details><summary>시간봉별 엘리엇 파동 후보</summary>
     <p class="sub muted">확정봉에서 가능한 파동 해석을 보여줘요.</p>${frames.join('')||'<p>파동 자료 없음</p>'}</details>
-    <details><summary>지지·저항과 반전 근거</summary><p class="sub muted">반전 근거 점수는 현재 구간의 근거 합계예요. 구간 도달 후 반전 확인은 별도예요.</p>
+    <details><summary>지지·저항과 반전 근거</summary><p class="sub muted">반전 근거 점수는 100점 기준 기술적 강도예요. 구간 도달 후 반전 확인은 별도예요.</p>
     ${zones.length?'<ul>'+zones.join('')+'</ul>':'<p>반전 구간 자료 없음</p>'}</details></section>`;
+}
+function topTargets(item){
+  const paths=item.reversal_path_514?.paths||[];
+  const groups=paths.map(({direction,zones})=>{
+    const label=direction==='DOWN'?'지지 후 상승 목표':'저항 후 하락 목표';
+    return '<h3>'+label+'</h3>'+(zones||[]).map((z,i)=>{
+      const score=Number.isFinite(z.expected_score)?Math.round(z.expected_score*100/60)+'/100점':'미평가';
+      const targets=(z.target_ladder||[]).map(t=>'<div class="metric"><strong>'+esc(t.rank)+'차 목표 '+fmt(t.price,8)+'</strong><div class="sub">도달 참고 강도 '+fmt(t.strength_score,0)+'/100점</div></div>').join('');
+      return '<div class="metric" style="margin:8px 0"><strong>'+(i+1)+'차 '+(direction==='DOWN'?'지지':'저항')+' '+fmt(z.low,8)+'~'+fmt(z.high,8)+'</strong><p>예상 반전 강도 '+score+'</p><div class="grid">'+(targets||'목표 근거 부족')+'</div><p class="sub">이탈 기준 '+fmt(z.invalidation,8)+'</p></div>';
+    }).join('');
+  }).join('');
+  return '<section class="panel research"><h2>'+esc(item.symbol)+' · 주요 목표가와 반전 강도</h2><p class="sub muted">100점 기준 기술적 강도 · 목표 점수는 ATR 거리 기반 임시 지표이며 실제 확률이 아닙니다.</p>'+(groups||'반전 구간 자료 없음')+'</section>';
 }
 function render(x){
   const side=x.technical_side;
@@ -200,7 +212,7 @@ async function load(next=false,symbol=''){
   symbolInput.disabled=true;
   searchButton.disabled=true;
   const at=next?nextOffset:0;
-  $('research').replaceChildren();
+  $('research').replaceChildren();$('top-targets').replaceChildren();
   $('status').textContent='거래소 데이터를 조회 중이야. 종목당 여러 API 요청으로 시간이 걸릴 수 있어…';
   const ctl=new AbortController();
   const timer=setTimeout(()=>ctl.abort(),110000);
@@ -219,6 +231,7 @@ async function load(next=false,symbol=''){
     $('long').textContent=rows.filter(x=>x.technical_side==='LONG').length;
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
     $('cards').innerHTML=rows.length?rows.map(render).join(''):'<div class="panel empty muted">이 종목에는 80점 이상 롱·숏 후보가 없습니다.</div>';
+    $('top-targets').innerHTML=analyzed.map(topTargets).join('');
     $('research').innerHTML=analyzed.map(renderResearch).join('');
     $('range').textContent=symbol?'개별 종목 '+symbol:'전체 '+fmt(data.total,0)+'종목 중 '+Math.min(at+1,data.total)+'번째';
     const errors=Array.isArray(data.errors)?data.errors:[];
