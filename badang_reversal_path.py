@@ -245,15 +245,16 @@ def confirmation_review(zone, side, rows, touched_index):
             components['momentum']=10
     maxima['divergence']=0
     components['divergence']=0
+    matches, conflicts = [], []
     if len(rows)>=40:
         current_divergences = reversal_divergences(rows)
         matches=[d for d in current_divergences
                  if d['type']=='REGULAR' and d['side']==side
                  and d['pivot_time']>=observed[0][0]
                  and lo<=d['price']<=hi]
-        conflicting = any(d['type'] == 'REGULAR' and d['side'] != side
-                          and d['pivot_time'] >= observed[0][0] for d in current_divergences)
-        if matches and not conflicting:
+        conflicts = [d for d in current_divergences if d['type'] == 'REGULAR' and d['side'] != side
+                     and d['pivot_time'] >= observed[0][0]]
+        if matches and not conflicts:
             # Two oscillators on the same price pivot count as one event.
             components['divergence'] = 15
         maxima['divergence'] = 15
@@ -269,6 +270,9 @@ def confirmation_review(zone, side, rows, touched_index):
         targets[key]=next((x[0] for x in observed[1:] if p is not None and (x[2]>=p if sign>0 else x[3]<=p)),None)
     return {'confirmation_score':sum(components.values()),'confirmation_score_ceiling':sum(maxima.values()),
             'confirmation_components':components,'confirmation_maxima':maxima,
+            'confirmation_divergence_evidence': {'matches': matches, 'conflicts': conflicts,
+                'points': components['divergence'], 'status': ('INSUFFICIENT_HISTORY' if len(rows)<40 else
+                    'CONFLICT' if matches and conflicts else 'AWARDED' if matches else 'NO_MATCH')},
             'confirmation_version':CONFIRMATION_VERSION,
             'state':'TOUCHED','touch_time':observed[0][0],'evaluated_at':b[0],
             'target_times':targets,'unverified':['OI/CVD'],
