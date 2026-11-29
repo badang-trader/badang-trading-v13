@@ -370,6 +370,32 @@ def annotate_lower_wave_geometry(structures, frame_data, now_ms):
             shape['lower_pivot_evidence'] = evidence
 
 
+def pullback_wave_candidates(turns, bars, tf):
+    """Causal conventional wave 2/4 hypotheses; never a confirmed count."""
+    if not bars:return []
+    current=bars[-1][4]
+    out=[]
+    for count,wave in ((2,2),(4,4)):
+        if len(turns)<count:continue
+        piv=turns[-count:]
+        p=[t['price'] for t in piv]
+        sign=1 if p[1]>p[0] else -1
+        if count==4 and ((p[2]-p[0])*sign<=0 or (p[3]-p[1])*sign<=0):continue
+        origin=p[0] if wave==2 else p[1]
+        extreme=p[-1]
+        leg=abs(p[-1]-p[-2])
+        if leg<=0 or (extreme-current)*sign<=0 or (current-origin)*sign<=0:continue
+        later=[b for b in bars if b[0]>piv[-1]['time']]
+        if any(((b[3] if sign>0 else b[2])-origin)*sign<=0 or ((b[2] if sign>0 else b[3])-extreme)*sign>0 for b in later):continue
+        ratio=abs(extreme-current)/leg
+        levels=[{'ratio':q,'price':extreme-sign*leg*q} for q in (.236,.382,.5,.618,.786) if (extreme-sign*leg*q-origin)*sign>0]
+        out.append({'wave':wave,'direction':'UP' if sign>0 else 'DOWN','status':'HYPOTHESIS',
+                    'timeframe':tf,'retrace_ratio':ratio,'structural_invalidation':origin,
+                    'pivot_prices':p,'known_at_ms':piv[-1]['confirmed_at']+FRAME_MS[tf],
+                    'retracement_levels':levels,'used_in_score':False})
+    return out
+
+
 def structure_review(raw,tf,now_ms=None):
     bars,reason=closed_bars(raw,tf,now_ms)
     if bars is None:return {'status':'UNAVAILABLE','reason':reason}
@@ -434,6 +460,7 @@ def structure_review(raw,tf,now_ms=None):
             'last_closed_price':current,'atr14':round(atr,8),
             'support_levels':supports[:3], 'resistance_levels':resistances[:3],
             'swing_count':len(turns),'wave':wave,
+            'pullback_wave_candidates':pullback_wave_candidates(turns,recent,tf),
             'historical_wave_shapes':historical_wave_shapes(turns,tf)+complex_correction_geometry(confirmed_turns(bars[-160:]),tf),
             'note':'완료봉에서 확인된 과거 스윙 레벨. 향후 지지·저항을 보장하지 않음'}
 
