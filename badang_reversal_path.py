@@ -196,6 +196,20 @@ def reversal_path(item, frame_data, mode, now_ms):
             targets=sorted(set(opposite),reverse=side=='UP')
             z['near_reversal_target']=targets[0] if targets else None
             z['major_reversal_target']=next((p for p in targets[1:] if abs(p-targets[0])>=atr),None) if targets else None
+            # Ordered observed pivot targets; no invented extension when evidence is absent.
+            ladder=[]
+            for p in targets:
+                if ladder and abs(p-ladder[-1]['price'])<atr:
+                    continue
+                distance=abs(p-z['center'])/atr
+                # Uncalibrated distance-adjusted technical strength, not probability.
+                strength=round(100*z['expected_score']/60/(1+distance/4))
+                ladder.append({'rank':len(ladder)+1,'price':p,
+                               'strength_score':max(0,min(100,strength)),
+                               'distance_atr':round(distance,2),
+                               'probability':None,'basis':'OBSERVED_PIVOT_DISTANCE_HEURISTIC'})
+                if len(ladder)==3: break
+            z['target_ladder']=ladder
             z['reversal_target']=z['near_reversal_target']
             z['reversal_change_pct']=(z['reversal_target']/z['center']-1)*100 if z['reversal_target'] is not None else None
         out['paths'].append({'direction':side,'zones':zones})
