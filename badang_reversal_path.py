@@ -61,11 +61,13 @@ def reversal_path(item, frame_data, mode, now_ms):
     fibs = []
     wave_targets = []
     all_turns = []
+    historical_targets = []
     role_flips = []
     for tf, rows in valid.items():
         turns = confirmed_turns(rows[-160:])
         for t in turns:
             p=t['price']
+            historical_targets.append((p,t['kind'],tf))
             later = rows[-160:][t['i']+1:]
             # A broken level is not an intact support/resistance. Role reversal
             # requires separate retest evidence, not merely a historical pivot.
@@ -207,6 +209,13 @@ def reversal_path(item, frame_data, mode, now_ms):
         for i,z in enumerate(zones):
             if i+1<len(zones): z['next_target']=zones[i+1]['center']
             opposite=[p for p,kind in all_turns if (kind=='H' and p>z['high']+tol if side=='DOWN' else kind=='L' and p<z['low']-tol)]
+            # For deeper swing supports, intermediate historical opposing pivots
+            # can be encountered before price returns to the current market.
+            target_sources={}
+            for p,kind,tf in historical_targets:
+                if (kind=='H' and p>z['high']+tol if side=='DOWN' else kind=='L' and p<z['low']-tol):
+                    target_sources.setdefault(p,set()).add(tf)
+            if mode=='swing': opposite.extend(target_sources)
             targets=sorted(set(opposite),reverse=side=='UP')
             z['near_reversal_target']=targets[0] if targets else None
             z['major_reversal_target']=next((p for p in targets[1:] if abs(p-targets[0])>=atr),None) if targets else None
@@ -221,7 +230,8 @@ def reversal_path(item, frame_data, mode, now_ms):
                 ladder.append({'rank':len(ladder)+1,'price':p,
                                'strength_score':max(0,min(100,strength)),
                                'distance_atr':round(distance,2),
-                               'probability':None,'basis':'OBSERVED_PIVOT_DISTANCE_HEURISTIC'})
+                               'probability':None,'source_frames':sorted(target_sources.get(p,set())),
+                               'basis':'OBSERVED_PIVOT_DISTANCE_HEURISTIC'})
                 if len(ladder)==3: break
             z['target_ladder']=ladder
             z['reversal_target']=z['near_reversal_target']
