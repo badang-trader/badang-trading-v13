@@ -169,7 +169,7 @@ function topTargets(item){
     const label=direction==='DOWN'?'지지 후 상승 목표':'저항 후 하락 목표';
     return '<h3>'+label+'</h3>'+(zones||[]).map((z,i)=>{
       const score=Number.isFinite(z.expected_score)?Math.round(z.expected_score*100/60)+'/100점':'미평가';
-      const targets=(z.target_ladder||[]).map(t=>'<div class="metric"><strong>'+esc(t.rank)+'차 목표 '+fmt(t.price,8)+'</strong><div class="sub">도달 참고 강도 '+fmt(t.strength_score,0)+'/100점</div></div>').join('');
+      const targets=(z.target_ladder||[]).map(t=>'<div class="metric"><strong>'+esc(t.rank)+'차 목표 '+fmt(t.price,8)+'</strong><div class="sub">도달 참고 강도 '+fmt(t.strength_score,0)+'/100점</div><div class="sub">'+esc((t.source_frames||[]).join(' · ')||'확정 피벗')+' 고점·저점 근거</div></div>').join('');
       return '<div class="metric" style="margin:8px 0"><strong>'+(i+1)+'차 '+(direction==='DOWN'?'지지':'저항')+' '+fmt(z.low,8)+'~'+fmt(z.high,8)+'</strong><p>예상 반전 강도 '+score+'</p><div class="grid">'+(targets||'목표 근거 부족')+'</div><p class="sub">이탈 기준 '+fmt(z.invalidation,8)+'</p></div>';
     }).join('');
   }).join('');
