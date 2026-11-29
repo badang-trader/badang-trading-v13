@@ -311,13 +311,16 @@ def lower_pivot_evidence(shape, parent_step, bars, timeframe):
     result = {'timeframe': timeframe, 'status': 'INSUFFICIENT_COVERAGE'}
     if not opens or opens[0] > times[0] or opens[-1] + step < times[-1] + parent_step:
         return result
-    end = bisect_left(opens, shape['known_at_ms'])
+    # Only lower candles whose close was observable at parent confirmation.
+    end = bisect_left(opens, shape['known_at_ms'] - step + 1)
+    if end == 0 or opens[end-1] + step < times[-1] + parent_step:
+        return result
     matched = []
     for index, (stamp, price) in enumerate(zip(times, prices)):
         is_high = price > prices[1] if index == 0 else price > prices[index-1]
         price_column = 2 if is_high else 3
         first = bisect_left(opens, stamp)
-        last = bisect_left(opens, stamp + parent_step)
+        last = min(end, bisect_left(opens, stamp + parent_step))
         matches = [bar[0] for bar in bars[first:last]
                    if math.isclose(bar[price_column], price, rel_tol=1e-10, abs_tol=1e-10)]
         if len(matches) != 1:
