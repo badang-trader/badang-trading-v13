@@ -124,7 +124,7 @@ assert(waveReport.includes('5m 구간별 스윙 3 / 미확인 / 5'),'lower-frame
 assert(waveReport.includes('일부 스윙 수 미확인'),'incomplete ABC evidence shown as verified');
 assert(waveReport.includes('지지·저항 구조 20점')&&waveReport.includes('캔들 반응 10점'),'score breakdown missing');
 assert(waveReport.includes('점수 보류')&&!waveReport.includes('다이버전스 0점'),'conflicting evidence presentation wrong');
-assert(waveReport.includes('반전 근거 30점'),'stateless reversal score missing');
+assert(waveReport.includes('반전 근거 50/100점'),'stateless reversal score missing');
 const matching=[{timeframe:'15m',indicator:'RSI'}];
 const opposite=[{timeframe:'15m',indicator:'MACD'}];
 const applied=zoneScoreText({components:{divergence:10},
