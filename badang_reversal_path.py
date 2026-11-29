@@ -329,6 +329,7 @@ def confirmation_review(zone, side, rows, touched_index):
                 'points': components['divergence'], 'status': ('INSUFFICIENT_HISTORY' if len(rows)<40 else
                     'CONFLICT' if matches and conflicts else 'AWARDED' if matches else 'NO_MATCH')},
             'confirmation_obv_evidence':obv_context,
+            'confirmation_obv_divergences':[d for d in obv_divergences(rows) if d['pivot_time']>=observed[0][0] and lo<=d['price']<=hi and d['side']==side],
             'confirmation_volume_evidence':{'relative_volume_20':b[5]/avg if avg and avg>0 else None,
                 'close_location':(b[4]-b[3])/span if span>0 else None,
                 'directional_body':body,'closed_outside_zone':outside,
@@ -424,6 +425,34 @@ def track_reversals(conn, symbol, mode, path, frame_data, now_ms):
                     cur.execute("INSERT INTO badang_reversal_forecast_514(id,symbol,mode,tf,reference_ms,direction,forecast) VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",(fid,symbol,mode,tf,rows[-1][0],side,Json(payload)))
                     tracked.append({'id':fid,'forecast':payload,'direction':side,'latest':{'state':'BEFORE_TOUCH','confirmation_score':None}})
     return {'status':'SAVED','tracking_mode':'ON_SCAN','tracked':tracked}
+
+def obv_divergences(rows):
+    """Confirmed price pivots versus signed candle volume; score neutral."""
+    if len(rows)<40:return []
+    values=[0.0]
+    for x,y in zip(rows,rows[1:]):
+        values.append(values[-1]+(1 if y[4]>x[4] else -1 if y[4]<x[4] else 0)*y[5])
+    turns=confirmed_turns(rows)
+    out=[]
+    for kind in ('L','H'):
+        pivots=[t for t in turns if t['kind']==kind]
+        if len(pivots)<2:continue
+        a,b=pivots[-2:]
+        sign=1 if kind=='L' else -1
+        if len(rows)-1-(b['i']+3)>17 or not 5<=b['i']-a['i']<=65:continue
+        if any((x[3 if sign>0 else 2]-b['price'])*sign<0 for x in rows[b['i']+1:]):continue
+        dp=(b['price']-a['price'])*sign
+        if abs(dp)/a['price']<.0012:continue
+        volume=sum(x[5] for x in rows[a['i']+1:b['i']+1])
+        if volume<=0:continue
+        di=(values[b['i']]-values[a['i']])*sign/volume
+        if abs(di)<.1:continue
+        typ='REGULAR' if dp<0 and di>0 else 'HIDDEN' if dp>0 and di<0 else None
+        if typ:out.append({'indicator':'OBV','type':typ,'side':'DOWN' if sign>0 else 'UP',
+                           'price':b['price'],'pivot_time':b['time'],'confirmed_at':b['confirmed_at'],
+                           'normalized_change':di,'used_in_score':False})
+    return out
+
 
 def reversal_divergences(rows):
     """Regular and hidden divergence on confirmed price pivots, using causal indicators."""
