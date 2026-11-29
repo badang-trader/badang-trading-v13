@@ -394,7 +394,18 @@ def pullback_wave_candidates(turns, bars, tf):
         impulse_mean=sum(b[5] for b in impulse)/len(impulse) if impulse else None
         correction_mean=sum(b[5] for b in correction)/len(correction) if correction else None
         volume_ratio=correction_mean/impulse_mean if impulse_mean and correction_mean is not None else None
+        recent_prior=bars[-21:-1]
+        prior_mean=sum(b[5] for b in recent_prior)/len(recent_prior) if len(recent_prior)==20 else None
+        latest=bars[-1]
+        span=latest[2]-latest[3]
+        close_location=(latest[4]-latest[3])/span if span>0 else None
+        relative_volume=latest[5]/prior_mean if prior_mean else None
+        reaction_context={'relative_volume_20':relative_volume,'close_location':close_location,
+                          'directional_body':(latest[4]-latest[1])*sign,
+                          'source':'CLOSED_CANDLE_OHLCV','is_trade_side_flow':False,
+                          'used_in_score':False}
         out.append({'wave':wave,'direction':'UP' if sign>0 else 'DOWN','status':'HYPOTHESIS',
+                    'reaction_context':reaction_context,
                     'volume_context':{'ratio':volume_ratio,'impulse_bars':len(impulse),
                                       'correction_bars':len(correction),'used_in_score':False},
                     'timeframe':tf,'retrace_ratio':ratio,'structural_invalidation':origin,
