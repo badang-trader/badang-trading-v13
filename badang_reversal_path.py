@@ -47,6 +47,15 @@ def reversal_path(item, frame_data, mode, now_ms):
     out['missing_frames'] = [tf for tf in frames if tf not in valid]
     out['status'] = 'AVAILABLE'
     tol = atr * .25
+    # Swing response zones must be separated at the higher-frame volatility scale.
+    swing_gap = atr
+    if mode == 'swing' and '4H' in valid:
+        rr=valid['4H']
+        tr4=[max(rr[i][2]-rr[i][3],abs(rr[i][2]-rr[i-1][4]),abs(rr[i][3]-rr[i-1][4])) for i in range(1,len(rr))]
+        if len(tr4)>=14:
+            swing_gap=sum(tr4[:14])/14
+            for v in tr4[14:]: swing_gap=(13*swing_gap+v)/14
+    out['zone_min_gap']=swing_gap if mode=='swing' else None
     points = {'DOWN':[], 'UP':[]}
     ema_levels = []
     fibs = []
@@ -130,11 +139,16 @@ def reversal_path(item, frame_data, mode, now_ms):
                 groups[-1].append((p,tf))
             else: groups.append([(p,tf)])
         zones=[]
-        for group in groups[:3]:
+        for group in groups:
+            if len(zones)>=3: break
             vals=[p for p,_ in group]; center=sum(vals)/len(vals)
             lo=max(price*1e-9,min(vals)-tol/2); hi=max(vals)+tol/2
             if side=='DOWN': hi=min(hi,price)
             else: lo=max(lo,price)
+            if mode=='swing' and zones:
+                previous=zones[-1]
+                gap=previous['low']-hi if side=='DOWN' else lo-previous['high']
+                if gap<swing_gap: continue
             tfs=sorted(set(tf for _,tf in group))
             components={'structure':min(20,8+6*(len(tfs)-1)), 'wave':0,'fibonacci':0,'ema':0,'volume':0,'divergence':0,'candle':0}
             reasons=['확정 스윙 지지·저항: '+', '.join(tfs)]
@@ -199,7 +213,7 @@ def reversal_path(item, frame_data, mode, now_ms):
             # Ordered observed pivot targets; no invented extension when evidence is absent.
             ladder=[]
             for p in targets:
-                if ladder and abs(p-ladder[-1]['price'])<atr:
+                if ladder and abs(p-ladder[-1]['price'])<(swing_gap if mode=='swing' else atr):
                     continue
                 distance=abs(p-z['center'])/atr
                 # Uncalibrated distance-adjusted technical strength, not probability.
