@@ -165,6 +165,8 @@ function renderResearch(item){
 }
 function topTargets(item){
   const paths=item.reversal_path_514?.paths||[];
+  const obv=item.reversal_path_514?.obv_divergence_reference||[];
+  const obvText=obv.map(d=>esc(d.timeframe)+' · '+(d.side==='DOWN'?'상승':'하락')+' '+(d.type==='HIDDEN'?'히든':'일반')+' · '+fmt(d.price,8)).join(' / ');
   const groups=paths.map(({direction,zones})=>{
     const label=direction==='DOWN'?'지지 후 상승 목표':'저항 후 하락 목표';
     return '<h3>'+label+'</h3>'+(zones||[]).map((z,i)=>{
@@ -173,7 +175,7 @@ function topTargets(item){
       return '<div class="metric" style="margin:8px 0"><strong>'+(i+1)+'차 '+(direction==='DOWN'?'지지':'저항')+' '+fmt(z.low,8)+'~'+fmt(z.high,8)+'</strong><p>예상 반전 강도 '+score+'</p><div class="grid">'+(targets||'목표 근거 부족')+'</div><p class="sub">이탈 기준 '+fmt(z.invalidation,8)+'</p></div>';
     }).join('');
   }).join('');
-  return '<section class="panel research"><h2>'+esc(item.symbol)+' · 주요 목표가와 반전 강도</h2><p class="sub muted">100점 기준 기술적 강도 · 목표 점수는 ATR 거리 기반 임시 지표이며 실제 확률이 아닙니다.</p>'+(groups||'반전 구간 자료 없음')+'</section>';
+  return '<section class="panel research"><h2>'+esc(item.symbol)+' · 주요 목표가와 반전 강도</h2><p class="sub muted">100점 기준 기술적 강도 · 목표 점수는 ATR 거리 기반 임시 지표이며 실제 확률이 아닙니다.</p>'+'<p class="sub">OBV 다이버전스 (참고·점수 미반영): '+(obvText||'확정 근거 없음')+'</p>'+(groups||'반전 구간 자료 없음')+'</section>';
 }
 function render(x){
   const side=x.technical_side;
