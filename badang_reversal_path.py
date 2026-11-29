@@ -202,7 +202,7 @@ def reversal_path(item, frame_data, mode, now_ms):
                               'status':'HELD_CONFLICT' if conflicts else 'APPLIED' if matches else 'NO_MATCH',
                               'points':components['divergence'], 'matches':matches, 'conflicts':conflicts,
                           },
-                          'unverified':['구간 도달 후 반전 캔들','다이버전스','거래량·OI·CVD'],
+                          'unverified':['구간 도달 후 반전 캔들','다이버전스','거래량 반전 확인'],
                           'probability':None,'change_pct':(center/price-1)*100,
                           'invalidation':lo if side=='DOWN' else hi,
                           'reversal_target':None,'next_target':None})
@@ -328,7 +328,8 @@ def confirmation_review(zone, side, rows, touched_index):
                 'is_trade_side_flow':False},
             'confirmation_version':CONFIRMATION_VERSION,
             'state':'TOUCHED','touch_time':observed[0][0],'evaluated_at':b[0],
-            'target_times':targets,'unverified':['OI/CVD'],
+            'target_times':targets,'unverified':[],
+            'flow_policy':{'oi':'OPTIONAL_REFERENCE','cvd':'NOT_REQUIRED','used_in_score':False},
             'score_is_probability':False}
 
 
