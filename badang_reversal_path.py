@@ -265,6 +265,13 @@ def confirmation_review(zone, side, rows, touched_index):
         if (b[3]<=zone['invalidation'] if sign>0 else b[2]>=zone['invalidation']):
             return {'confirmation_score':None,'state':'INVALIDATED','invalidated_at':b[0]}
     b=observed[-1]
+    # OBV is signed by close direction, not actual aggressor-side flow.
+    obv_delta=sum((1 if y[4]>x[4] else -1 if y[4]<x[4] else 0)*y[5]
+                  for x,y in zip(observed,observed[1:]))
+    obv_volume=sum(y[5] for y in observed[1:])
+    obv_context={'normalized_change':obv_delta/obv_volume if obv_volume>0 else None,
+                 'bars':len(observed)-1,'direction_aligned':obv_delta*sign>0 if obv_volume>0 else None,
+                 'source':'CLOSED_CANDLE_OBV','is_trade_side_flow':False,'used_in_score':False}
     span=b[2]-b[3]
     body=(b[4]-b[1])*sign
     wick=min(b[1],b[4])-b[3] if sign>0 else b[2]-max(b[1],b[4])
@@ -321,6 +328,7 @@ def confirmation_review(zone, side, rows, touched_index):
             'confirmation_divergence_evidence': {'matches': matches, 'conflicts': conflicts,
                 'points': components['divergence'], 'status': ('INSUFFICIENT_HISTORY' if len(rows)<40 else
                     'CONFLICT' if matches and conflicts else 'AWARDED' if matches else 'NO_MATCH')},
+            'confirmation_obv_evidence':obv_context,
             'confirmation_volume_evidence':{'relative_volume_20':b[5]/avg if avg and avg>0 else None,
                 'close_location':(b[4]-b[3])/span if span>0 else None,
                 'directional_body':body,'closed_outside_zone':outside,
