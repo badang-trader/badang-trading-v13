@@ -120,6 +120,9 @@ def reversal_path(item, frame_data, mode, now_ms):
                 wave_targets.append((p,w['direction'],tf))
     divergences=[dict(d, timeframe=tf, observable_close_ms=d['confirmed_at'] + FRAME_MS[tf])
                  for tf, rows in valid.items() for d in reversal_divergences(rows)]
+    out['obv_divergence_reference']=[dict(d,timeframe=tf,observable_close_ms=d['confirmed_at']+FRAME_MS[tf])
+                                     for tf,rows in valid.items() for d in obv_divergences(rows)]
+    out['obv_reference_status']='REFERENCE_ONLY'
     # Historical reactions are evidence available before the forecast.
     reactions = []
     for tf, rows in valid.items():
