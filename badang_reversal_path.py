@@ -224,12 +224,13 @@ def reversal_path(item, frame_data, mode, now_ms):
             for p in targets:
                 if ladder and abs(p-ladder[-1]['price'])<(swing_gap if mode=='swing' else atr):
                     continue
-                distance=abs(p-z['center'])/atr
+                distance=abs(p-z['center'])/(swing_gap if mode=='swing' else atr)
                 # Uncalibrated distance-adjusted technical strength, not probability.
                 strength=round(100*z['expected_score']/60/(1+distance/4))
                 ladder.append({'rank':len(ladder)+1,'price':p,
                                'strength_score':max(0,min(100,strength)),
                                'distance_atr':round(distance,2),
+                               'distance_atr_timeframe':'4H' if mode=='swing' and '4H' in valid else base,
                                'probability':None,'source_frames':sorted(target_sources.get(p,set())),
                                'basis':'OBSERVED_PIVOT_DISTANCE_HEURISTIC'})
                 if len(ladder)==3: break
