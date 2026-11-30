@@ -123,6 +123,19 @@ def reversal_path(item, frame_data, mode, now_ms):
     out['obv_divergence_reference']=[dict(d,timeframe=tf,observable_close_ms=d['confirmed_at']+FRAME_MS[tf])
                                      for tf,rows in valid.items() for d in obv_divergences(rows)]
     out['obv_reference_status']='REFERENCE_ONLY'
+    # Never merge different timeframes, pivot timestamps or divergence types.
+    joint={}
+    for d in divergences+out['obv_divergence_reference']:
+        key=(d['timeframe'],d['pivot_time'],d['side'],d['type'])
+        joint.setdefault(key,[]).append(d)
+    out['joint_divergence_reference']=[
+        {'timeframe':tf,'pivot_time':stamp,'side':side,'type':typ,
+         'price':ds[0]['price'],'indicators':sorted({d['indicator'] for d in ds}),
+         'observable_close_ms':max(d['observable_close_ms'] for d in ds),
+         'used_in_score':False}
+        for (tf,stamp,side,typ),ds in joint.items()
+        if len({d['indicator'] for d in ds})>=2]
+
     # Historical reactions are evidence available before the forecast.
     reactions = []
     for tf, rows in valid.items():
