@@ -316,6 +316,15 @@ def confirmation_review(zone, side, rows, touched_index):
             # Two oscillators on the same price pivot count as one event.
             components['divergence'] = 15
         maxima['divergence'] = 15
+    obv_matches=[d for d in obv_divergences(rows) if d['pivot_time']>=observed[0][0]
+                 and lo<=d['price']<=hi and d['side']==side]
+    # Count distinct indicators only when they refer to the same confirmed pivot.
+    joint={}
+    for d in matches+obv_matches:
+        if d['type']=='REGULAR':
+            joint.setdefault(d['pivot_time'],set()).add(d['indicator'])
+    joint_evidence=[{'pivot_time':t,'indicators':sorted(names),'used_in_score':False}
+                    for t,names in sorted(joint.items()) if len(names)>=2]
     # Candle and volume can describe the same rejection event.
     if components['candle'] and components['volume']:
         components['volume']=0
@@ -332,7 +341,9 @@ def confirmation_review(zone, side, rows, touched_index):
                 'points': components['divergence'], 'status': ('INSUFFICIENT_HISTORY' if len(rows)<40 else
                     'CONFLICT' if matches and conflicts else 'AWARDED' if matches else 'NO_MATCH')},
             'confirmation_obv_evidence':obv_context,
-            'confirmation_obv_divergences':[d for d in obv_divergences(rows) if d['pivot_time']>=observed[0][0] and lo<=d['price']<=hi and d['side']==side],
+            'confirmation_obv_divergences':obv_matches,
+            'confirmation_joint_divergence_evidence':joint_evidence,
+            'confirmation_joint_conflict':bool(conflicts),
             'confirmation_volume_evidence':{'relative_volume_20':b[5]/avg if avg and avg>0 else None,
                 'close_location':(b[4]-b[3])/span if span>0 else None,
                 'directional_body':body,'closed_outside_zone':outside,
