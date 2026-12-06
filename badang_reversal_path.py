@@ -263,7 +263,10 @@ def reversal_path(item, frame_data, mode, now_ms):
                     prev=nearby[-1]
                     gap=prev['low']-hi if side=='DOWN' else lo-prev['high']
                     if gap < atr*.5: continue
-                nearby.append({'center':p,'low':lo,'high':hi,'timeframe':'1H','invalidation':lo if side=='DOWN' else hi,'source':'CONFIRMED_STRUCTURE','used_in_score':False,
+                matches_near=[d for d in divergences if d['type']=='REGULAR' and d['side']==side and lo<=d['price']<=hi]
+                frames_near={d['timeframe'] for d in matches_near}
+                conflicts_near=[d for d in divergences if d['type']=='REGULAR' and d['side']!=side and d['timeframe'] in frames_near]
+                nearby.append({'divergence_reference':{'status':'CONFLICT' if conflicts_near else 'MATCH' if matches_near else 'NO_MATCH','matches':matches_near,'conflicts':conflicts_near,'used_in_score':False},'center':p,'low':lo,'high':hi,'timeframe':'1H','invalidation':lo if side=='DOWN' else hi,'source':'CONFIRMED_STRUCTURE','used_in_score':False,
                                'evidence': {'structure_frames': sorted({tf for v,tf in points[side] if lo<=v<=hi}),
                                             'ema_frames': sorted({tf for v,tf in ema_levels if lo<=v<=hi}),
                                             'fibonacci_frames': sorted({tf for v,d,tf in fibs if d==side and lo<=v<=hi}),
