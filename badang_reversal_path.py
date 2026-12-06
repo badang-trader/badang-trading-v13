@@ -350,6 +350,8 @@ def reversal_path(item, frame_data, mode, now_ms):
             score=sum(components.values())
             zones.append({'low':lo,'high':hi,'center':center,'expected_score':score,
                           'confirmation_score':None,'expected_score_ceiling':ceiling,'components':components,'reasons':reasons,
+                          'strength_score_100':max(0,min(100,round(score*100/60))),
+                          'strength_score_max':100,'strength_score_is_probability':False,
                           'divergence_evidence':{
                               'status':'HELD_CONFLICT' if conflicts else 'APPLIED' if matches else 'NO_MATCH',
                               'points':components['divergence'], 'matches':matches, 'conflicts':conflicts,
