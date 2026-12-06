@@ -92,6 +92,25 @@ def reversal_path(item, frame_data, mode, now_ms):
             'evaluated_close_ms':b[0]+FRAME_MS[tf],
             'candle_context':out['candle_context_reference'].get(tf),
             'used_in_score':False,'is_probability':False}
+    # Descriptive breakout evidence, frozen at the evaluated closed candle.
+    def breakout_evidence(series, i, level, sign):
+        past=series[:i+1]
+        tr=[max(b[2]-b[3],abs(b[2]-a[4]),abs(b[3]-a[4])) for a,b in zip(past,past[1:])]
+        av=sum(tr[:14])/14 if len(tr)>=14 else None
+        if av is not None:
+            for v in tr[14:]: av=(13*av+v)/14
+        trace=ema([b[4] for b in past],20)
+        slope=sign*(trace[-1]-trace[-6]) if len(trace)>=25 else None
+        avg=sum(b[5] for b in past[-21:-1])/20 if len(past)>=21 else None
+        return {'width_atr':sign*(past[-1][4]-level)/av if av and av>0 else None,
+                'relative_volume_20':past[-1][5]/avg if avg and avg>0 else None,
+                'ema20_slope_aligned':slope>0 if slope is not None else None,
+                'used_in_score':False,'status':'REFERENCE_ONLY','is_probability':False}
+    for tf, series in valid.items():
+        ctx=out['breakout_context_reference'].get(tf)
+        if ctx and ctx['status'] in ('UP_CLOSE_BREAK','DOWN_CLOSE_BREAK'):
+            sign=1 if ctx['status']=='UP_CLOSE_BREAK' else -1
+            ctx['breakout_evidence']=breakout_evidence(series,len(series)-1,ctx['prior_high'] if sign>0 else ctx['prior_low'],sign)
     # Freeze the original breakout boundary; do not move it with subsequent candles.
     for tf, series in valid.items():
         ctx=out['breakout_context_reference'].get(tf)
@@ -121,7 +140,8 @@ def reversal_path(item, frame_data, mode, now_ms):
             ctx['recent_breakout_followup']={'direction':'UP' if sign>0 else 'DOWN',
                 'level':level,'breakout_close_ms':b[0]+FRAME_MS[tf],
                 'status':state,'retest_close_ms':retest_time,
-                'observed_bars':len(series)-i-1,'used_in_score':False}
+                'observed_bars':len(series)-i-1,'used_in_score':False,
+                'breakout_evidence':breakout_evidence(series,i,level,sign)}
             break
     out['atr14_wilder'] = atr
     if atr <= 0:
