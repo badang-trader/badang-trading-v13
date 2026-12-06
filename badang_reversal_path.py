@@ -65,7 +65,8 @@ def reversal_path(item, frame_data, mode, now_ms):
             prior = trace[-6] if len(trace)>=6 else None
             values[str(period)] = {'price':v,'distance_pct':(series[-1][4]/v-1)*100 if v>0 else None,
                 'slope_5bar_pct':(v/prior-1)*100 if prior and prior>0 else None,
-                'previous_5bar_price':prior}
+                'previous_5bar_price':prior,
+                'chart_trace':[{'open_time_ms':x[0],'price':v} for x,v in zip(series[-min(24,len(trace)):],trace[-24:])]}
 
         current = [v['price'] for v in values.values() if v is not None]
         previous = [v['previous_5bar_price'] for v in values.values() if v is not None and v['previous_5bar_price'] is not None]
