@@ -150,7 +150,9 @@ def reversal_path(item, frame_data, mode, now_ms):
             swing_gap=sum(tr4[:14])/14
             for v in tr4[14:]: swing_gap=(13*swing_gap+v)/14
     out['zone_min_gap']=swing_gap if mode=='swing' else None
-    out['nearby_zone_min_gap'] = atr * .5 if mode == 'swing' else None
+    nearby_ready = mode == 'swing' and base == '1H' and atr > 0 and price is not None and price > 0
+    out['nearby_zone_min_gap'] = atr * .5 if nearby_ready else None
+    out['nearby_status'] = 'REFERENCE_ONLY' if nearby_ready else 'INSUFFICIENT_1H_DATA' if mode == 'swing' else 'NOT_APPLICABLE'
     out['nearby_paths'] = []
     points = {'DOWN':[], 'UP':[]}
     ema_levels = []
@@ -252,10 +254,10 @@ def reversal_path(item, frame_data, mode, now_ms):
             if groups and abs(p-groups[-1][-1][0])<=tol and abs(p-groups[-1][0][0])<=2*tol:
                 groups[-1].append((p,tf))
             else: groups.append([(p,tf)])
-        if mode == 'swing':
+        if nearby_ready:
             nearby=[]
             for p,tf in sorted(points[side],reverse=side=='DOWN'):
-                if tf != '1H': continue
+                if tf != '1H' or p <= 0 or (p >= price if side == 'DOWN' else p <= price): continue
                 lo=max(price*1e-9,p-tol/2); hi=p+tol/2
                 if side=='DOWN': hi=min(hi,price)
                 else: lo=max(lo,price)
