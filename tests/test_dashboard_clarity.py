@@ -183,7 +183,7 @@ const fetch=async (url, {signal})=>({ok:true,json(){
   }
   result={results:[{symbol:'BTCUSDT',technical_score:66}],technical_candidates:[],next_offset:1,total:2};
   await load(false,'BTCUSDT');
-  if(!$('cards').innerHTML.includes('80점 이상') || !$('research').innerHTML.includes('BTCUSDT · 파동과 반전 구간')){
+  if(!$('cards').innerHTML.includes('BTCUSDT') || !$('cards').innerHTML.includes('진입 대기') || !$('research').innerHTML.includes('BTCUSDT · 파동과 반전 구간') || $('long').textContent!==0 || $('short').textContent!==0){
     throw Error('manual research section must remain visible below the candidate score threshold');
   }
   if(!requestedUrl.includes('symbol=BTCUSDT') || !$('next').disabled){
