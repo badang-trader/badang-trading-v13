@@ -73,6 +73,23 @@ def reversal_path(item, frame_data, mode, now_ms):
         out['ema_context_reference'][tf] = {'values':values,'closed_bar_count':len(series),'used_in_score':False,
             'spread_pct':spread,'previous_5bar_spread_pct':prior_spread,
             'spread_change_pp':spread-prior_spread if spread is not None and prior_spread is not None else None}
+    # Prior range excludes the evaluated candle; informational, not a trade signal.
+    out['breakout_context_reference'] = {}
+    for tf, series in valid.items():
+        if len(series)<21:
+            continue
+        b=series[-1]
+        prior=series[-21:-1]
+        hi=max(x[2] for x in prior)
+        lo=min(x[3] for x in prior)
+        status=('UP_CLOSE_BREAK' if b[4]>hi else 'DOWN_CLOSE_BREAK' if b[4]<lo else
+                'BOTH_WICK_PROBES' if b[2]>hi and b[3]<lo else
+                'UP_WICK_PROBE' if b[2]>hi else 'DOWN_WICK_PROBE' if b[3]<lo else 'INSIDE_RANGE')
+        out['breakout_context_reference'][tf]={'prior_high':hi,'prior_low':lo,
+            'lookback_bars':20,'status':status,'close':b[4],
+            'evaluated_close_ms':b[0]+FRAME_MS[tf],
+            'candle_context':out['candle_context_reference'].get(tf),
+            'used_in_score':False,'is_probability':False}
     out['atr14_wilder'] = atr
     if atr <= 0:
         return out
