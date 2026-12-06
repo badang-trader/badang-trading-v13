@@ -29,6 +29,22 @@ def reversal_path(item, frame_data, mode, now_ms):
     atr = sum(tr[:14])/14
     for value in tr[14:]:
         atr = (13*atr+value)/14
+    # Score-neutral candle geometry for every validated timeframe, not just base.
+    out['candle_context_reference'] = {}
+    for tf, series in valid.items():
+        b = series[-1]
+        span = b[2] - b[3]
+        avg = sum(x[5] for x in series[-21:-1])/20 if len(series)>=21 else None
+        out['candle_context_reference'][tf] = {
+            'open_time_ms': b[0], 'close_time_ms': b[0]+FRAME_MS[tf],
+            'direction': 'UP' if b[4]>b[1] else 'DOWN' if b[4]<b[1] else 'FLAT',
+            'body_ratio': abs(b[4]-b[1])/span if span>0 else None,
+            'upper_wick_ratio': (b[2]-max(b[1],b[4]))/span if span>0 else None,
+            'lower_wick_ratio': (min(b[1],b[4])-b[3])/span if span>0 else None,
+            'close_location': (b[4]-b[3])/span if span>0 else None,
+            'relative_volume_20': b[5]/avg if avg and avg>0 else None,
+            'source': 'BITGET_CLOSED_CANDLE', 'used_in_score': False,
+        }
     out['atr14_wilder'] = atr
     if atr <= 0:
         return out
