@@ -1,5 +1,5 @@
 import unittest
-from badang_nearby_spacing_audit import evaluate_zone, paired_audit
+from badang_nearby_spacing_audit import evaluate_zone, paired_audit, strength_audit
 
 def bar(i, high, low, close):
     return [i*3600000, close, high, low, close, 1]
@@ -30,6 +30,24 @@ class NearbySpacingAuditTests(unittest.TestCase):
             paired_audit([{**snap,'future':[bar(0,102,100,101)]}])
         with self.assertRaises(ValueError):
             paired_audit([{**snap,'future':[bar(2,102,100,101)]}])
+
+    def test_strength_bands(self):
+        def snap(symbol, score, future):
+            return {'symbol':symbol,'origin_ms':0,'atr':2,'future':future,
+                    'nearby_paths':[{'direction':'DOWN','zones':[{'low':99,'high':101,'strength_score_100':score}]}]}
+        touch=bar(1,102,100,101)
+        a=snap('BTCUSDT',30,[touch,bar(2,104,101,103)])
+        b=snap('ETHUSDT',80,[touch,bar(2,101,97,98)])
+        c=snap('SOLUSDT',40,[bar(1,106,104,105),bar(2,106,104,105)])
+        result=strength_audit([a,b,c],2)
+        self.assertEqual(result['origins'],3)
+        self.assertEqual(result['bands']['0-39']['observed_reaction_fraction'],1)
+        self.assertEqual(result['bands']['80-100']['observed_reaction_fraction'],0)
+        self.assertIsNone(result['bands']['40-59']['observed_reaction_fraction'])
+        self.assertEqual(result['bands']['40-59']['counts']['NOT_TOUCHED'],1)
+        with self.assertRaises(ValueError): strength_audit([a,a],2)
+        with self.assertRaises(ValueError): strength_audit([{**a,'future':[bar(2,102,100,101)]}],2)
+        with self.assertRaises(ValueError): strength_audit([snap('BTCUSDT',101,[touch])],2)
 
 if __name__=='__main__':
     unittest.main()
