@@ -11,7 +11,7 @@ import threading
 API='https://api.bitget.com'
 FRAMES={'5m':('5m',300000),'15m':('15m',900000),'30m':('30m',1800000),
         '1H':('1H',3600000),'2H':('2H',7200000),'4H':('4H',14400000),
-        '6H':('6H',21600000),'8H':('8H',28800000),'1D':('1Dutc',86400000)}
+        '6H':('6H',21600000),'8H':('8H',28800000),'1D':('1D',86400000)}
 SESSION=requests.Session()
 
 _REQUEST_LOCK=threading.Lock()
@@ -100,6 +100,7 @@ def fastest_candles(symbol,timeframe,exchanges=None):
     if timeframe not in FRAMES:
         raise ValueError('Unsupported timeframe: '+str(timeframe))
     gran, step=FRAMES[timeframe]
+    offset=16*3600000 if timeframe=='1D' else 0
     start=time.monotonic()
     # Technical engine requires >=205 confirmed candles; fetch 350 when possible.
     # Some Bitget API versions cap a single page; paginate backwards if needed.
@@ -146,10 +147,10 @@ def fastest_candles(symbol,timeframe,exchanges=None):
                 raise ValueError('Bitget 잘못된 캔들 시각 감지')
             # Reject future/misaligned rows before pagination or gap repair.
             # This avoids needless network requests on corrupt exchange data.
-            current_open=(int(time.time()*1000)//step)*step
+            current_open=((int(time.time()*1000)-offset)//step)*step+offset
             if stamp>current_open:
                 raise ValueError('Bitget 미래 시각 캔들 감지: 시계 또는 거래소 데이터 오류')
-            if stamp%step:
+            if (stamp-offset)%step:
                 raise ValueError('Bitget 캔들 시각 정렬 오류: 봉 간격 경계와 불일치')
             # Reject malformed price/volume data before requesting history.
             # Otherwise an unusable first page may cause needless pagination.
@@ -286,10 +287,10 @@ def fastest_candles(symbol,timeframe,exchanges=None):
     # Reject exchange timestamps beyond the current candle's opening slot.
     # Otherwise a future-dated row can be mistaken for the disposable
     # unclosed candle and leak into legacy rows[:-1] analysis.
-    current_open=(now//step)*step
+    current_open=((now-offset)//step)*step+offset
     if any(int(r[0])>current_open for r in rows):
         raise ValueError('Bitget 미래 시각 캔들 감지: 시계 또는 거래소 데이터 오류')
-    if any(int(r[0])%step != 0 for r in rows):
+    if any((int(r[0])-offset)%step != 0 for r in rows):
         raise ValueError('Bitget 캔들 시각 정렬 오류: 봉 간격 경계와 불일치')
     # Duplicate timestamps must not be silently reconciled.
     if len(set(r[0] for r in rows)) != len(rows):
