@@ -53,7 +53,7 @@ function entryCheckDetails(x){
   const alignment=checks.timeframe_alignment;
   if(alignment?.passed===false && alignment.evidence){
     const names={UP:'상승',DOWN:'하락',NEUTRAL:'중립'};
-    const conflicts=Object.entries(alignment.evidence.off_trend)
+    const conflicts=Object.entries(alignment.evidence.off_trend||{})
       .map(([frame,direction])=>frame+' '+(names[direction]||'미확인'));
     details.push('진입에는 '+names[alignment.evidence.expected]+' 추세가 필요 · '+conflicts.join(', '));
   }
@@ -191,10 +191,13 @@ function render(x){
   }).map(esc).join('<br>');
   const caveats=(x.data_caveats||[]).map(esc).join(' · ');
   const checks=ready?[]:entryCheckDetails(x);
-  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${side}">${side==='LONG'?'롱':'숏'} ${fmt(x.technical_score,0)}점</span></div>
+  const trendSummary=frames.map(tf=>tf+' '+({UP:'상승',DOWN:'하락',NEUTRAL:'중립'}[x.timeframe_trends?.[tf]]||'미확인')).join(' · ');
+  const scoreSummary='롱 '+fmt(x.long_score,0)+'점 / 숏 '+fmt(x.short_score,0)+'점';
+  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${side}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} ${fmt(x.technical_score,0)}점</span></div>
   <div class="metric"><strong>바당의 쉬운 판단 · ${ready?'진입 조건 충족':'진입 대기 · 기술적 후보'}</strong>
   ${ready?'':`<p class="sub warn">${esc(entryReason(x))}</p>`}
   ${checks.map(text=>`<p class="sub warn">${esc(text)}</p>`).join('')}
+  <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
   <p class="sub flow">${esc(flowStatus(x))}</p>
   <p class="sub">확정봉 ${quality.candles==='VERIFIED'?'검증 통과':'점검 필요'} · ${caveats} · 검증된 승률 자료 없음</p>
   <p class="sub">${esc(divergenceText(x))}</p><p class="sub">${levels}</p></div>
@@ -233,7 +236,8 @@ async function load(next=false,symbol=''){
     $('total').textContent=analyzed.length;
     $('long').textContent=rows.filter(x=>x.technical_side==='LONG').length;
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
-    $('cards').innerHTML=rows.length?rows.map(render).join(''):'<div class="panel empty muted">이 종목에는 80점 이상 롱·숏 후보가 없습니다.</div>';
+    const visible=symbol?analyzed:rows;
+    $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 80점 이상 롱·숏 후보가 없습니다.</div>';
     $('top-targets').innerHTML=analyzed.map(topTargets).join('');
     $('research').innerHTML=analyzed.map(renderResearch).join('');
     $('range').textContent=symbol?'개별 종목 '+symbol:'전체 '+fmt(data.total,0)+'종목 중 '+Math.min(at+1,data.total)+'번째';
@@ -258,7 +262,7 @@ async function load(next=false,symbol=''){
     searchButton.disabled=false;
   }
 }
-$('load').addEventListener('click',()=>load(false));$('next').addEventListener('click',()=>load(true));$('mode').addEventListener('change',()=>{$('cards').innerHTML='<div class="panel empty muted">모드가 바뀌었어. 분석 새로고침을 눌러줘.</div>';$('research').replaceChildren();$('next').disabled=true;nextOffset=0});
+$('load').addEventListener('click',()=>load(false));$('next').addEventListener('click',()=>load(true));$('mode').addEventListener('change',()=>{$('cards').innerHTML='<div class="panel empty muted">모드가 바뀌었어. 분석 새로고침을 눌러줘.</div>';$('research').replaceChildren();$('top-targets').replaceChildren();$('next').disabled=true;nextOffset=0});
 $('search').addEventListener('submit',event=>{
   event.preventDefault();
   const entered=$('symbol').value.trim().toUpperCase();
