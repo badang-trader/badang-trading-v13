@@ -43,6 +43,9 @@ def reversal_path(item, frame_data, mode, now_ms):
             'lower_wick_ratio': (min(b[1],b[4])-b[3])/span if span>0 else None,
             'close_location': (b[4]-b[3])/span if span>0 else None,
             'relative_volume_20': b[5]/avg if avg and avg>0 else None,
+            'recent_three_directions': ['UP' if x[4]>x[1] else 'DOWN' if x[4]<x[1] else 'FLAT' for x in series[-3:]],
+            'recent_three_body_ratios': [abs(x[4]-x[1])/(x[2]-x[3]) if x[2]>x[3] else None for x in series[-3:]],
+            'recent_three_close_change_pct': (b[4]/series[-3][4]-1)*100 if len(series)>=3 and series[-3][4]>0 else None,
             'source': 'BITGET_CLOSED_CANDLE', 'used_in_score': False,
         }
     out['atr14_wilder'] = atr
