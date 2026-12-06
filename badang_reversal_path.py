@@ -290,6 +290,28 @@ def reversal_path(item, frame_data, mode, now_ms):
                                             'fibonacci_frames': sorted({tf for v,d,tf in fibs if d==side and lo<=v<=hi}),
                                             'volume_reaction_frames': sorted({tf for v,d,tf in reactions if d==side and lo<=v<=hi}),
                                             'wave_target_frames': sorted({tf for v,d,tf in wave_targets if d==side and lo<=v<=hi})}})
+                z=nearby[-1]
+                e=z['evidence']
+                # Reference strength uses the same fixed ceiling and evidence weights.
+                c={'structure':min(20,8+6*(len(e['structure_frames'])-1)),
+                   'wave':10 if e['wave_target_frames'] else 0,
+                   'fibonacci':10 if e['fibonacci_frames'] and not e['wave_target_frames'] else 0,
+                   'ema':10 if e['ema_frames'] else 0,
+                   'volume':5 if e['volume_reaction_frames'] else 0,
+                   'divergence':10 if matches_near and not conflicts_near else 0,
+                   'candle':0}
+                for rows in valid.values():
+                    for b in rows[-40:]:
+                        span=b[2]-b[3]
+                        if span<=0 or not (b[3]<=hi and b[2]>=lo):continue
+                        sign=1 if side=='DOWN' else -1
+                        wick=min(b[1],b[4])-b[3] if sign>0 else b[2]-max(b[1],b[4])
+                        if wick>=.5*span and (b[4]-b[1])*sign>0 and (b[4]>hi if sign>0 else b[4]<lo):
+                            c['candle']=10
+                if c['candle']:c['volume']=0
+                z.update({'strength_score_100':max(0,min(100,round(sum(c.values())*100/60))),
+                          'strength_score_max':100,'strength_score_is_probability':False,
+                          'strength_components':c,'strength_status':'REFERENCE_ONLY'})
                 if len(nearby)>=5: break
             out['nearby_paths'].append({'direction':side,'zones':nearby})
         zones=[]
