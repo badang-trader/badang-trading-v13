@@ -150,6 +150,8 @@ def reversal_path(item, frame_data, mode, now_ms):
             swing_gap=sum(tr4[:14])/14
             for v in tr4[14:]: swing_gap=(13*swing_gap+v)/14
     out['zone_min_gap']=swing_gap if mode=='swing' else None
+    out['nearby_zone_min_gap'] = atr * .5 if mode == 'swing' else None
+    out['nearby_paths'] = []
     points = {'DOWN':[], 'UP':[]}
     ema_levels = []
     fibs = []
@@ -250,6 +252,20 @@ def reversal_path(item, frame_data, mode, now_ms):
             if groups and abs(p-groups[-1][-1][0])<=tol and abs(p-groups[-1][0][0])<=2*tol:
                 groups[-1].append((p,tf))
             else: groups.append([(p,tf)])
+        if mode == 'swing':
+            nearby=[]
+            for p,tf in sorted(points[side],reverse=side=='DOWN'):
+                if tf != '1H': continue
+                lo=max(price*1e-9,p-tol/2); hi=p+tol/2
+                if side=='DOWN': hi=min(hi,price)
+                else: lo=max(lo,price)
+                if nearby:
+                    prev=nearby[-1]
+                    gap=prev['low']-hi if side=='DOWN' else lo-prev['high']
+                    if gap < atr*.5: continue
+                nearby.append({'center':p,'low':lo,'high':hi,'timeframe':'1H','invalidation':lo if side=='DOWN' else hi,'source':'CONFIRMED_STRUCTURE','used_in_score':False})
+                if len(nearby)>=5: break
+            out['nearby_paths'].append({'direction':side,'zones':nearby})
         zones=[]
         for group in groups:
             if len(zones)>=3: break
