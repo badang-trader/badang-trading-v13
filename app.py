@@ -1402,6 +1402,47 @@ def v13_test():
         ), 502
 
 
+def swing_reference_plan(item):
+    """Nearby confirmed structure only; no synthetic reward-multiple targets."""
+    entry=finite_number(item.get('analysis_reference_price'))
+    side=item.get('technical_side')
+    structures=item.get('structure_427') or {}
+    base=structures.get('1H') or {}
+    atr=finite_number(base.get('atr14'))
+    if not entry or entry<=0 or not atr or atr<=0 or side not in ('LONG','SHORT') or base.get('status')!='OK':
+        return None
+    sign=1 if side=='LONG' else -1
+    target_key='resistance_levels' if sign>0 else 'support_levels'
+    stop_key='support_levels' if sign>0 else 'resistance_levels'
+    # Explicit provisional distance limits, not calibrated probabilities.
+    limit=min(6*atr,entry*.08)
+    targets=[]
+    for tf in ('1H','4H'):
+        st=structures.get(tf) or {}
+        if st.get('status')!='OK':continue
+        for raw in st.get(target_key,[]):
+            p=finite_number(raw)
+            if p is not None and 0<(p-entry)*sign<=limit:
+                targets.append((p,tf))
+    targets.sort(key=lambda v:abs(v[0]-entry))
+    chosen=[]
+    for p,tf in targets:
+        if not chosen or abs(p-chosen[-1][0])>=.5*atr:chosen.append((p,tf))
+    stops=[]
+    for raw in base.get(stop_key,[]):
+        p=finite_number(raw)
+        if p is not None and (entry-p)*sign>0:
+            stop=p-sign*.15*atr
+            if stop>0 and 0<(entry-stop)*sign<=min(3*atr,entry*.035):stops.append(stop)
+    stop=min(stops,key=lambda p:abs(p-entry)) if stops else None
+    tp1=chosen[0][0] if chosen else None
+    tp2=chosen[1][0] if len(chosen)>1 else None
+    return {'side':side,'entry':entry,'stop':stop,'tp1':tp1,'tp2':tp2,
+            'rr1_gross':abs(tp1-entry)/abs(stop-entry) if tp1 is not None and stop is not None else None,
+            'target_sources':[tf for p,tf in chosen[:2]],'method':'NEARBY_CONFIRMED_STRUCTURE',
+            'distance_limit':limit,'score_is_probability':False}
+
+
 def stabilize_trade_plan(item):
     """Reject impossible prices; never turn a malformed plan into a signal."""
     if item.get('status') != 'ok':
@@ -2883,6 +2924,8 @@ def v13_scan():
                         item['structure_427'][tf] = {'status':'UNAVAILABLE','reason':'해당 시간봉 데이터 없음'}
                 # OI endpoints are optional context, never a candidate gate.
                 from badang_decision_427 import FRAME_MS, annotate_lower_wave_geometry
+                if mode == 'swing':
+                    item['technical_plan'] = swing_reference_plan(item)
                 annotate_lower_wave_geometry(item['structure_427'], frame_data, scan_as_of_ms)
                 from badang_oi_postgres_443 import wave_interval_changes
                 waves = []
