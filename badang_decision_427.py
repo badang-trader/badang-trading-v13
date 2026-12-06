@@ -52,7 +52,8 @@ def closed_bars(raw, tf, now_ms=None):
     if any(bars[i][0]-bars[i-1][0]!=step for i in range(1,len(bars))):
         return None,'캔들 시간 간격 오류'
     # Contiguous timestamps alone do not prove exchange timeframe alignment.
-    if any(bar[0] % step for bar in bars):
+    offset = 16 * 3600000 if tf == '1D' else 0
+    if any((bar[0] - offset) % step for bar in bars):
         return None,'캔들 시간봉 경계 정렬 오류'
     if int(trailing_time)!=bars[-1][0]+step:
         return None,'마지막 미확정봉 시간 간격 오류'
@@ -66,7 +67,7 @@ def closed_bars(raw, tf, now_ms=None):
             return None,'확정봉 시각이 오래됨'
         # The disposable row is the next slot, not a forecast. A timestamp
         # beyond the current candle opening indicates corrupted future data.
-        if int(trailing_time) > (int(now)//step)*step:
+        if int(trailing_time) > ((int(now)-offset)//step)*step+offset:
             return None,'마지막 미확정봉 미래 시각 오류'
     return bars,'OK'
 
