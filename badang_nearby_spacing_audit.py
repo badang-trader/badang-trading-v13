@@ -82,3 +82,16 @@ def strength_audit(snapshots, horizon=12):
                        'status':'DESCRIPTIVE_ONLY' if resolved else 'NO_RESOLVED_SAMPLE'}
     return {'origins':len(origins),'bands':results,'status':'RESEARCH_ONLY',
             'warning':'Overlapping forecasts are dependent; resolved-only fraction is not calibrated probability.'}
+
+
+def multi_horizon_strength_audit(snapshots, horizons=(12,24,48)):
+    """Use identical fully observed forecast origins across horizons."""
+    snapshots=list(snapshots)
+    if not horizons or any(h<1 for h in horizons):
+        raise ValueError('invalid horizons')
+    longest=max(horizons)
+    eligible=[s for s in snapshots if len(s['future'])>=longest]
+    return {'input_origins':len(snapshots),'eligible_origins':len(eligible),
+            'excluded_incomplete_origins':len(snapshots)-len(eligible),
+            'horizons':{str(h):strength_audit(eligible,h) for h in horizons},
+            'status':'RESEARCH_ONLY'}
