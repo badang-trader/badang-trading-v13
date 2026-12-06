@@ -197,6 +197,27 @@ const fetch=async (url, {signal})=>({ok:true,json(){
             run = subprocess.run(["node", str(js)], capture_output=True, text=True, timeout=5)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_nearby_zone_reference_display(self):
+        if not shutil.which("node"):
+            self.skipTest("Node.js not available")
+        script = re.findall(r"<script>(.*?)</script>", SOURCE, flags=re.S)[0]
+        fixture = r"""
+const document={getElementById(){return {addEventListener(){}}}};
+"""
+        checks = r"""
+const zone={low:100,high:101,invalidation:101,evidence:{structure_frames:['1H'],ema_frames:['4H']},divergence_reference:{status:'CONFLICT',matches:[{timeframe:'1H',indicator:'RSI'}],conflicts:[{timeframe:'1H',indicator:'MACD'}]}};
+const item={mode:'swing',symbol:'BTCUSDT',analysis_reference_price:99,reversal_path_514:{nearby_paths:[{direction:'UP',zones:[zone]}]}};
+const html=nearbyLevels(item);
+if(!html.includes('100 ~ 101')||!html.includes('EMA 4H')||!html.includes('반전 단서 충돌')||!html.includes('MACD')||!html.includes('점수 미반영'))throw Error('nearby evidence missing');
+if(nearbyLevels({...item,mode:'scalp'})!=='')throw Error('swing-only levels leaked');
+if(!nearbyLevels({...item,reversal_path_514:{}}).includes('확인된 구간 부족'))throw Error('missing levels not disclosed');
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            js = pathlib.Path(directory) / "nearby.js"
+            js.write_text(fixture + script + checks, encoding="utf-8")
+            run = subprocess.run(["node", str(js)], capture_output=True, text=True, timeout=5)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_embedded_javascript_syntax(self):
         if not shutil.which("node"):
             self.skipTest("Node.js not available")
