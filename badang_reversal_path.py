@@ -90,6 +90,37 @@ def reversal_path(item, frame_data, mode, now_ms):
             'evaluated_close_ms':b[0]+FRAME_MS[tf],
             'candle_context':out['candle_context_reference'].get(tf),
             'used_in_score':False,'is_probability':False}
+    # Freeze the original breakout boundary; do not move it with subsequent candles.
+    for tf, series in valid.items():
+        ctx=out['breakout_context_reference'].get(tf)
+        if ctx is None:
+            continue
+        for i in range(len(series)-2,max(19,len(series)-8),-1):
+            past=series[i-20:i]
+            if len(past)!=20:
+                continue
+            hi=max(x[2] for x in past); lo=min(x[3] for x in past)
+            b=series[i]
+            sign=1 if b[4]>hi else -1 if b[4]<lo else 0
+            if not sign:
+                continue
+            level=hi if sign>0 else lo
+            state='HOLDING_WITHOUT_RETEST'
+            retest_time=None
+            for x in series[i+1:]:
+                if (x[4]-level)*sign<0:
+                    state='CLOSE_BACK_INSIDE'
+                    break
+                if x[3]<=level<=x[2] and (x[4]-level)*sign>0:
+                    state='RETEST_HELD'
+                    retest_time=x[0]+FRAME_MS[tf]
+                elif x[4]==level:
+                    state='AT_BOUNDARY'
+            ctx['recent_breakout_followup']={'direction':'UP' if sign>0 else 'DOWN',
+                'level':level,'breakout_close_ms':b[0]+FRAME_MS[tf],
+                'status':state,'retest_close_ms':retest_time,
+                'observed_bars':len(series)-i-1,'used_in_score':False}
+            break
     out['atr14_wilder'] = atr
     if atr <= 0:
         return out
