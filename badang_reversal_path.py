@@ -48,6 +48,19 @@ def reversal_path(item, frame_data, mode, now_ms):
             'recent_three_close_change_pct': (b[4]/series[-3][4]-1)*100 if len(series)>=3 and series[-3][4]>0 else None,
             'source': 'BITGET_CLOSED_CANDLE', 'used_in_score': False,
         }
+    # Extended EMA context is informational until independently validated.
+    out['ema_context_reference'] = {}
+    for tf, series in valid.items():
+        values = {}
+        for period in (20,50,120,200,365):
+            if len(series)<period:
+                values[str(period)] = None
+                continue
+            v = sum(x[4] for x in series[:period])/period
+            for x in series[period:]:
+                v += (x[4]-v)*2/(period+1)
+            values[str(period)] = {'price':v,'distance_pct':(series[-1][4]/v-1)*100 if v>0 else None}
+        out['ema_context_reference'][tf] = {'values':values,'closed_bar_count':len(series),'used_in_score':False}
     out['atr14_wilder'] = atr
     if atr <= 0:
         return out
