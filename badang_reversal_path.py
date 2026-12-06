@@ -57,9 +57,15 @@ def reversal_path(item, frame_data, mode, now_ms):
                 values[str(period)] = None
                 continue
             v = sum(x[4] for x in series[:period])/period
+            trace = [v]
             for x in series[period:]:
                 v += (x[4]-v)*2/(period+1)
-            values[str(period)] = {'price':v,'distance_pct':(series[-1][4]/v-1)*100 if v>0 else None}
+                trace.append(v)
+            prior = trace[-6] if len(trace)>=6 else None
+            values[str(period)] = {'price':v,'distance_pct':(series[-1][4]/v-1)*100 if v>0 else None,
+                'slope_5bar_pct':(v/prior-1)*100 if prior and prior>0 else None,
+                'previous_5bar_price':prior}
+
         out['ema_context_reference'][tf] = {'values':values,'closed_bar_count':len(series),'used_in_score':False}
     out['atr14_wilder'] = atr
     if atr <= 0:
