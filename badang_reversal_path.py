@@ -150,7 +150,7 @@ def reversal_path(item, frame_data, mode, now_ms):
             if prior>0 and rows[idx][5]>=1.5*prior and (later[-1][4]-p)*sign>=atr:
                 if not any((b[4]-p)*sign < -tol for b in rows[idx+1:]):
                     reactions.append((p,'DOWN' if sign>0 else 'UP',tf))
-    for side in (('DOWN','UP') if direction=='MIXED' else (direction,)):
+    for side in ('DOWN','UP'):
         groups=[]
         for p,tf in sorted(points[side],reverse=side=='DOWN'):
             if groups and abs(p-groups[-1][-1][0])<=tol and abs(p-groups[-1][0][0])<=2*tol:
