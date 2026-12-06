@@ -154,6 +154,7 @@ def reversal_path(item, frame_data, mode, now_ms):
     out['nearby_zone_min_gap'] = atr * .5 if nearby_ready else None
     out['nearby_status'] = 'REFERENCE_ONLY' if nearby_ready else 'INSUFFICIENT_1H_DATA' if mode == 'swing' else 'NOT_APPLICABLE'
     out['nearby_paths'] = []
+    out['nearby_spacing_research'] = {'status':'UNVALIDATED','variants':{}} if nearby_ready else None
     points = {'DOWN':[], 'UP':[]}
     ema_levels = []
     fibs = []
@@ -255,6 +256,21 @@ def reversal_path(item, frame_data, mode, now_ms):
                 groups[-1].append((p,tf))
             else: groups.append([(p,tf)])
         if nearby_ready:
+            # Same causal pivot pool and zone width; vary spacing only.
+            for factor in (.5,.75,1.0):
+                selected=[]
+                for p,tf in sorted(points[side],reverse=side=='DOWN'):
+                    if tf!='1H' or p<=0 or (p>=price if side=='DOWN' else p<=price): continue
+                    low=max(price*1e-9,p-tol/2); high=p+tol/2
+                    if side=='DOWN': high=min(high,price)
+                    else: low=max(low,price)
+                    if selected:
+                        prev=selected[-1]
+                        gap=prev['low']-high if side=='DOWN' else low-prev['high']
+                        if gap<atr*factor: continue
+                    selected.append({'center':p,'low':low,'high':high})
+                    if len(selected)>=5: break
+                out['nearby_spacing_research']['variants'].setdefault(str(factor),{})[side]=selected
             nearby=[]
             for p,tf in sorted(points[side],reverse=side=='DOWN'):
                 if tf != '1H' or p <= 0 or (p >= price if side == 'DOWN' else p <= price): continue
