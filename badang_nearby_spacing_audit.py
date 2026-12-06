@@ -49,3 +49,36 @@ def paired_audit(snapshots, horizon=12):
                 if not zones:c['EMPTY_SIDE']+=1
                 for z in zones:c[evaluate_zone(z,side,future,snap['atr'],horizon)]+=1
     return {'origins':origins,'counts':{k:dict(v) for k,v in counts.items()},'status':'RESEARCH_ONLY'}
+
+
+def strength_audit(snapshots, horizon=12):
+    """Report observed outcomes by frozen strength band, not predicted probability."""
+    from collections import Counter
+    bands={k:Counter() for k in ('0-39','40-59','60-79','80-100','UNSCORED')}
+    origins=set()
+    for snap in snapshots:
+        origin=snap['origin_ms']
+        key=(snap['symbol'],origin)
+        if key in origins: raise ValueError('duplicate forecast origin')
+        origins.add(key)
+        future=snap['future']
+        if any(b[0]!=origin+(i+1)*3600000 for i,b in enumerate(future)):
+            raise ValueError('noncausal or discontinuous candles')
+        for path in snap['nearby_paths']:
+            for z in path['zones']:
+                score=z.get('strength_score_100')
+                band=('UNSCORED' if score is None else
+                      '0-39' if 0<=score<40 else '40-59' if 40<=score<60 else
+                      '60-79' if 60<=score<80 else '80-100' if 80<=score<=100 else None)
+                if band is None: raise ValueError('invalid strength score')
+                c=bands[band]
+                c['FORECASTS']+=1
+                c[evaluate_zone(z,path['direction'],future,snap['atr'],horizon)]+=1
+    results={}
+    for band,c in bands.items():
+        resolved=c['REACTION']+c['BREACH']
+        results[band]={'counts':dict(c),'resolved':resolved,
+                       'observed_reaction_fraction':c['REACTION']/resolved if resolved else None,
+                       'status':'DESCRIPTIVE_ONLY' if resolved else 'NO_RESOLVED_SAMPLE'}
+    return {'origins':len(origins),'bands':results,'status':'RESEARCH_ONLY',
+            'warning':'Overlapping forecasts are dependent; resolved-only fraction is not calibrated probability.'}
