@@ -258,8 +258,9 @@ async function load(next=false,symbol=''){
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
     const visible=symbol?analyzed:rows;
     $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 80점 이상 롱·숏 후보가 없습니다.</div>';
-    $('top-targets').innerHTML=analyzed.map(x=>nearbyLevels(x)+topTargets(x)).join('');
-    $('research').innerHTML=analyzed.map(renderResearch).join('');
+    const fold=(label,html)=>html?'<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+esc(label)+'</summary>'+html+'</details>':'';
+    $('top-targets').innerHTML=analyzed.map(x=>fold(x.symbol+' · 가까운 지지·저항 (100점)',nearbyLevels(x))+fold(x.symbol+' · 주요 지지·저항 및 목표가',topTargets(x))).join('');
+    $('research').innerHTML=analyzed.map(x=>fold(x.symbol+' · 세부 파동 및 기술적 근거',renderResearch(x))).join('');
     $('range').textContent=symbol?'개별 종목 '+symbol:'전체 '+fmt(data.total,0)+'종목 중 '+Math.min(at+1,data.total)+'번째';
     const errors=Array.isArray(data.errors)?data.errors:[];
     $('status').textContent=`${analyzed.length}종목 조회 완료${errors.length?` · 오류 ${errors.length}건`:''}`;
