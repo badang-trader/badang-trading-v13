@@ -164,12 +164,13 @@ function renderResearch(item){
     ${zones.length?'<ul>'+zones.join('')+'</ul>':'<p>반전 구간 자료 없음</p>'}</details></section>`;
 }
 function topTargets(item){
-  const paths=item.reversal_path_514?.paths||[];
+  const bias=Number(item.long_score)>Number(item.short_score)?'UP':Number(item.short_score)>Number(item.long_score)?'DOWN':null;
+  const paths=[...(item.reversal_path_514?.paths||[])].sort((a,b)=>Number(b.direction===bias)-Number(a.direction===bias));
   const obv=item.reversal_path_514?.obv_divergence_reference||[];
   const obvText=obv.map(d=>esc(d.timeframe)+' · '+(d.side==='DOWN'?'상승':'하락')+' '+(d.type==='HIDDEN'?'히든':'일반')+' · '+fmt(d.price,8)).join(' / ');
   const groups=paths.map(({direction,zones})=>{
-    const label=direction==='DOWN'?'지지 후 상승 목표':'저항 후 하락 목표';
-    return '<h3>'+label+'</h3>'+(zones||[]).map((z,i)=>{
+    const label=(direction===bias?'우선 관찰 · ':'보조 대응 · ')+(direction==='DOWN'?'지지 구간 및 반등 목표':'저항 구간 및 하락 목표');
+    return '<h3>'+label+'</h3>'+(!(zones||[]).length?'<p>확정 구간 근거 부족</p>':'')+(zones||[]).map((z,i)=>{
       const score=Number.isFinite(z.expected_score)?Math.round(z.expected_score*100/60)+'/100점':'미평가';
       const targets=(z.target_ladder||[]).map(t=>'<div class="metric"><strong>'+esc(t.rank)+'차 목표 '+fmt(t.price,8)+'</strong><div class="sub">도달 참고 강도 '+fmt(t.strength_score,0)+'/100점</div><div class="sub">'+esc((t.source_frames||[]).join(' · ')||'확정 피벗')+' 고점·저점 근거</div>'+((t.target_evidence?.wave_frames||[]).length?'<div class="sub">파동 목표 중첩: '+esc(t.target_evidence.wave_frames.join(' · '))+'</div>':'')+((t.target_evidence?.fibonacci_frames||[]).length?'<div class="sub">피보나치 중첩: '+esc(t.target_evidence.fibonacci_frames.join(' · '))+'</div>':'')+'</div>').join('');
       return '<div class="metric" style="margin:8px 0"><strong>'+(i+1)+'차 '+(direction==='DOWN'?'지지':'저항')+' '+fmt(z.low,8)+'~'+fmt(z.high,8)+'</strong><p>예상 반전 강도 '+score+'</p><div class="grid">'+(targets||'목표 근거 부족')+'</div><p class="sub">이탈 기준 '+fmt(z.invalidation,8)+'</p></div>';
