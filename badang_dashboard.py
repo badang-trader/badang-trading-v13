@@ -163,13 +163,17 @@ function renderResearch(item){
     <details><summary>지지·저항과 반전 근거</summary><p class="sub muted">반전 근거 점수는 100점 기준 기술적 강도예요. 구간 도달 후 반전 확인은 별도예요.</p>
     ${zones.length?'<ul>'+zones.join('')+'</ul>':'<p>반전 구간 자료 없음</p>'}</details></section>`;
 }
+function nearbyEvidence(z){
+  const labels={structure_frames:'확정 구조',ema_frames:'EMA',fibonacci_frames:'피보나치',volume_reaction_frames:'과거 거래량 반응',wave_target_frames:'파동 가설 목표'};
+  return Object.entries(labels).filter(([k])=>Array.isArray(z.evidence?.[k])&&z.evidence[k].length).map(([k,label])=>label+' '+z.evidence[k].join('·')).join(' / ')||'추가 중첩 근거 미확인';
+}
 function nearbyLevels(item){
   const paths=item.reversal_path_514?.nearby_paths||[];
   if(item.mode!=='swing')return '';
   const digits=item.analysis_reference_price>=1000?1:4;
   return '<section class="panel research"><h2>'+esc(item.symbol)+' · 가까운 1시간봉 대응 구간</h2><p class="sub muted">확정 구조 기반 · 기존 주요 구간과 별도 · 점수 미반영</p>'+['UP','DOWN'].map(side=>{
     const zones=paths.find(p=>p.direction===side)?.zones||[];
-    return '<h3>'+(side==='UP'?'가까운 저항':'가까운 지지')+'</h3>'+(zones.length?zones.map((z,i)=>'<p class="metric">'+(i+1)+'차 · '+fmt(z.low,digits)+' ~ '+fmt(z.high,digits)+'<br><span class="sub muted">확정봉 이탈 시 재검토 '+fmt(z.invalidation,digits)+'</span></p>').join(''):'<p class="muted">확인된 구간 부족</p>');
+    return '<h3>'+(side==='UP'?'가까운 저항':'가까운 지지')+'</h3>'+(zones.length?zones.map((z,i)=>'<p class="metric">'+(i+1)+'차 · '+fmt(z.low,digits)+' ~ '+fmt(z.high,digits)+'<br><span class="sub muted">확정봉 이탈 시 재검토 '+fmt(z.invalidation,digits)+'</span><br><span class="sub">'+esc(nearbyEvidence(z))+'</span></p>').join(''):'<p class="muted">확인된 구간 부족</p>');
   }).join('')+'</section>';
 }
 function topTargets(item){
