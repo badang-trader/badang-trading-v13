@@ -263,7 +263,12 @@ def reversal_path(item, frame_data, mode, now_ms):
                     prev=nearby[-1]
                     gap=prev['low']-hi if side=='DOWN' else lo-prev['high']
                     if gap < atr*.5: continue
-                nearby.append({'center':p,'low':lo,'high':hi,'timeframe':'1H','invalidation':lo if side=='DOWN' else hi,'source':'CONFIRMED_STRUCTURE','used_in_score':False})
+                nearby.append({'center':p,'low':lo,'high':hi,'timeframe':'1H','invalidation':lo if side=='DOWN' else hi,'source':'CONFIRMED_STRUCTURE','used_in_score':False,
+                               'evidence': {'structure_frames': sorted({tf for v,tf in points[side] if lo<=v<=hi}),
+                                            'ema_frames': sorted({tf for v,tf in ema_levels if lo<=v<=hi}),
+                                            'fibonacci_frames': sorted({tf for v,d,tf in fibs if d==side and lo<=v<=hi}),
+                                            'volume_reaction_frames': sorted({tf for v,d,tf in reactions if d==side and lo<=v<=hi}),
+                                            'wave_target_frames': sorted({tf for v,d,tf in wave_targets if d==side and lo<=v<=hi})}})
                 if len(nearby)>=5: break
             out['nearby_paths'].append({'direction':side,'zones':nearby})
         zones=[]
