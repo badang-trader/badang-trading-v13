@@ -66,7 +66,13 @@ def reversal_path(item, frame_data, mode, now_ms):
                 'slope_5bar_pct':(v/prior-1)*100 if prior and prior>0 else None,
                 'previous_5bar_price':prior}
 
-        out['ema_context_reference'][tf] = {'values':values,'closed_bar_count':len(series),'used_in_score':False}
+        current = [v['price'] for v in values.values() if v is not None]
+        previous = [v['previous_5bar_price'] for v in values.values() if v is not None and v['previous_5bar_price'] is not None]
+        spread = (max(current)/min(current)-1)*100 if len(current)==5 and min(current)>0 else None
+        prior_spread = (max(previous)/min(previous)-1)*100 if len(previous)==5 and min(previous)>0 else None
+        out['ema_context_reference'][tf] = {'values':values,'closed_bar_count':len(series),'used_in_score':False,
+            'spread_pct':spread,'previous_5bar_spread_pct':prior_spread,
+            'spread_change_pp':spread-prior_spread if spread is not None and prior_spread is not None else None}
     out['atr14_wilder'] = atr
     if atr <= 0:
         return out
