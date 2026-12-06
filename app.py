@@ -1437,7 +1437,21 @@ def swing_reference_plan(item):
     stop=min(stops,key=lambda p:abs(p-entry)) if stops else None
     tp1=chosen[0][0] if chosen else None
     tp2=chosen[1][0] if len(chosen)>1 else None
+    evidence=[]
+    for p,tf in chosen[:2]:
+        overlaps=[]
+        for frame in ('1H','4H'):
+            st=structures.get(frame) or {}
+            if st.get('status')!='OK':continue
+            for wave in (st.get('wave') or {}).get('alternatives',[]):
+                if wave.get('direction')!=('UP' if sign>0 else 'DOWN'):continue
+                for t in wave.get('future_targets',[]):
+                    q=finite_number(t.get('price'))
+                    if q is not None and abs(q-p)<=.25*atr:
+                        overlaps.append({'timeframe':frame,'wave':wave.get('wave'),'ratio':t.get('ratio'),'price':q})
+        evidence.append({'price':p,'structure_frame':tf,'wave_projection_overlap':overlaps,'used_in_score':False})
     return {'side':side,'entry':entry,'stop':stop,'tp1':tp1,'tp2':tp2,
+            'target_evidence':evidence,
             'rr1_gross':abs(tp1-entry)/abs(stop-entry) if tp1 is not None and stop is not None else None,
             'target_sources':[tf for p,tf in chosen[:2]],'method':'NEARBY_CONFIRMED_STRUCTURE',
             'distance_limit':limit,'score_is_probability':False}
