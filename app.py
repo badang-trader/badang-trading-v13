@@ -2825,7 +2825,14 @@ def v13_scan():
                 # 4.40: never promote another venue's OI/funding to Bitget fields.
                 from badang_source_gate_440 import same_venue_derivatives
                 research = item.get('v17_research') or {}
+                # Read Bitget directly when optional legacy research lacks venue evidence.
+                if item.get('exchange') == 'bitget':
+                    from bitget_market_data import bitget_derivatives_snapshot
+                    direct_flow = bitget_derivatives_snapshot(symbol, data['candles'])
+                    research = direct_flow
+                    item['bitget_derivatives_snapshot'] = direct_flow
                 venue_flow = same_venue_derivatives(item.get('exchange'), research)
+                item['oi_contracts'] = venue_flow['oi_contracts']
                 item['funding_rate'] = venue_flow['funding_rate']
                 item['oi_change_pct'] = venue_flow['oi_change_1h_pct']
                 item['futures_data_available'] = {
