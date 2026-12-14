@@ -384,4 +384,45 @@ def bitget_derivatives_snapshot(symbol,candles):
                 raise ValueError('Invalid Bitget funding rate')
             result['funding_rate']=value
     except Exception as exc: result['errors']['funding']=type(exc).__name__
+    # Public V3 history: compare exact period-end observations, never interpolate.
+    result['oi_history'] = {}
+    for period, step in [('15m',900000),('1h',3600000),('4h',14400000),('1d',86400000)]:
+        label = '24h' if period == '1d' else period
+        result['oi_change_'+label+'_pct'] = None
+        try:
+            payload = _get('/api/v3/market/open-interest-history',
+                           {'symbol':symbol,'period':period})
+            rows = payload.get('list') if isinstance(payload,dict) else None
+            if not isinstance(rows,list):
+                raise ValueError('Invalid OI history list')
+            points = {}
+            now = int(time.time()*1000)
+            for row in rows:
+                if not isinstance(row,dict) or row.get('symbol') != symbol:
+                    raise ValueError('Invalid OI history symbol')
+                ts = int(row['timestamp'])
+                raw = row['openInterest']
+                if isinstance(raw,bool):
+                    raise ValueError('Invalid OI value')
+                value = float(raw)
+                if ts <= 0 or not math.isfinite(value) or value <= 0:
+                    raise ValueError('Invalid OI observation')
+                if ts > now:
+                    continue
+                if ts in points and points[ts] != value:
+                    raise ValueError('Conflicting OI observations')
+                points[ts] = value
+            end = max(points, default=0)
+            start = end-step
+            if not end or now-end > step+300000 or start not in points:
+                raise ValueError('Missing or stale OI baseline')
+            change = (points[end]/points[start]-1)*100
+            result['oi_change_'+label+'_pct'] = round(change,5)
+            result['oi_history'][label] = {'start_ms':start,'end_ms':end,
+                'start_oi':points[start],'end_oi':points[end],'unit':'base_coin'}
+        except Exception as exc:
+            result['errors']['oi_history_'+label] = type(exc).__name__
+    if result['oi_history']:
+        result['oi_change_status'] = 'DIRECT_HISTORY' if len(result['oi_history']) == 4 else 'PARTIAL_DIRECT_HISTORY'
+        result['reason'] = 'Bitget V3 직접 조회 · 확정 기간 OI 변화 · 전체 CVD 미검증'
     return result
