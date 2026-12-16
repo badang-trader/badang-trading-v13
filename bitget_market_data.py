@@ -11,7 +11,7 @@ import threading
 API='https://api.bitget.com'
 FRAMES={'5m':('5m',300000),'15m':('15m',900000),'30m':('30m',1800000),
         '1H':('1H',3600000),'2H':('2H',7200000),'4H':('4H',14400000),
-        '6H':('6H',21600000),'8H':('8H',28800000),'1D':('1Dutc',86400000)}
+        '6H':('6H',21600000),'8H':('8H',28800000),'1D':('1D',86400000)}
 SESSION=requests.Session()
 
 _REQUEST_LOCK=threading.Lock()
@@ -100,6 +100,7 @@ def fastest_candles(symbol,timeframe,exchanges=None):
     if timeframe not in FRAMES:
         raise ValueError('Unsupported timeframe: '+str(timeframe))
     gran, step=FRAMES[timeframe]
+    offset=16*3600000 if timeframe=='1D' else 0
     start=time.monotonic()
     # Technical engine requires >=205 confirmed candles; fetch 350 when possible.
     # Some Bitget API versions cap a single page; paginate backwards if needed.
@@ -146,10 +147,10 @@ def fastest_candles(symbol,timeframe,exchanges=None):
                 raise ValueError('Bitget 잘못된 캔들 시각 감지')
             # Reject future/misaligned rows before pagination or gap repair.
             # This avoids needless network requests on corrupt exchange data.
-            current_open=(int(time.time()*1000)//step)*step
+            current_open=((int(time.time()*1000)-offset)//step)*step+offset
             if stamp>current_open:
                 raise ValueError('Bitget 미래 시각 캔들 감지: 시계 또는 거래소 데이터 오류')
-            if stamp%step:
+            if (stamp-offset)%step:
                 raise ValueError('Bitget 캔들 시각 정렬 오류: 봉 간격 경계와 불일치')
             # Reject malformed price/volume data before requesting history.
             # Otherwise an unusable first page may cause needless pagination.
@@ -286,10 +287,10 @@ def fastest_candles(symbol,timeframe,exchanges=None):
     # Reject exchange timestamps beyond the current candle's opening slot.
     # Otherwise a future-dated row can be mistaken for the disposable
     # unclosed candle and leak into legacy rows[:-1] analysis.
-    current_open=(now//step)*step
+    current_open=((now-offset)//step)*step+offset
     if any(int(r[0])>current_open for r in rows):
         raise ValueError('Bitget 미래 시각 캔들 감지: 시계 또는 거래소 데이터 오류')
-    if any(int(r[0])%step != 0 for r in rows):
+    if any((int(r[0])-offset)%step != 0 for r in rows):
         raise ValueError('Bitget 캔들 시각 정렬 오류: 봉 간격 경계와 불일치')
     # Duplicate timestamps must not be silently reconciled.
     if len(set(r[0] for r in rows)) != len(rows):
@@ -383,4 +384,45 @@ def bitget_derivatives_snapshot(symbol,candles):
                 raise ValueError('Invalid Bitget funding rate')
             result['funding_rate']=value
     except Exception as exc: result['errors']['funding']=type(exc).__name__
+    # Public V3 history: compare exact period-end observations, never interpolate.
+    result['oi_history'] = {}
+    for period, step in [('15m',900000),('1h',3600000),('4h',14400000),('1d',86400000)]:
+        label = '24h' if period == '1d' else period
+        result['oi_change_'+label+'_pct'] = None
+        try:
+            payload = _get('/api/v3/market/open-interest-history',
+                           {'symbol':symbol,'period':period})
+            rows = payload.get('list') if isinstance(payload,dict) else None
+            if not isinstance(rows,list):
+                raise ValueError('Invalid OI history list')
+            points = {}
+            now = int(time.time()*1000)
+            for row in rows:
+                if not isinstance(row,dict) or row.get('symbol') != symbol:
+                    raise ValueError('Invalid OI history symbol')
+                ts = int(row['timestamp'])
+                raw = row['openInterest']
+                if isinstance(raw,bool):
+                    raise ValueError('Invalid OI value')
+                value = float(raw)
+                if ts <= 0 or not math.isfinite(value) or value <= 0:
+                    raise ValueError('Invalid OI observation')
+                if ts > now:
+                    continue
+                if ts in points and points[ts] != value:
+                    raise ValueError('Conflicting OI observations')
+                points[ts] = value
+            end = max(points, default=0)
+            start = end-step
+            if not end or now-end > step+300000 or start not in points:
+                raise ValueError('Missing or stale OI baseline')
+            change = (points[end]/points[start]-1)*100
+            result['oi_change_'+label+'_pct'] = round(change,5)
+            result['oi_history'][label] = {'start_ms':start,'end_ms':end,
+                'start_oi':points[start],'end_oi':points[end],'unit':'base_coin'}
+        except Exception as exc:
+            result['errors']['oi_history_'+label] = type(exc).__name__
+    if result['oi_history']:
+        result['oi_change_status'] = 'DIRECT_HISTORY' if len(result['oi_history']) == 4 else 'PARTIAL_DIRECT_HISTORY'
+        result['reason'] = 'Bitget V3 직접 조회 · 확정 기간 OI 변화 · 전체 CVD 미검증'
     return result
