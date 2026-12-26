@@ -19,7 +19,12 @@ _LAST_REQUEST=[0.0]
 
 def _get(path, params):
     """Bounded retries for rate limits; never substitute stale candles."""
-    for attempt in range(3):
+    # Optional derivatives must not block the confirmed-candle scanner.
+    optional = path in ('/api/v3/market/open-interest-history',
+                        '/api/v2/mix/market/open-interest',
+                        '/api/v2/mix/market/current-fund-rate')
+    attempts = 1 if optional else 3
+    for attempt in range(attempts):
         # Reserve a non-overlapping request slot under the lock. The actual
         # sleep and network I/O happen outside it, avoiding global scan stalls.
         with _REQUEST_LOCK:
@@ -30,9 +35,9 @@ def _get(path, params):
         if wait:
             time.sleep(wait)
         try:
-            r=SESSION.get(API+path,params=params,timeout=12)
+            r=SESSION.get(API+path,params=params,timeout=6 if optional else 12)
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
-            if attempt==2:
+            if attempt==attempts-1:
                 raise
             transport_retry=True
         else:
@@ -41,8 +46,8 @@ def _get(path, params):
             time.sleep(0.8*(attempt+1))
             continue
         if r.status_code==429:
-            if attempt==2:
-                raise ValueError('Bitget 요청 제한(HTTP 429): 재시도 3회 실패')
+            if attempt==attempts-1:
+                raise ValueError('Bitget 요청 제한(HTTP 429): 재시도 '+str(attempts)+'회 실패')
             retry_after=r.headers.get('Retry-After','')
             try:
                 parsed=float(retry_after)
@@ -54,10 +59,10 @@ def _get(path, params):
             time.sleep(delay)
             continue
         if r.status_code in (408, 500, 502, 503, 504):
-            if attempt == 2:
+            if attempt == attempts-1:
                 r.raise_for_status()
                 category='요청 시간 초과' if r.status_code==408 else '서버 오류'
-                raise ValueError('Bitget '+category+'(HTTP '+str(r.status_code)+'): 재시도 3회 실패')
+                raise ValueError('Bitget '+category+'(HTTP '+str(r.status_code)+'): 재시도 '+str(attempts)+'회 실패')
             time.sleep(0.8*(attempt+1))
             continue
         r.raise_for_status()
@@ -85,8 +90,8 @@ def _get(path, params):
                 raise ValueError('Bitget API 응답 데이터 구조 오류')
             return data
         if str(j.get('code')) in ('429','40015','40017'):
-            if attempt==2:
-                raise ValueError('Bitget API 요청 제한: 재시도 3회 실패')
+            if attempt==attempts-1:
+                raise ValueError('Bitget API 요청 제한: 재시도 '+str(attempts)+'회 실패')
             time.sleep(0.8*(attempt+1))
             continue
         raise ValueError('Bitget API error: '+str(j.get('msg','unknown'))[:100])
@@ -338,8 +343,11 @@ def fastest_candles(symbol,timeframe,exchanges=None):
             'candles':rows,'latency_ms':round((time.monotonic()-start)*1000),
             'source':'Bitget USDT-FUTURES REST','observed_at_ms':now}
 
-def bitget_derivatives_snapshot(symbol,candles):
+def bitget_derivatives_snapshot(symbol,candles, *, as_of_ms=None, include_5m=False):
     """Do not infer OI changes or complete CVD from isolated samples."""
+    from badang_oi_direct_516 import parse_history, normalize_history, recent_change
+    if as_of_ms is None:
+        as_of_ms = int(time.time()*1000)
     result={'source_exchange':'bitget','status':'RESEARCH_ONLY',
             'eligible_for_alert':False,'observed_at_ms':int(time.time()*1000),
             'oi_change_15m_pct':None,'oi_change_1h_pct':None,
@@ -352,25 +360,26 @@ def bitget_derivatives_snapshot(symbol,candles):
     try:
         rows=_get('/api/v2/mix/market/open-interest',
                   {'symbol':symbol,'productType':'USDT-FUTURES'})
-        if isinstance(rows,list):
-            rows=rows[0] if rows else {}
-        if isinstance(rows,dict):
-            oi=rows.get('openInterest')
-            if oi is None:
-                oi=rows.get('openInterestList')
-            if isinstance(oi,list):
-                oi=oi[0].get('size') if oi and isinstance(oi[0],dict) else None
-            if oi is None:
-                # Some Bitget OI payloads use size directly, including
-                # entries returned inside the open-interest list.
-                oi=rows.get('size')
-            if oi is not None:
-                if isinstance(oi,bool):
-                    raise ValueError('Invalid Bitget open interest')
-                value=float(oi)
-                if not math.isfinite(value) or value < 0:
-                    raise ValueError('Invalid Bitget open interest')
-                result['oi_contracts']=value
+        # V2 documented payload: one symbol, base-coin size, exchange ms.
+        if not isinstance(rows, dict):
+            raise ValueError('Invalid Bitget OI response')
+        entries = rows.get('openInterestList')
+        if not isinstance(entries, list) or len(entries) != 1 or not isinstance(entries[0], dict):
+            raise ValueError('Invalid Bitget OI list')
+        if entries[0].get('symbol') != symbol:
+            raise ValueError('Invalid Bitget OI symbol')
+        raw, raw_ts = entries[0].get('size'), rows.get('ts')
+        if isinstance(raw,bool) or isinstance(raw_ts,bool):
+            raise ValueError('Invalid Bitget open interest')
+        value, ts = float(raw), float(raw_ts)
+        received = int(time.time()*1000)
+        if (not math.isfinite(value) or value < 0 or not math.isfinite(ts)
+                or not ts.is_integer() or not received-120000 <= ts <= received+5000):
+            raise ValueError('Invalid/stale Bitget open interest')
+        result['oi_contracts']=value  # compatibility alias, quantity is base coin
+        result['oi_quantity_base']=value
+        result['oi_observed_at_ms']=int(ts)
+        result['oi_timestamp_kind']='exchange_observation'
     except Exception as exc: result['errors']['oi']=type(exc).__name__
     try:
         rows=_get('/api/v2/mix/market/current-fund-rate',
@@ -384,45 +393,42 @@ def bitget_derivatives_snapshot(symbol,candles):
                 raise ValueError('Invalid Bitget funding rate')
             result['funding_rate']=value
     except Exception as exc: result['errors']['funding']=type(exc).__name__
-    # Public V3 history: compare exact period-end observations, never interpolate.
+    # Public V3 history uses exact period-end timestamps. The history
+    # cutoff is the same scan timestamp as the closed candles.
     result['oi_history'] = {}
-    for period, step in [('15m',900000),('1h',3600000),('4h',14400000),('1d',86400000)]:
+    result['_oi_history_points'] = {}  # internal only; removed at API boundary
+    result['oi_history_as_of_ms'] = as_of_ms
+    periods = ['5m', '15m', '1h', '4h', '1d']
+    raw_series = {}
+    for period in periods:
         label = '24h' if period == '1d' else period
         result['oi_change_'+label+'_pct'] = None
         try:
             payload = _get('/api/v3/market/open-interest-history',
                            {'symbol':symbol,'period':period})
-            rows = payload.get('list') if isinstance(payload,dict) else None
-            if not isinstance(rows,list):
-                raise ValueError('Invalid OI history list')
-            points = {}
-            now = int(time.time()*1000)
-            for row in rows:
-                if not isinstance(row,dict) or row.get('symbol') != symbol:
-                    raise ValueError('Invalid OI history symbol')
-                ts = int(row['timestamp'])
-                raw = row['openInterest']
-                if isinstance(raw,bool):
-                    raise ValueError('Invalid OI value')
-                value = float(raw)
-                if ts <= 0 or not math.isfinite(value) or value <= 0:
-                    raise ValueError('Invalid OI observation')
-                if ts > now:
-                    continue
-                if ts in points and points[ts] != value:
-                    raise ValueError('Conflicting OI observations')
-                points[ts] = value
-            end = max(points, default=0)
-            start = end-step
-            if not end or now-end > step+300000 or start not in points:
-                raise ValueError('Missing or stale OI baseline')
-            change = (points[end]/points[start]-1)*100
-            result['oi_change_'+label+'_pct'] = round(change,5)
-            result['oi_history'][label] = {'start_ms':start,'end_ms':end,
-                'start_oi':points[start],'end_oi':points[end],'unit':'base_coin'}
+            points = parse_history(payload, symbol, period, as_of_ms)
+            raw_series[period] = points
+        except Exception as exc:
+            result['errors']['oi_history_'+label] = type(exc).__name__
+    series, alignment = normalize_history(raw_series, as_of_ms)
+    result['oi_history_alignment'] = alignment
+    result['_oi_history_points'] = series
+    for period in periods:
+        label = '24h' if period == '1d' else period
+        try:
+            if period not in series:
+                result['errors'].setdefault('oi_history_'+label,'TIMESTAMP_ALIGNMENT_UNVERIFIED')
+                continue
+            evidence = recent_change(series[period], period, as_of_ms)
+            if evidence is None:
+                result['errors']['oi_history_'+label] = 'MISSING_OR_STALE_ENDPOINT'
+                continue
+            result['oi_change_'+label+'_pct'] = evidence['oi_change_pct']
+            result['oi_history'][label] = evidence
         except Exception as exc:
             result['errors']['oi_history_'+label] = type(exc).__name__
     if result['oi_history']:
-        result['oi_change_status'] = 'DIRECT_HISTORY' if len(result['oi_history']) == 4 else 'PARTIAL_DIRECT_HISTORY'
-        result['reason'] = 'Bitget V3 직접 조회 · 확정 기간 OI 변화 · 전체 CVD 미검증'
+        count = sum(label in result['oi_history'] for label in ('15m','1h','4h','24h'))
+        result['oi_change_status'] = 'DIRECT_HISTORY' if count == 4 else 'PARTIAL_DIRECT_HISTORY'
+        result['reason'] = 'Bitget V3 직접 조회 · 완료 구간 마지막 관측값 비교 · 전체 CVD 미검증'
     return result

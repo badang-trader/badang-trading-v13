@@ -26,7 +26,7 @@ HTML = r'''<!doctype html>
 <div id="status" class="muted sub" role="status">분석을 시작하려면 종목을 조회하거나 새로고침을 눌러줘.</div><div id="updated" class="muted sub" style="margin-top:5px"></div></section>
 <div class="meta" style="justify-content:space-between;margin:22px 0 12px"><h2>종목별 분석</h2><div class="muted sub" id="range">한 종목씩 조회</div></div><div id="top-targets"></div><div class="cards" id="cards"><div class="panel empty muted">데이터를 불러오지 않았어.</div></div>
 <div id="research"></div>
-<p class="muted sub" style="margin-top:24px">OI는 현재 계약 수량이며 변화율이 아닙니다. 별도의 최근 체결 조회는 일부 표본을 제공하며 연속 CVD는 미검증입니다. VWAP은 봉 기반 근삿값입니다. 모든 판단은 연구용이며 투자 수익을 보장하지 않습니다.</p>
+<p class="muted sub" style="margin-top:24px">OI 현재 수량(기초자산 단위)과 과거 기간 변화율은 별도로 표시합니다. 별도의 최근 체결 조회는 일부 표본을 제공하며 연속 CVD는 미검증입니다. VWAP은 봉 기반 근삿값입니다. 모든 판단은 연구용이며 투자 수익을 보장하지 않습니다.</p>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id);let nextOffset=0,busy=false;
@@ -64,11 +64,21 @@ function entryCheckDetails(x){
   }
   return details;
 }
+function directOi(x){
+  const v=x.derivatives_same_exchange&&x.bitget_derivatives_snapshot?.source_exchange==='bitget'?x.bitget_derivatives_snapshot:{};
+  const date=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'미확인';
+  const quantity=Number.isFinite(v.oi_quantity_base)?fmt(v.oi_quantity_base,3)+' '+String(x.symbol||'').replace(/USDT$/,'')+' · '+date(v.oi_observed_at_ms)+' 조회':'조회 실패 또는 자료 없음';
+  const rows=['15m','1h','4h','24h'].map(k=>{
+    const h=v.oi_history?.[k];
+    return '<p class="sub">'+k+' · '+esc(Number.isFinite(h?.oi_change_pct)?(h.oi_change_pct>0?'+':'')+fmt(h.oi_change_pct,3)+'% · '+date(h.end_ms)+' 종료':'자료 부족 또는 조회 실패')+'</p>';
+  }).join('');
+  return '<div class="metric"><b>미결제약정(OI) · Bitget 직접 조회</b><p class="sub">현재 수량: '+esc(quantity)+'</p>'+rows+'<p class="sub muted">완료 구간 마지막 OI 관측값 비교 · 롱·숏 방향 단독 판단 불가 · 점수 미반영.</p></div>';
+}
 function flowStatus(x){
   const legs=Object.values(x.structure_427||{}).flatMap(f=>(f.wave?.alternatives||[])
     .flatMap(w=>w.flow_validation?.oi_legs||[]));
   const verified=legs.filter(leg=>leg.status==='ENDPOINTS_AVAILABLE').length;
-  const oi=verified ? '파동 OI 관측 '+verified+'/'+legs.length+'구간 (시작·종료 관측값)'
+  const oi=verified ? '파동 OI 관측 '+verified+'/'+legs.length+'구간 (완료 구간 관측값)'
     : '파동 OI 관측 자료 없음';
   const store=x.reversal_tracking_514?.status;
   const reversal=store==='SAVED' ? '반전 이력 저장됨'
@@ -218,7 +228,7 @@ function render(x){
   ${ready?'':`<p class="sub warn">${esc(entryReason(x))}</p>`}
   ${checks.map(text=>`<p class="sub warn">${esc(text)}</p>`).join('')}
   <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
-  <p class="sub flow">${esc(flowStatus(x))}</p>
+  ${directOi(x)}<p class="sub flow">${esc(flowStatus(x))}</p>
   <p class="sub">확정봉 ${quality.candles==='VERIFIED'?'검증 통과':'점검 필요'} · ${caveats} · 검증된 승률 자료 없음</p>
   <p class="sub">${esc(divergenceText(x))}</p><p class="sub">${levels}</p></div>
   <div class="grid">${metric(ready?'검증된 진입 기준가':'기술적 참고 진입가',fmt(plan.entry,8))}
