@@ -293,8 +293,8 @@ function summaryAudit521(x){
  const math=b?'기본 50'+families.map(z=>' + '+(lab[z.family]||'기타')+' '+Number(z.points)).join('')+' = '+Number(b.raw_score)+'점'+(b.capped_points?' (100점 상한)':''):'가산 근거 확인 불가';
  const missing=(a.missing_flow||[]).join(' · ');
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
- const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(ESC).join(' · ')+'</p>':'';
- const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(ESC).join(' · ')+'</p></details>':'';
+ const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
+ const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
  return '<div class="section"><h3>바당의 종합 판단</h3><p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
   +reasonsHtml+'<p><b>점수 구성:</b> '+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')

@@ -63,6 +63,25 @@ class SummaryTests(unittest.TestCase):
         self.assertFalse(summary_audit(x)['score_over_90'])
         x['technical_score']=True;self.assertEqual(summary_audit(x)['status'],'UNVERIFIED')
         x=self.fixture();x['technical_side']='SHORT';self.assertEqual(summary_audit(x)['status'],'UNVERIFIED')
+    def test_summary_ui_executes_high_score_wait(self):
+        import ast,json,re,subprocess,shutil
+        from pathlib import Path
+        if shutil.which('node') is None:self.skipTest('Node runtime not installed')
+        x=self.fixture();x['decision_427']['state']='WAIT'
+        x['entry_blockers']=['확정봉 가격 행동 진입 조건 미충족']
+        x['summary_audit_521']=summary_audit(x)
+        value=json.dumps(x,ensure_ascii=False)
+        for filename in ('app.py','badang_dashboard.py'):
+            tree=ast.parse(Path(filename).read_text())
+            html=next(v.value for v in ast.walk(tree) if isinstance(v,ast.Constant)
+                      and isinstance(v.value,str) and 'function summaryAudit521' in v.value)
+            scripts='\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',html,re.S))
+            start=scripts.index('function summaryAudit521(')
+            end=scripts.index('\nfunction ',start+1)
+            code='const e=String,esc=String;\n'+scripts[start:end]+'\nconst x='+value+';'
+            code+='const html=summaryAudit521(x);for(const s of ["진입 대기","96점","EMA 26","승률 아님","확정봉 가격 행동 진입 조건 미충족"])if(!html.includes(s))throw Error(s);'
+            subprocess.run(['node','-e',code],check=True,capture_output=True,text=True)
+
     def test_capped_score(self):
         x=self.fixture();e=x['score_evidence_521'];e['components']['LONG'].append({'family':'VOLUME','points':8,'reason':'volume'})
         x['technical_score']=x['long_score']=100;e['display_scores']['LONG']=100;e['raw_scores']['LONG']=104
