@@ -90,6 +90,21 @@ function rollingPanel518(x){
  }).join('');
  return '<p><b>공통 종료 시각: '+esc(date(r.anchor_ms))+'</b> · '+esc(r.price_frame||'')+'봉 기준 · 분석 시점 '+fmt(r.anchor_age_minutes,1)+'분 전</p>'+rows+'<p class="sub muted">모든 구간의 종료 시각이 같습니다. OI는 완료 구간 내 마지막 관측값이며 롱·숏 신규 진입이나 청산 방향을 구분할 수 없습니다. 점수 미반영.</p>';
 }
+function breakoutHorizons520(ev){
+ const r=ev?.breakout_horizons_520;
+ if(!r||r.status==='NOT_BREAKOUT')return '';
+ if(r.status!=='OBSERVED_BREAKOUT_CLOSE')return '<p class="muted">돌파 추적 보류 · 한 봉 양쪽 접촉 또는 기준 불일치</p>';
+ const pos={BEYOND_BREAKOUT_BOUNDARY:'돌파 방향 바깥',INSIDE:'가격대 내부',OPPOSITE_SIDE:'반대편 이탈'};
+ const pct=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(3)+'%':'미확인';
+ const rows=[1,3,6].map(k=>{
+   const v=r.horizons?.[String(k)];
+   if(!v||v.status!=='AVAILABLE')return '<p><b>+'+k+'봉:</b> 확정 대기 ('+Number(v?.available_bars||0)+'/'+k+'봉)</p>';
+   const track=v.first_opposite_close_bar!=null?' · '+Number(v.first_opposite_close_bar)+'번째 봉에서 반대편 마감 관측':v.all_closes_beyond_breakout?' · 모든 후속 종가 유지':' · 중간에 가격대 내부 마감 포함';
+   return '<p><b>+'+k+'봉:</b> '+esc(pos[v.close_position]||'미확인')+esc(track)+' · 방향 기준 종가 변화 '+esc(pct(v.directional_close_pct))+'</p>'
+    +'<small>최대 유리 '+esc(pct(v.max_favorable_pct))+' / 최대 불리 '+esc(pct(-v.max_adverse_pct))+'</small>';
+ }).join('');
+ return '<div class="section"><b>돌파 이후 1·3·6 확정봉 추적</b>'+rows+'<p class="muted">당시 고정 가격대 기준. 최대 유리·불리 움직임은 고저 범위 관측이며 체결·수익률 또는 발생 순서가 아닙니다.</p></div>';
+}
 function reactionPanel519(x){
  const r=x.level_reaction_519||{}, labels={SUPPORT:'지지',RESISTANCE:'저항'};
  const dt=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'미확인';
@@ -99,7 +114,8 @@ function reactionPanel519(x){
  if(r.status!=='AVAILABLE'&&r.status!=='PARTIAL')return '<div class="section"><h3>확정봉 지지·저항 반응</h3><p>검증된 Bitget 확정봉 부족으로 관측 보류</p></div>';
  const band=l=>price(l.lower)+' ~ '+price(l.upper);
  const rows=['SUPPORT','RESISTANCE'].map(side=>{
-   const ev=r.latest_events?.[side], l=r.latest_levels?.[side], f=ev?.follow_up;
+   const ev=r.latest_events?.[side], l=r.latest_levels?.[side], f=ev?.follow_up, earlier=r.latest_breakouts?.[side];
+   const previousBreak=earlier&&earlier.close_ms!==ev?.close_ms?'<div class="section"><b>별도 최근 '+labels[side]+' 돌파 · '+esc(dt(earlier.close_ms))+'</b><p>당시 가격대 '+esc(band(earlier.level))+' · 종가 '+esc(price(earlier.ohlcv?.close))+'</p><p>'+esc(marketFlowText517(earlier.market_context||{}))+'</p>'+breakoutHorizons520(earlier)+'</div>':'';
    const latest=l?'<p>마지막 '+labels[side]+' 관측대 '+esc(band(l))+' · '+esc(states[r.latest_states?.[side]]||'판단 보류')+'</p>':'<p>마지막 봉 기준 '+labels[side]+' 관측대 없음</p>';
    if(!ev)return latest+'<p>최근 '+Number(r.evaluated_bars||0)+'봉 중 관측대 산출 '+Number(r.eligible_bars_by_side?.[side]||0)+'봉 · '+(r.eligible_bars_by_side?.[side]?'접촉·이탈 관측 없음':'판정 가능한 피벗 부족')+'</p>';
    let later='이후 별도 확정봉 없음';
@@ -110,7 +126,7 @@ function reactionPanel519(x){
    }
    return latest+'<div class="section"><b>최근 '+labels[side]+' 사건 · '+esc(dt(ev.close_ms))+'</b><p>'+esc(ev.label_ko||'판단 보류')+' · 당시 관측대 '+esc(band(ev.level))+' · 종가 '+esc(price(ev.ohlcv?.close))+'</p>'
       +(ev.both_zones_touched?'<p>한 봉에서 양쪽 접촉 · 선후 순서 판별 불가</p>':'')
-      +'<p>'+esc(marketFlowText517(ev.market_context||{}))+'</p><p>'+esc(ev.market_context?.description_ko||'동일 구간 자료 부족')+'</p><p>'+esc(later)+'</p></div>';
+      +'<p>'+esc(marketFlowText517(ev.market_context||{}))+'</p><p>'+esc(ev.market_context?.description_ko||'동일 구간 자료 부족')+'</p><p>'+esc(later)+'</p>'+breakoutHorizons520(ev)+'</div>'+previousBreak;
  }).join('');
  return '<div class="section"><h3>확정봉 지지·저항 반응</h3><p>'+esc(r.timeframe||'')+'봉 · 마지막 마감 '+esc(dt(r.last_closed_ms))+'</p>'+rows+'<p class="muted">사건 전 64봉의 확인된 피벗과 14봉 평균 실제 변동폭(TR) ±15% 관측대. 현재 전략의 지지·저항과 별도이며 단일 봉의 움직임 순서, 미래 반등/돌파 지속 여부를 보장하지 않습니다. 점수 미반영.</p></div>';
 }

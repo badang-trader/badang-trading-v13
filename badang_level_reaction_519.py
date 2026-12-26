@@ -4,6 +4,7 @@ from badang_decision_427 import FRAME_MS, closed_bars, confirmed_turns
 from badang_oi_direct_516 import endpoint_change
 from badang_market_context_517 import interval_context
 from badang_market_rolling_518 import describe_context, WINDOWS
+from badang_breakout_followup_520 import breakout_horizons, BREAKOUT_DIRECTIONS
 
 LOOKBACK = 64
 RECENT = 12
@@ -82,7 +83,7 @@ def level_reactions(frame_data, index, series, mode, as_of_ms):
     out={'status':'UNAVAILABLE','source_exchange':'bitget','used_in_score':False,
          'lookback_bars':LOOKBACK,'recent_bars':RECENT,'pivot_window':PIVOT_WINDOW,
          'band_fraction_of_prior_mean_tr14':BAND_ATR_FRACTION,
-         'latest_levels':{},'latest_events':{}, 'latest_states':{}}
+         'latest_levels':{},'latest_events':{},'latest_breakouts':{}, 'latest_states':{}}
     if mode not in WINDOWS:
         return dict(out,reason='INVALID_MODE')
     period,tf,_=WINDOWS[mode]; step=FRAME_MS[tf]
@@ -127,7 +128,11 @@ def level_reactions(frame_data, index, series, mode, as_of_ms):
                 'ohlcv':dict(zip(('open','high','low','close','volume'),b[1:])),
                 'both_zones_touched':contacts>1,
                 'market_context':context,
-                'follow_up':follow_up(level,b,bars[i+1:],step)}
+                'follow_up':follow_up(level,b,bars[i+1:],step),
+                'breakout_horizons_520':breakout_horizons(level,b,bars[i+1:],step,state,contacts>1)}
+            # A later ordinary touch must not erase the previous breakout's follow-up.
+            if state in BREAKOUT_DIRECTIONS:
+                out['latest_breakouts'][side]=out['latest_events'][side]
     if not out['latest_levels'] and not out['latest_events']:
         out.update(status='PARTIAL',reason='NO_ELIGIBLE_CONFIRMED_PIVOTS')
     return out
