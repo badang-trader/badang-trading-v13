@@ -1,6 +1,6 @@
 import copy
 import unittest
-from badang_summary_audit_521 import summary_audit,CHECK_LABELS
+from badang_summary_audit_521 import summary_audit,CHECK_LABELS,price_location_522
 from badang_analysis_v13 import analyze,technical_direction
 from research_score_replay_521 import replay as replay_scores,validate,WINDOW
 
@@ -76,10 +76,58 @@ class SummaryTests(unittest.TestCase):
             html=next(v.value for v in ast.walk(tree) if isinstance(v,ast.Constant)
                       and isinstance(v.value,str) and 'function summaryAudit521' in v.value)
             scripts='\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',html,re.S))
-            start=scripts.index('function summaryAudit521(')
-            end=scripts.index('\nfunction ',start+1)
+            start=scripts.index('function chaseAlert522(')
+            end=scripts.index('\nfunction ',scripts.index('function summaryAudit521(',start))
             code='const e=String,esc=String;\n'+scripts[start:end]+'\nconst x='+value+';'
             code+='const html=summaryAudit521(x);for(const s of ["진입 대기","96점","EMA 26","승률 아님","확정봉 가격 행동 진입 조건 미충족"])if(!html.includes(s))throw Error(s);'
+            subprocess.run(['node','-e',code],check=True,capture_output=True,text=True)
+
+    def with_range(self,side,price):
+        x=self.fixture(side);x['recommendation']='WAIT';x['decision_427']['state']='WAIT'
+        x['structure_levels']={'status':'AVAILABLE','method':'PREVIOUS_CANDLES_RANGE',
+           'lookback_used':40,'excludes_latest_candle':True,
+           'support_reference':100,'resistance_reference':200}
+        x['entry_reference']=x['analysis_reference_price']=price
+        return x
+    def test_chase_both_directions_same_existing_threshold(self):
+        for side,price,status,pct in [('LONG',180,'CHASE_LONG',80),('LONG',200,'CHASE_LONG',100),
+                                     ('SHORT',120,'CHASE_SHORT',20),('SHORT',100,'CHASE_SHORT',0),
+                                     ('LONG',179.99,'NO_EDGE_WARNING',79.99),
+                                     ('SHORT',120.01,'NO_EDGE_WARNING',20.01)]:
+            a=summary_audit(self.with_range(side,price));loc=a['price_location_522']
+            self.assertEqual(loc['status'],status);self.assertAlmostEqual(loc['position_pct'],pct)
+            self.assertEqual(a['status'],'WAIT');self.assertEqual(a['technical_score'],96)
+            self.assertFalse(loc['used_in_score'])
+    def test_outside_and_no_false_chase_for_missing_data(self):
+        for side,price in [('LONG',201),('SHORT',99)]:
+            self.assertEqual(price_location_522(self.with_range(side,price),side)['status'],'RANGE_OUTSIDE')
+        for mut in (lambda x:x['structure_levels'].update(support_reference=None),
+                    lambda x:x['structure_levels'].update(resistance_reference=100),
+                    lambda x:x['structure_levels'].update(excludes_latest_candle=False),
+                    lambda x:x['structure_levels'].update(lookback_used=19),
+                    lambda x:x['data_quality'].update(candles='CHECK'),
+                    lambda x:x['candle_freshness_416']['1H'].update(ok=False),
+                    lambda x:x.update(analysis_reference_price=179),
+                    lambda x:x.update(recommendation='SHORT'),
+                    lambda x:x.update(exchange='okx')):
+            x=self.with_range('LONG',180);mut(x)
+            self.assertEqual(price_location_522(x,'LONG')['status'],'UNAVAILABLE')
+        self.assertEqual(price_location_522(self.with_range('LONG',180),'NEUTRAL')['status'],'DIRECTION_UNKNOWN')
+    def test_chase_warning_first_on_both_pages(self):
+        import ast,json,re,subprocess,shutil
+        from pathlib import Path
+        if shutil.which('node') is None:self.skipTest('Node runtime not installed')
+        cases=[]
+        for side,price in [('LONG',185),('SHORT',110),('LONG',150),('LONG',201)]:
+            x=self.with_range(side,price);x['summary_audit_521']=summary_audit(x);cases.append(x)
+        for filename in ('app.py','badang_dashboard.py'):
+            tree=ast.parse(Path(filename).read_text())
+            html=next(v.value for v in ast.walk(tree) if isinstance(v,ast.Constant)
+                      and isinstance(v.value,str) and 'function summaryAudit521' in v.value)
+            scripts='\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',html,re.S))
+            start=scripts.index('function chaseAlert522(');end=scripts.index('\nfunction ',scripts.index('function summaryAudit521(',start))
+            code='const e=String,esc=String;\n'+scripts[start:end]+'\nconst cases='+json.dumps(cases,ensure_ascii=False)+';'
+            code+='const h=cases.map(summaryAudit521);for(const [i,label] of [[0,"추격 롱 주의"],[1,"추격 숏 주의"],[3,"범위 이탈"]]){if(!h[i].includes(label)||h[i].indexOf(label)>h[i].indexOf("진입 대기")||h[i].indexOf(label)>h[i].indexOf("96점"))throw Error(label)} if(h[2].includes("position-alert"))throw Error("false positive");'
             subprocess.run(['node','-e',code],check=True,capture_output=True,text=True)
 
     def test_capped_score(self):

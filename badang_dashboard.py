@@ -18,7 +18,7 @@ HTML = r'''<!doctype html>
   .search{display:grid;grid-template-columns:minmax(0,1fr)}
   .search input{width:100%}
 }
-</style></head><body><main>
+.position-alert{background:#4b3528;border:1px solid #a97b46;border-radius:10px;padding:10px 12px;margin:8px 0;color:#ffe0a7;overflow-wrap:anywhere}.position-alert p{margin:5px 0}.position-alert small{font-size:12px}</style></head><body><main>
 <header><div><h1>🌊 BADANG <span style="color:#75b5ff">Trading</span></h1><div class="muted sub">v1.7.2 · 실시간 요청형 분석 대시보드 · 자동매매 아님</div></div><a href="/">기존 화면 ↗</a></header>
 <section class="stats"><div class="panel"><div class="muted sub">조회 완료</div><div class="number" id="total">–</div></div><div class="panel"><div class="muted sub">LONG</div><div class="number up" id="long">–</div></div><div class="panel"><div class="muted sub">SHORT</div><div class="number down" id="short">–</div></div></section>
 <section class="panel"><div class="toolbar"><label>분석 모드 <select id="mode"><option value="scalp">단타 (15m·30m·1H)</option><option value="swing">스윙 (1H·4H·1D)</option></select></label><button class="primary" id="load">분석 새로고침</button><button id="next" disabled>다음 종목</button></div>
@@ -280,6 +280,21 @@ function topTargets(item){
   }).join('');
   return '<section class="panel research"><h2>'+esc(item.symbol)+' · 주요 목표가와 반전 강도</h2><p class="sub muted">100점 기준 기술적 강도 · 목표 점수는 ATR 거리 기반 임시 지표이며 실제 확률이 아닙니다.</p>'+'<p class="sub">OBV 다이버전스 (참고·점수 미반영): '+(obvText||'확정 근거 없음')+'</p>'+(groups||'반전 구간 자료 없음')+'</section>';
 }
+function chaseAlert522(a){
+ const v=a?.price_location_522||{}, status=v.status;
+ const pct=Number.isFinite(v.position_pct)?v.position_pct.toFixed(1)+'%':'미확인';
+ const where=(v.timeframe||'')+'봉 · 최근 '+Number(v.lookback_used||0)+'개 관찰 범위 위치 '+pct;
+ if(status==='CHASE_LONG'||status==='CHASE_SHORT'){
+   const isLong=status==='CHASE_LONG';
+   const label=isLong?'추격 롱 주의':'추격 숏 주의';
+   const why=isLong?'가격이 관찰 범위 상단 20% 안에 있습니다.':'가격이 관찰 범위 하단 20% 안에 있습니다.';
+   return '<div class="position-alert"><b>⚠ '+label+'</b><p>'+esc(why)+' '+esc(where)+'</p><small>기술적 우세 방향 기준 · 점수·진입 판단과 별도인 위치 경고</small></div>';
+ }
+ if(status==='RANGE_OUTSIDE')return '<div class="position-alert"><b>⚠ 범위 이탈 · 돌파 확인 필요</b><p>'+esc(where)+' · 돌파 지속 여부 미확정</p></div>';
+ if(status==='NO_EDGE_WARNING')return '';
+ if(status==='DIRECTION_UNKNOWN')return '<p class="muted">방향 미확정 · 추격 주의 판정 보류</p>';
+ return '<p class="muted">가격 위치 판단 보류 · 검증된 범위 자료 부족</p>';
+}
 function summaryAudit521(x){
  const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
  const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
@@ -295,7 +310,7 @@ function summaryAudit521(x){
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
  const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
  const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
- return '<div class="section"><h3>바당의 쉬운 판단</h3><p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
+ return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+'<p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
   +reasonsHtml+'<p><b>점수 구성:</b> '+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
   +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')

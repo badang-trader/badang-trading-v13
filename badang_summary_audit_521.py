@@ -54,6 +54,52 @@ def _score_breakdown(item):
            'families':[{'family':f,'points':sums[f]} for f in FAMILY_ORDER if f in sums]}
     return family_by_side
 
+def price_location_522(item, side):
+    """Expose the existing 20% range-edge warning, not a new signal.
+
+    Uses the technical direction even if entry is WAIT. Price range is the
+    scanner's previous-candles description, not a proven support/resistance zone.
+    """
+    result={'status':'UNAVAILABLE','label_ko':'가격 위치 판단 보류',
+            'direction':side if side in ('LONG','SHORT') else None,
+            'position_pct':None,'used_in_score':False,'edge_threshold_pct':20,
+            'reason':'RANGE_OR_CANDLE_EVIDENCE_MISSING'}
+    if side not in ('LONG','SHORT'):
+        return dict(result,status='DIRECTION_UNKNOWN',reason='TECHNICAL_DIRECTION_UNKNOWN')
+    item=_dict(item); mode=item.get('mode'); primary=FRAMES.get(mode,())
+    quality=_dict(item.get('data_quality')); freshness=_dict(item.get('candle_freshness_416'))
+    if (not primary or item.get('exchange')!='bitget' or quality.get('candles')!='VERIFIED'
+            or quality.get('cross_exchange') is True or _dict(freshness.get(primary[0])).get('ok') is not True):
+        return dict(result,reason='PRIMARY_CANDLES_NOT_VERIFIED')
+    result['timeframe']=primary[0]
+    raw=_dict(item.get('structure_levels'))
+    lo,hi,price=raw.get('support_reference'),raw.get('resistance_reference'),item.get('entry_reference')
+    count=raw.get('lookback_used')
+    if (raw.get('status')!='AVAILABLE' or raw.get('method')!='PREVIOUS_CANDLES_RANGE'
+            or raw.get('excludes_latest_candle') is not True
+            or type(count) is not int or not 20<=count<=40
+            or not all(_num(v) and v>0 for v in (lo,hi,price)) or hi<=lo):
+        return result
+    ref=item.get('analysis_reference_price')
+    if not _num(ref) or ref<=0 or ref!=price:
+        return dict(result,reason='ANALYSIS_REFERENCE_PRICE_MISMATCH')
+    recommendation=item.get('recommendation')
+    if recommendation in ('LONG','SHORT') and recommendation!=side:
+        return dict(result,reason='TECHNICAL_AND_CANDIDATE_SIDE_CONFLICT')
+    pct=(price-lo)/(hi-lo)*100
+    if not math.isfinite(pct):
+        return result
+    result.update(position_pct=round(pct,3),range_low=lo,range_high=hi,
+                  reference_price=price,lookback_used=count,reason=None,
+                  direction_basis='TECHNICAL_SIDE')
+    if pct<0 or pct>100:
+        return dict(result,status='RANGE_OUTSIDE',label_ko='범위 이탈 · 돌파 확인 필요')
+    if side=='LONG' and pct>=80:
+        return dict(result,status='CHASE_LONG',label_ko='추격 롱 주의')
+    if side=='SHORT' and pct<=20:
+        return dict(result,status='CHASE_SHORT',label_ko='추격 숏 주의')
+    return dict(result,status='NO_EDGE_WARNING',label_ko='가격 범위 가장자리 주의 조건 미해당')
+
 def summary_audit(item):
     """Describe score and the authoritative existing gates side by side."""
     item=_dict(item)
@@ -63,6 +109,7 @@ def summary_audit(item):
         'order_authorized':False,'entry_check_status':'UNKNOWN',
         'reasons':[],'checks':[],'timeframes':[],
         'score_breakdown':None,
+        'price_location_522':price_location_522({},None),
         'note_ko':'기술적 점수는 지표 일치 점수이며 승률·매매 성공 확률이 아닙니다.'}
     score=item.get('technical_score');long=item.get('long_score');short=item.get('short_score')
     side=item.get('technical_side')
@@ -73,6 +120,7 @@ def summary_audit(item):
         result['reasons']=['롱·숏 점수와 우세 방향 불일치'];return result
     result.update(technical_score=score,technical_side=side,score_over_90=score>90,
                   long_score=long,short_score=short,score_gap=abs(long-short))
+    result['price_location_522']=price_location_522(item,side)
     breakdown=_score_breakdown(item)
     result['score_breakdown']=breakdown
     score_ev=_dict(item.get('score_evidence_521'))
