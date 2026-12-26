@@ -295,6 +295,21 @@ function chaseAlert522(a){
  if(status==='DIRECTION_UNKNOWN')return '<p class="muted">방향 미확정 · 추격 주의 판정 보류</p>';
  return '<p class="muted">가격 위치 판단 보류 · 검증된 범위 자료 부족</p>';
 }
+function watch523(x){
+ const w=x.pullback_watch_523||{};
+ return w.status==='PULLBACK_WATCH'||w.status==='PULLBACK_REBOUND';
+}
+function pullback523(x){
+ const w=x.pullback_watch_523||{};
+ if(!watch523(x))return x.technical_side==='LONG'&&Number(x.technical_score)>=80&&w.reason?'<p class="muted">눌림목 관찰 보류 · '+esc(w.reason)+'</p>':'';
+ const p=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumSignificantDigits:9}):'미확인';
+ const confirmed=w.status==='PULLBACK_REBOUND';
+ const title=confirmed?'눌림목 반등 확인 · 관찰 후보':'눌림목 형성 · 반등 대기';
+ const frames=(w.upper_frames||[]).join('·');
+ return '<div class="position-alert" style="background:#123e3a;border-color:#31736b;color:#bbf7df"><b>'+title+'</b><p>'+esc(frames)+' 상승 · '+esc(w.timeframe)+' '+esc(w.support_basis)+' 관찰대 '+p(w.zone_low)+' ~ '+p(w.zone_high)+'</p>'
+ +'<p>'+(confirmed?'최근 확정봉이 반등 기준을 상향 마감':'확정봉 종가 '+p(w.rebound_reference)+' 상향 확인 필요')+' · 관찰대 하단 '+p(w.invalidation_reference)+' 아래 마감 시 관찰 종료</p>'
+ +'<p>이전 고점 참고 '+p(w.previous_high)+' · 종가 '+p(w.reference_price)+'</p><small>실험적 관찰 후보 · 수익성 미검증 · 기존 진입 판단과 별도</small></div>';
+}
 function summaryAudit521(x){
  const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
  const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
@@ -310,7 +325,7 @@ function summaryAudit521(x){
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
  const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
  const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
- return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+'<p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
+ return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+'<p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
   +reasonsHtml+'<p><b>점수 구성:</b> '+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
   +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')
@@ -370,13 +385,13 @@ async function load(next=false,symbol=''){
     if(data.error)throw new Error(data.error);
     const analyzed=Array.isArray(data.results)?data.results:[];
     const candidates=new Set((data.technical_candidates||[]).map(x=>x.symbol));
-    const rows=analyzed.filter(x=>candidates.has(x.symbol));
+    const rows=analyzed.filter(x=>candidates.has(x.symbol)||watch523(x));
     nextOffset=data.next_offset;
     $('total').textContent=analyzed.length;
     $('long').textContent=rows.filter(x=>x.technical_side==='LONG').length;
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
     const visible=symbol?analyzed:rows;
-    $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 80점 이상 롱·숏 후보가 없습니다.</div>';
+    $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 기술적 후보 또는 눌림목 관찰 후보가 없습니다.</div>';
     const fold=(label,html)=>html?'<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+esc(label)+'</summary>'+html+'</details>':'';
     $('top-targets').innerHTML=analyzed.map(x=>fold(x.symbol+' · 가까운 지지·저항 (100점)',nearbyLevels(x))+fold(x.symbol+' · 주요 지지·저항 및 목표가',topTargets(x))).join('');
     $('research').innerHTML=analyzed.map(x=>fold(x.symbol+' · 세부 파동 및 기술적 근거',renderResearch(x))).join('');
