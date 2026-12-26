@@ -627,9 +627,30 @@ def analyze(
 
     reasons_long = []
     reasons_short = []
+    # Keep original score weights and record every contribution, before clipping.
+    # Indicator families are informational; multiple EMA conditions are not
+    # independent evidence. Live scans do not pass funding or OI into analyze().
+    components = {'LONG': [], 'SHORT': []}
 
     def score(side, points, reason):
         nonlocal long_score, short_score
+        if reason.startswith('EMA'):
+            family = 'EMA'
+        elif reason.startswith('MACD'):
+            family = 'MACD'
+        elif 'divergence' in reason or reason.startswith('RSI'):
+            family = 'RSI'
+        elif reason.startswith('rising volume'):
+            family = 'VOLUME'
+        elif 'trendline' in reason:
+            family = 'TRENDLINE'
+        elif 'funding' in reason:
+            family = 'FUNDING'
+        elif reason.startswith('OI'):
+            family = 'OI'
+        else:
+            family = 'OTHER'
+        components[side.upper()].append({'family': family, 'points': points, 'reason': reason})
 
         if side == 'long':
             long_score += points
@@ -784,8 +805,16 @@ def analyze(
                 'OI rising while price falls'
             )
 
+    raw_scores = {'LONG': long_score, 'SHORT': short_score}
     long_score = min(100, long_score)
     short_score = min(100, short_score)
+    score_evidence = {
+        'baseline': 50, 'cap': 100, 'candle_count': len(rows),
+        'raw_scores': raw_scores, 'display_scores': {'LONG': long_score, 'SHORT': short_score},
+        'components': components, 'score_is_probability': False,
+        'funding_input_used': f is not None and math.isfinite(f),
+        'oi_input_used': oi is not None and math.isfinite(oi),
+    }
 
     side = (
         'LONG'
@@ -884,6 +913,7 @@ def analyze(
         'candidate_side': side,
         'long_score': long_score,
         'short_score': short_score,
+        'score_evidence_521': score_evidence,
         'entry_reference': p,
         'stop_loss': stop,
         'take_profit_1': target1,

@@ -1,0 +1,96 @@
+import copy
+import unittest
+from badang_summary_audit_521 import summary_audit,CHECK_LABELS
+from badang_analysis_v13 import analyze,technical_direction
+from research_score_replay_521 import replay as replay_scores,validate,WINDOW
+
+class SummaryTests(unittest.TestCase):
+    def fixture(self,side='LONG'):
+        other='SHORT' if side=='LONG' else 'LONG'
+        score=96
+        breakdown=[{'family':'EMA','points':18,'reason':'EMA alignment'},
+                  {'family':'EMA','points':8,'reason':'EMA20/50'},
+                  {'family':'MACD','points':12,'reason':'MACD'},
+                  {'family':'RSI','points':8,'reason':'RSI'}]
+        return {'mode':'swing','exchange':'bitget','technical_side':side,'technical_score':score,
+            'long_score':score if side=='LONG' else 50,'short_score':score if side=='SHORT' else 50,
+            'score_evidence_521':{'baseline':50,'cap':100,'raw_scores':{side:96,other:50},
+                'display_scores':{side:96,other:50},'components':{side:breakdown,other:[]},
+                'score_is_probability':False,'oi_input_used':False,'funding_input_used':False},
+            'signal_precision_418':{'status':'CANDIDATE','checks':{key:{'passed':True} for key in CHECK_LABELS}},
+            'decision_427':{'state':'READY_REVIEW','side':side,'plan':{'rr1_net_estimate':1.75}},
+            'integrated_audit_439':{'status':'REVIEW_ONLY','direction':side,'missing_flow':['CVD 자료 없음']},
+            'data_quality':{'candles':'VERIFIED','cross_exchange':False},
+            'candle_freshness_416':{tf:{'ok':True} for tf in ('1H','4H','1D')},
+            'timeframe_trends':{tf:'UP' if side=='LONG' else 'DOWN' for tf in ('1H','4H','1D')},
+            'recommendation':side,'entry_blockers':[]}
+    def test_high_score_wait(self):
+        x=self.fixture();x['decision_427']['state']='WAIT';x['decision_427']['reasons']=['확정봉 가격 행동 없음'];x['integrated_audit_439']['status']='WAIT'
+        x['signal_precision_418']['status']='WAIT';x['signal_precision_418']['checks']['closed_candle_pattern']={'passed':False,'reason':'확정봉 가격 행동 없음'}
+        x['entry_blockers']=['확정봉 가격 행동 없음']
+        r=summary_audit(x)
+        self.assertEqual(r['status'],'WAIT');self.assertTrue(r['score_over_90'])
+        self.assertEqual(r['reasons'][0],'확정봉 가격 행동 없음')
+        self.assertFalse(r['order_authorized']);self.assertIsNone(r['probability'])
+        self.assertEqual(r['score_breakdown']['LONG']['families'][0],{'family':'EMA','points':26})
+    def test_ready_only_both_directions(self):
+        for direction in ('LONG','SHORT'):
+            r=summary_audit(self.fixture(direction))
+            self.assertEqual(r['status'],'REVIEW_ONLY')
+            self.assertEqual(r['rr1_net_estimate'],1.75)
+            self.assertFalse(r['order_authorized'])
+            self.assertFalse(r['oi_in_score'])
+    def test_missing_and_contradictory_evidence_fails_closed(self):
+        for field in ('score_evidence_521','signal_precision_418','decision_427','integrated_audit_439','data_quality','candle_freshness_416'):
+            x=self.fixture();x.pop(field)
+            self.assertNotEqual(summary_audit(x)['status'],'REVIEW_ONLY',field)
+        for mutate in (lambda x:x['decision_427'].update(side='SHORT'),
+                       lambda x:x['integrated_audit_439'].update(direction='SHORT'),
+                       lambda x:x['timeframe_trends'].update({'4H':'DOWN'}),
+                       lambda x:x['score_evidence_521']['components']['LONG'][0].update(points=19),
+                       lambda x:x['data_quality'].update(cross_exchange=True),
+                       lambda x:x['signal_precision_418']['checks']['risk_distance'].update(passed=False),
+                       lambda x:x['decision_427']['plan'].update(rr1_net_estimate=None),
+                       lambda x:x['entry_blockers'].append('차단됨')):
+            x=self.fixture();mutate(x)
+            self.assertNotEqual(summary_audit(x)['status'],'REVIEW_ONLY')
+    def test_exact_threshold_and_neutral(self):
+        x=self.fixture()
+        x['technical_score']=x['long_score']=90
+        x['score_evidence_521']['components']['LONG'][0]['points']=12
+        x['score_evidence_521']['display_scores']['LONG']=90
+        x['score_evidence_521']['raw_scores']['LONG']=90
+        self.assertFalse(summary_audit(x)['score_over_90'])
+        x['technical_score']=True;self.assertEqual(summary_audit(x)['status'],'UNVERIFIED')
+        x=self.fixture();x['technical_side']='SHORT';self.assertEqual(summary_audit(x)['status'],'UNVERIFIED')
+    def test_capped_score(self):
+        x=self.fixture();e=x['score_evidence_521'];e['components']['LONG'].append({'family':'VOLUME','points':8,'reason':'volume'})
+        x['technical_score']=x['long_score']=100;e['display_scores']['LONG']=100;e['raw_scores']['LONG']=104
+        r=summary_audit(x);self.assertEqual(r['score_breakdown']['LONG']['capped_points'],4)
+
+class ReplayTests(unittest.TestCase):
+    def archive(self):
+        step=3600000;start=1800000000000//step*step
+        raw=[]
+        for i in range(WINDOW-1+20):
+            p=100+i*.02
+            raw.append([start+(i-WINDOW+1)*step,p,p+1,p-1,p+.1,100+i])
+        return {'source_exchange':'bitget','symbol':'TESTUSDT','timeframe':'1H','start_ms':start,
+            'end_ms':start+20*step,'raw_candles':raw}
+    def test_score_evidence_exact(self):
+        r=self.archive();a=analyze(r['raw_candles'][:WINDOW],mode='swing')
+        e=a['score_evidence_521'];self.assertEqual(e['candle_count'],349)
+        for side,k in [('LONG','long_score'),('SHORT','short_score')]:
+            self.assertEqual(e['raw_scores'][side],50+sum(c['points'] for c in e['components'][side]))
+            self.assertEqual(a[k],min(e['raw_scores'][side],100))
+        self.assertEqual(technical_direction(a)['technical_score'],max(a['long_score'],a['short_score']))
+    def test_partition_and_future_mutation(self):
+        r=self.archive();lo=r['start_ms'];hi=lo+9*3600000
+        a=replay_scores(r,lo,hi);self.assertEqual(len(a['samples']),2)
+        self.assertEqual(a['samples'][1]['outcomes']['6']['status'],'PENDING')
+        changed=copy.deepcopy(r);changed['raw_candles'][-1][2]+=10
+        self.assertEqual(a,replay_scores(changed,lo,hi))
+        bad=copy.deepcopy(r);bad['raw_candles'][1][0]=bad['raw_candles'][0][0]
+        with self.assertRaises(ValueError):validate(bad)
+
+if __name__=='__main__':unittest.main()

@@ -280,9 +280,32 @@ function topTargets(item){
   }).join('');
   return '<section class="panel research"><h2>'+esc(item.symbol)+' · 주요 목표가와 반전 강도</h2><p class="sub muted">100점 기준 기술적 강도 · 목표 점수는 ATR 거리 기반 임시 지표이며 실제 확률이 아닙니다.</p>'+'<p class="sub">OBV 다이버전스 (참고·점수 미반영): '+(obvText||'확정 근거 없음')+'</p>'+(groups||'반전 구간 자료 없음')+'</section>';
 }
+function summaryAudit521(x){
+ const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
+ const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
+ const tfKo={UP:'상승',DOWN:'하락',NEUTRAL:'중립',UNAVAILABLE:'미확인'};
+ const lab={EMA:'EMA',MACD:'MACD',RSI:'RSI·다이버전스',VOLUME:'거래량',TRENDLINE:'추세선',FUNDING:'펀딩',OI:'OI',OTHER:'기타'};
+ const checks=a.checks||[], reasons=a.reasons||[], tr=a.timeframes||[];
+ const b=a.score_breakdown?.[side], families=b?.families||[];
+ const score=Number.isFinite(a.technical_score)?a.technical_score+'점':'미확인';
+ const color=state==='REVIEW_ONLY'?'':'warning';
+ const title=state==='REVIEW_ONLY'?'기존 진입 조건 통과 · 수동 검토':state==='WAIT'?'진입 대기 · 점수와 별도':'종합 판단 검증 불가';
+ const math=b?'기본 50'+families.map(z=>' + '+(lab[z.family]||'기타')+' '+Number(z.points)).join('')+' = '+Number(b.raw_score)+'점'+(b.capped_points?' (100점 상한)':''):'가산 근거 확인 불가';
+ const missing=(a.missing_flow||[]).join(' · ');
+ const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
+ const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(ESC).join(' · ')+'</p>':'';
+ const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(ESC).join(' · ')+'</p></details>':'';
+ return '<div class="section"><h3>바당의 종합 판단</h3><p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
+  +reasonsHtml+'<p><b>점수 구성:</b> '+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p>'
+  +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
+  +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')
+  +(a.oi_in_score===false?'<p class="muted">현재 OI는 기술적 점수에 미반영 · 파동 및 수급 자료는 별도 참고.</p>':'')
+  +(missing?'<p class="muted">'+esc(missing)+'</p>':'')
+  +more+'<details><summary>기존 진입 조건별 확인</summary>'+checks.map(c=>'<p>'+esc(c.label_ko)+' · '+({PASS:'통과',FAIL:'미통과',PENDING:'판정 대기',UNKNOWN:'미확인'}[c.status]||'미확인')+(c.status!=='PASS'&&c.reason?' — '+esc(c.reason):'')+'</p>').join('')+'</details></div>';
+}
 function render(x){
   const side=x.technical_side;
-  const ready=x.decision_427?.state==='READY_REVIEW'&&x.integrated_audit_439?.status==='REVIEW_ONLY';
+  const ready=x.summary_audit_521?.status==='REVIEW_ONLY'&&x.decision_427?.state==='READY_REVIEW'&&x.integrated_audit_439?.status==='REVIEW_ONLY';
   const plan=(ready?x.decision_427?.plan:x.technical_plan)||{};
   const frames=x.mode==='swing'?['1H','4H','1D']:['15m','30m','1H'];
   const quality=x.data_quality||{};
@@ -295,10 +318,9 @@ function render(x){
   const checks=ready?[]:entryCheckDetails(x);
   const trendSummary=frames.map(tf=>tf+' '+({UP:'상승',DOWN:'하락',NEUTRAL:'중립'}[x.timeframe_trends?.[tf]]||'미확인')).join(' · ');
   const scoreSummary='롱 '+fmt(x.long_score,0)+'점 / 숏 '+fmt(x.short_score,0)+'점';
-  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${side}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} ${fmt(x.technical_score,0)}점</span></div>
-  <div class="metric"><strong>바당의 쉬운 판단 · ${ready?'진입 조건 충족':'진입 대기 · 기술적 후보'}</strong>
-  ${ready?'':`<p class="sub warn">${esc(entryReason(x))}</p>`}
-  ${checks.map(text=>`<p class="sub warn">${esc(text)}</p>`).join('')}
+  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 기술점수 ${fmt(x.technical_score,0)}점</span></div>
+  ${summaryAudit521(x)}
+  <div class="metric">
   <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
   ${directOi(x)}<p class="sub flow">${esc(flowStatus(x))}</p>
   <p class="sub">확정봉 ${quality.candles==='VERIFIED'?'검증 통과':'점검 필요'} · ${caveats} · 검증된 승률 자료 없음</p>
