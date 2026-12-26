@@ -330,6 +330,31 @@ function combinedPanel524(x){
  const cap=c.gate_adjustment<0?'<p class="warning">기존 검증 미통과 · '+esc(c.raw_score)+'점에서 '+esc(c.score)+'점으로 제한</p>':'';
  return '<p class="'+(ready?'':'warning')+'"><b style="font-size:1.45em">종합점수 '+esc(c.score)+'점 / 100</b></p><p class="'+(ready?'':'warning')+'"><b>'+esc(label)+'</b></p>'+bars+cap+'<p class="muted">기술적 방향·추세·시점·위험을 합친 조건 충족 점수 (승률 아님). 90점 이상은 기존 검토 조건을 통과한 경우만 표시.</p>';
 }
+
+function opportunity525(x){
+ const o=x.opportunity_525||{};
+ if(o.version!=='5.25'||!Number.isInteger(o.score)||o.score<0||o.score>100||o.review_eligible!==ready524(x)||o.order_authorized!==false)return null;
+ if((o.score>=90&&!ready524(x))||(o.watch_candidate===true&&ready524(x)))return null;
+ return o;
+}
+function priority525(x){const o=opportunity525(x);return !!o&&(o.watch_candidate===true||o.review_eligible===true);}
+function opportunityPanel525(x){
+ const o=opportunity525(x),ready=ready524(x);
+ if(!x.opportunity_525)return combinedPanel524(x);
+ if(!o)return '<p class="warning"><b>후보 점수 미확인 · 기존 진입 준비도 참조</b></p>'+combinedPanel524(x);
+ const n=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumSignificantDigits:9}):'미확인';
+ const pct=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(3)+'%':'미확인';
+ const oi=o.oi||{},rows=(oi.windows||[]).filter(w=>Number.isFinite(w.price_change_pct)&&Number.isFinite(w.oi_change_pct));
+ const flow=rows.length&&['AVAILABLE','PARTIAL'].includes(oi.status)?'<p><b>미결제약정 · Bitget'+(oi.status==='PARTIAL'?' (일부 구간)':'')+'</b> '+rows.map(w=>esc(w.window)+' 가격 '+pct(w.price_change_pct)+' / OI '+pct(w.oi_change_pct)).join(' · ')+'</p><small>같은 확정 구간 변화 · 매수·매도 방향을 단정하지 않음 · 점수 가산 없음</small>':'<p class="muted">미결제약정 · 같은 구간 가격/OI 비교 미확인</p>';
+ const room=o.structure_room||{};
+ const rr=room.status==='AVAILABLE'?'<p class="'+(room.net_rr_reference<1?'warning':'')+'"><b>'+esc(room.label_ko)+' '+n(room.near_level)+'</b> ('+esc(room.near_level_frame)+') · 비용 반영 참고 손익비 '+n(room.net_rr_reference)+'R'+(room.net_rr_reference<1?' · 여유 부족':'')+'</p><small>가까운 관측 가격대 기준 · 주문·목표가 아님</small>':'<p class="muted">가까운 지지·저항 손익 여유 미확인</p>';
+ const bars=(o.components||[]).map(v=>'<p>'+esc(v.label_ko)+' '+n(v.points)+' / '+n(v.max)+' · '+esc(v.detail_ko||'')+'</p>').join('');
+ const cap=o.gate_adjustment<0?'<p class="muted">기존 진입 검증 미통과로 89점 상한 적용</p>':'';
+ return '<p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p class="'+(priority525(x)?'':'warning')+'"><b>'+esc(o.label_ko)+'</b> · '+(ready?'기존 진입 조건 통과':'직접 판단용 · 진입 검증 미통과')+'</p>'+flow+room
+ +'<p class="muted">진입 준비도 '+n(o.entry_readiness_score)+'점 / 100 · 후보점수는 승률이 아닙니다.</p>'
+ +'<details><summary>후보점수 구성 및 기존 진입 준비도</summary>'+bars+cap+combinedPanel524(x)+'</details>';
+}
+
 function summaryAudit521(x){
  const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
  const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
@@ -345,7 +370,7 @@ function summaryAudit521(x){
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
  const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
  const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
- return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+combinedPanel524(x)+'<p class="muted"><b>기존 기술적 '+sideKo+' 방향 점수 참고: '+esc(score)+'</b></p>'
+ return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+opportunityPanel525(x)+'<p class="muted"><b>기존 기술적 '+sideKo+' 방향 점수 참고: '+esc(score)+'</b></p>'
   +reasonsHtml+'<details><summary>기존 기술적 점수 구성</summary><p>'+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p></details>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
   +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')
@@ -368,7 +393,7 @@ function render(x){
   const checks=ready?[]:entryCheckDetails(x);
   const trendSummary=frames.map(tf=>tf+' '+({UP:'상승',DOWN:'하락',NEUTRAL:'중립'}[x.timeframe_trends?.[tf]]||'미확인')).join(' · ');
   const scoreSummary='롱 '+fmt(x.long_score,0)+'점 / 숏 '+fmt(x.short_score,0)+'점';
-  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 종합 ${Number.isFinite(combined524(x)?.score)?fmt(combined524(x).score,0)+'점':'미확인'}</span></div>
+  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 후보 ${Number.isFinite(opportunity525(x)?.score??combined524(x)?.score)?fmt(opportunity525(x)?.score??combined524(x)?.score,0)+'점':'미확인'}</span></div>
   ${summaryAudit521(x)}
   <div class="metric">
   <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
@@ -405,12 +430,12 @@ async function load(next=false,symbol=''){
     if(data.error)throw new Error(data.error);
     const analyzed=Array.isArray(data.results)?data.results:[];
     const candidates=new Set((data.technical_candidates||[]).map(x=>x.symbol));
-    const rows=analyzed.filter(x=>candidates.has(x.symbol)||watch523(x));
+    const rows=analyzed.filter(x=>candidates.has(x.symbol)||watch523(x)||priority525(x));
     nextOffset=data.next_offset;
     $('total').textContent=analyzed.length;
     $('long').textContent=rows.filter(x=>x.technical_side==='LONG').length;
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
-    const visible=(symbol?analyzed:rows).slice().sort((a,b)=>(combined524(b)?.score??-1)-(combined524(a)?.score??-1));
+    const visible=(symbol?analyzed:rows).slice().sort((a,b)=>(opportunity525(b)?.score??combined524(b)?.score??-1)-(opportunity525(a)?.score??combined524(a)?.score??-1));
     $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 기술적 후보 또는 눌림목 관찰 후보가 없습니다.</div>';
     const fold=(label,html)=>html?'<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+esc(label)+'</summary>'+html+'</details>':'';
     $('top-targets').innerHTML=analyzed.map(x=>fold(x.symbol+' · 가까운 지지·저항 (100점)',nearbyLevels(x))+fold(x.symbol+' · 주요 지지·저항 및 목표가',topTargets(x))).join('');
