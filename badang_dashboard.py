@@ -338,6 +338,31 @@ function opportunity525(x){
  return o;
 }
 function priority525(x){const o=opportunity525(x);return !!o&&(o.watch_candidate===true||o.review_eligible===true);}
+
+function candidateContext526(x){
+ const c=x.candidate_context_526||{};
+ if(c.version!=='5.26'||c.status!=='AVAILABLE'||c.score_changed!==false||c.entry_gate_changed!==false||c.order_authorized!==false)return null;
+ return c;
+}
+function room526(x){
+ const c=candidateContext526(x);
+ if(!c)return '';
+ if(c.room_status==='UNAVAILABLE')return '<p class="muted">가까운 지지·저항까지 가격 여유 미확인</p>';
+ const good=c.room_status==='ROOM_AT_LEAST_1R';
+ const v=[c.room_pct,c.cost_pct,c.net_room_pct,c.net_rr_reference,c.level];
+ if(!v.every(Number.isFinite))return '<p class="muted">가격 여유 계산 확인 필요</p>';
+ const pct=v=>v.toFixed(3)+'%';
+ const n=v=>v.toLocaleString('en-US',{maximumSignificantDigits:9});
+ const label=x.technical_side==='LONG'?'저항':'지지';
+ return '<div class="'+(good?'':'warning')+'"><p><b>'+esc(c.room_label_ko)+'</b></p><p>가까운 '+label+' '+n(c.level)+' ('+esc(c.level_frame)+') · 가격 폭 '+pct(c.room_pct)+' / 비용 가정 '+pct(c.cost_pct)+' · 비용 반영 '+n(c.net_rr_reference)+'R</p></div>'
+ +'<p><b>다음 확인:</b> '+esc(c.next_check_ko)+'</p><small>가까운 관측 가격대 기준 · 주문이나 목표가 아님</small>';
+}
+function oi526(x){
+ const c=candidateContext526(x);
+ if(!c||c.oi_status!=='AVAILABLE')return '';
+ return '<p><b>1시간 수급 해석:</b> '+esc(c.oi_label_ko)+'</p>';
+}
+
 function opportunityPanel525(x){
  const o=opportunity525(x),ready=ready524(x);
  if(!x.opportunity_525)return combinedPanel524(x);
@@ -350,8 +375,8 @@ function opportunityPanel525(x){
  const rr=room.status==='AVAILABLE'?'<p class="'+(room.net_rr_reference<1?'warning':'')+'"><b>'+esc(room.label_ko)+' '+n(room.near_level)+'</b> ('+esc(room.near_level_frame)+') · 비용 반영 참고 손익비 '+n(room.net_rr_reference)+'R'+(room.net_rr_reference<1?' · 여유 부족':'')+'</p><small>가까운 관측 가격대 기준 · 주문·목표가 아님</small>':'<p class="muted">가까운 지지·저항 손익 여유 미확인</p>';
  const bars=(o.components||[]).map(v=>'<p>'+esc(v.label_ko)+' '+n(v.points)+' / '+n(v.max)+' · '+esc(v.detail_ko||'')+'</p>').join('');
  const cap=o.gate_adjustment<0?'<p class="muted">기존 진입 검증 미통과로 89점 상한 적용</p>':'';
- return '<p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p class="'+(priority525(x)?'':'warning')+'"><b>'+esc(o.label_ko)+'</b> · '+(ready?'기존 진입 조건 통과':'직접 판단용 · 진입 검증 미통과')+'</p>'+flow+room
- +'<p class="muted">진입 준비도 '+n(o.entry_readiness_score)+'점 / 100 · 후보점수는 승률이 아닙니다.</p>'
+ return '<p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p class="'+(priority525(x)?'':'warning')+'"><b>'+esc(o.label_ko)+'</b> · '+(ready?'기존 진입 조건 통과':'직접 판단용 · 진입 검증 미통과')+'</p>'+(room526(x)||room)+flow+oi526(x)
+ +'<p class="muted">진입 준비도 '+n(o.entry_readiness_score)+'점 / 100 · 후보점수는 관찰 순위이며 즉시 진입 우위·승률은 검증되지 않았습니다.</p>'
  +'<details><summary>후보점수 구성 및 기존 진입 준비도</summary>'+bars+cap+combinedPanel524(x)+'</details>';
 }
 
