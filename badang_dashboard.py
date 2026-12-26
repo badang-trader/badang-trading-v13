@@ -310,6 +310,26 @@ function pullback523(x){
  +'<p>'+(confirmed?'최근 확정봉이 반등 기준을 상향 마감':'확정봉 종가 '+p(w.rebound_reference)+' 상향 확인 필요')+' · 관찰대 하단 '+p(w.invalidation_reference)+' 아래 마감 시 관찰 종료</p>'
  +'<p>이전 고점 참고 '+p(w.previous_high)+' · 종가 '+p(w.reference_price)+'</p><small>실험적 관찰 후보 · 수익성 미검증 · 기존 진입 판단과 별도</small></div>';
 }
+function combined524(x){
+ const c=x.combined_score_524||{};
+ if(c.version!=='5.24'||!Number.isInteger(c.score)||c.score<0||c.score>100)return null;
+ if(c.score>=90){
+   if(c.review_eligible!==true||c.status!=='REVIEW_ONLY'||x.summary_audit_521?.status!=='REVIEW_ONLY'||x.decision_427?.state!=='READY_REVIEW'||x.integrated_audit_439?.status!=='REVIEW_ONLY')return null;
+ }else if(c.review_eligible!==false||c.status==='REVIEW_ONLY')return null;
+ return c;
+}
+function ready524(x){
+ const c=combined524(x);
+ return !!c&&c.review_eligible===true&&c.status==='REVIEW_ONLY'&&c.score>=90&&x.summary_audit_521?.status==='REVIEW_ONLY'&&x.decision_427?.state==='READY_REVIEW'&&x.integrated_audit_439?.status==='REVIEW_ONLY';
+}
+function combinedPanel524(x){
+ const c=combined524(x), raw=x.combined_score_524||{}, ready=ready524(x);
+ if(!c)return '<p class="warning"><b>'+(raw.status==='NEUTRAL'?'방향 중립 · 관찰':'종합점수 미확인 · 진입 대기')+'</b></p><p>'+esc((raw.reasons||[])[0]||'통합 근거 검증 필요')+'</p>';
+ const label=ready?'진입 검토 가능 · 수동 확인':c.review_eligible?'진입 대기 · 검토 상태 불일치':c.label_ko;
+ const bars=(c.components||[]).map(v=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(v.label_ko)+'</b><b>'+esc(v.points)+' / '+esc(v.max)+'</b></div><div style="height:5px;background:#40536a;border-radius:5px"><div style="height:5px;border-radius:5px;background:'+(v.points===v.max?'#31c8a0':'#d8a44d')+';width:'+Math.max(0,Math.min(100,Number(v.points)/Number(v.max)*100))+'%"></div></div><small>'+esc(v.detail_ko||'')+'</small></div>').join('');
+ const cap=c.gate_adjustment<0?'<p class="warning">기존 검증 미통과 · '+esc(c.raw_score)+'점에서 '+esc(c.score)+'점으로 제한</p>':'';
+ return '<p class="'+(ready?'':'warning')+'"><b style="font-size:1.45em">종합점수 '+esc(c.score)+'점 / 100</b></p><p class="'+(ready?'':'warning')+'"><b>'+esc(label)+'</b></p>'+bars+cap+'<p class="muted">기술적 방향·추세·시점·위험을 합친 조건 충족 점수 (승률 아님). 90점 이상은 기존 검토 조건을 통과한 경우만 표시.</p>';
+}
 function summaryAudit521(x){
  const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
  const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
@@ -325,8 +345,8 @@ function summaryAudit521(x){
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
  const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
  const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
- return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+'<p class="'+color+'"><b>'+title+'</b></p><p><b>기술적 '+sideKo+' 우세 '+esc(score)+'</b> · '+(a.score_over_90===true?'90점 초과, 진입 조건은 위 판정 확인':a.score_over_90===false?'90점 이하':'점수 확인 불가')+'</p>'
-  +reasonsHtml+'<p><b>점수 구성:</b> '+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p>'
+ return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+combinedPanel524(x)+'<p class="muted"><b>기존 기술적 '+sideKo+' 방향 점수 참고: '+esc(score)+'</b></p>'
+  +reasonsHtml+'<details><summary>기존 기술적 점수 구성</summary><p>'+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p></details>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
   +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')
   +(a.oi_in_score===false?'<p class="muted">현재 OI는 기술적 점수에 미반영 · 파동 및 수급 자료는 별도 참고.</p>':'')
@@ -335,7 +355,7 @@ function summaryAudit521(x){
 }
 function render(x){
   const side=x.technical_side;
-  const ready=x.summary_audit_521?.status==='REVIEW_ONLY'&&x.decision_427?.state==='READY_REVIEW'&&x.integrated_audit_439?.status==='REVIEW_ONLY';
+  const ready=ready524(x);
   const plan=(ready?x.decision_427?.plan:x.technical_plan)||{};
   const frames=x.mode==='swing'?['1H','4H','1D']:['15m','30m','1H'];
   const quality=x.data_quality||{};
@@ -348,7 +368,7 @@ function render(x){
   const checks=ready?[]:entryCheckDetails(x);
   const trendSummary=frames.map(tf=>tf+' '+({UP:'상승',DOWN:'하락',NEUTRAL:'중립'}[x.timeframe_trends?.[tf]]||'미확인')).join(' · ');
   const scoreSummary='롱 '+fmt(x.long_score,0)+'점 / 숏 '+fmt(x.short_score,0)+'점';
-  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 기술점수 ${fmt(x.technical_score,0)}점</span></div>
+  return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 종합 ${Number.isFinite(combined524(x)?.score)?fmt(combined524(x).score,0)+'점':'미확인'}</span></div>
   ${summaryAudit521(x)}
   <div class="metric">
   <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
@@ -390,7 +410,7 @@ async function load(next=false,symbol=''){
     $('total').textContent=analyzed.length;
     $('long').textContent=rows.filter(x=>x.technical_side==='LONG').length;
     $('short').textContent=rows.filter(x=>x.technical_side==='SHORT').length;
-    const visible=symbol?analyzed:rows;
+    const visible=(symbol?analyzed:rows).slice().sort((a,b)=>(combined524(b)?.score??-1)-(combined524(a)?.score??-1));
     $('cards').innerHTML=visible.length?visible.map(render).join(''):'<div class="panel empty muted">이 종목에는 기술적 후보 또는 눌림목 관찰 후보가 없습니다.</div>';
     const fold=(label,html)=>html?'<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-weight:700;padding:8px 0">'+esc(label)+'</summary>'+html+'</details>':'';
     $('top-targets').innerHTML=analyzed.map(x=>fold(x.symbol+' · 가까운 지지·저항 (100점)',nearbyLevels(x))+fold(x.symbol+' · 주요 지지·저항 및 목표가',topTargets(x))).join('');

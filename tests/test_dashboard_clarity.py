@@ -43,8 +43,10 @@ class DashboardClarityTests(unittest.TestCase):
     def test_technical_candidates_are_not_hidden_by_final_gate(self):
         main = (ROOT / 'app.py').read_text(encoding='utf-8')
         self.assertIn("const technicalCandidate=x.technical_candidate===true?scoredSide", main)
-        self.assertIn("롱 기술적 후보 · 진입 조건 별도", main)
-        self.assertIn("숏 기술적 후보 · 진입 조건 별도", main)
+        self.assertIn("function combined524(x)", main)
+        self.assertIn("기존 기술적 ", main)
+        self.assertIn("x.technical_candidate===true||watch523(x)", main)
+        self.assertIn("value=\"READY\"", main)
         self.assertNotIn("const d=finalReady?candidate:", main)
 
     def test_main_page_plain_language_grouping(self):
