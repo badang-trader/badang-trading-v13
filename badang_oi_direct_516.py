@@ -106,15 +106,21 @@ def wave_interval_changes_direct(series, intervals, as_of_ms):
         result[key] = {'status': 'OI_HISTORY_ENDPOINT_MISSING',
                        'source_exchange': 'bitget', 'start_ms': start, 'end_ms': end,
                        'oi_change_pct': None, 'continuous_coverage_verified': False,
-                       'used_in_score': False}
+                       'used_in_score': False, 'missing_reason': 'NO_VERIFIED_SERIES'}
         if not 0 < start < end <= as_of_ms:
+            result[key]['missing_reason']='INVALID_OR_FUTURE_INTERVAL'
             continue
+        covering=[points for points in series.values() if points and min(points)<=start<end<=max(points)]
+        if covering:
+            result[key]['missing_reason']='EXACT_BOUNDARY_OR_OBSERVATION_MISSING'
+        elif any(series.values()):
+            result[key]['missing_reason']='OUTSIDE_SINGLE_SERIES_RANGE'
         # Prefer finer granularity. Both endpoints must be in one series.
         for period in PERIOD_MS:
             points = series.get(period, {})
             evidence = endpoint_change(points, start, end)
             if evidence is not None:
                 result[key].update(evidence, status='ENDPOINTS_AVAILABLE',
-                                   source_period=period)
+                                   source_period=period, missing_reason=None)
                 break
     return result

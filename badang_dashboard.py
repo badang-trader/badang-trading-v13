@@ -64,13 +64,24 @@ function entryCheckDetails(x){
   }
   return details;
 }
+function marketFlowText517(c){
+ const pct=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,3)+'%':'미확인';
+ const result='확정 종가 '+pct(c?.price_change_pct)+' · OI '+pct(c?.oi_change_pct)+' · 봉당 거래량 '+(Number.isFinite(c?.volume_ratio)?fmt(c.volume_ratio,3)+'배':'비교 불가');
+ const source=c?.price_frame?' ('+c.price_frame+'봉, 구간 전 20봉 평균 대비)':'';
+ return result+source;
+}
+function flowMissing517(reason){
+ return ({NO_VERIFIED_SERIES:'검증된 OI 이력 없음',EXACT_BOUNDARY_OR_OBSERVATION_MISSING:'양 끝 관측 시각 불일치 또는 누락',OUTSIDE_SINGLE_SERIES_RANGE:'Bitget 제공 이력 범위 밖',INVALID_OR_FUTURE_INTERVAL:'확정 구간 아님'})[reason]||'OI 비교 자료 부족';
+}
 function directOi(x){
   const v=x.derivatives_same_exchange&&x.bitget_derivatives_snapshot?.source_exchange==='bitget'?x.bitget_derivatives_snapshot:{};
   const date=ms=>Number.isFinite(ms)?new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'미확인';
   const quantity=Number.isFinite(v.oi_quantity_base)?fmt(v.oi_quantity_base,3)+' '+String(x.symbol||'').replace(/USDT$/,'')+' · '+date(v.oi_observed_at_ms)+' 조회':'조회 실패 또는 자료 없음';
-  const rows=['15m','1h','4h','24h'].map(k=>{
+  const rows=(x.mode==='scalp'?['5m','15m','1h','4h','24h']:['15m','1h','4h','24h']).map(k=>{
     const h=v.oi_history?.[k];
-    return '<p class="sub">'+k+' · '+esc(Number.isFinite(h?.oi_change_pct)?(h.oi_change_pct>0?'+':'')+fmt(h.oi_change_pct,3)+'% · '+date(h.end_ms)+' 종료':'자료 부족 또는 조회 실패')+'</p>';
+    const c=x.market_context_517?.[k];
+    return '<p class="sub"><b>'+k+'</b> · '+esc(Number.isFinite(h?.oi_change_pct)?(h.oi_change_pct>0?'+':'')+fmt(h.oi_change_pct,3)+'% · '+date(h.end_ms)+' 종료':'자료 부족 또는 조회 실패')+'</p>'
+      +(c&&Number.isFinite(h?.oi_change_pct)?'<p class="sub muted">'+esc(marketFlowText517(c))+'<br>'+esc(date(c.start_ms))+' → '+esc(date(c.end_ms))+'</p>':'');
   }).join('');
   return '<div class="metric"><b>미결제약정(OI) · Bitget 직접 조회</b><p class="sub">현재 수량: '+esc(quantity)+'</p>'+rows+'<p class="sub muted">완료 구간 마지막 OI 관측값 비교 · 롱·숏 방향 단독 판단 불가 · 점수 미반영.</p></div>';
 }
@@ -79,7 +90,7 @@ function flowStatus(x){
     .flatMap(w=>w.flow_validation?.oi_legs||[]));
   const verified=legs.filter(leg=>leg.status==='ENDPOINTS_AVAILABLE').length;
   const oi=verified ? '파동 OI 관측 '+verified+'/'+legs.length+'구간 (완료 구간 관측값)'
-    : '파동 OI 관측 자료 없음';
+    : legs.length?'파동 OI 구간 대조 불가':'확정된 파동 후보 없음';
   const store=x.reversal_tracking_514?.status;
   const reversal=store==='SAVED' ? '반전 이력 저장됨'
     : store==='DATABASE_NOT_CONFIGURED' ? '반전 구간은 현재 조회만 계산'
@@ -95,7 +106,10 @@ function waveLines(frame){
     const level=wave.active_leg_invalidation??wave.invalidation;
     return [directions[wave.direction]+' '+wave.wave+'파 후보 · 현재 파동 무효화 '+fmt(level,8)
       +' · 구조 무효화 '+fmt(wave.structural_invalidation,8)
-      +' · 미도달 피보나치 목표 '+(targets.join(', ')||'자료 없음')];
+      +' · 미도달 피보나치 목표 '+(targets.join(', ')||'자료 없음'),
+      ...(wave.flow_validation?.oi_legs||[]).map((leg,i)=>
+        (i+1)+'파 · 파동 고저 변화 '+fmt(leg.price_change_pct,2)+'% · '+marketFlowText517(leg.market_context_517)
+        +(leg.oi_change_pct==null?' · '+flowMissing517(leg.missing_reason):''))];
   });
 }
 const waveShapeLabels={
