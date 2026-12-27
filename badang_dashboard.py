@@ -394,11 +394,46 @@ function plainOI527(raw,side){
  return '<p><b>미결제약정(OI) · 마감된 1시간:</b> 가격은 '+price+' ('+pct(p)+'), 아직 정리되지 않은 계약 규모는 '+size+' ('+pct(z)+').'+relation+' 계약 규모만으로 매수·매도 힘을 판단할 수는 없어요.</p>';
 }
 
+
+function priceStory528(x){
+ const c=x.price_story_528||{},cur=c.current||{};
+ if(c.version!=='5.28'||c.status!=='AVAILABLE'||c.used_in_score!==false||c.entry_gate_changed!==false||c.order_authorized!==false||!Number.isFinite(cur.reference_price)||cur.reference_price!==x.analysis_reference_price)return null;
+ return c;
+}
+function next528(x){
+ const c=priceStory528(x);if(!c)return '';
+ const cur=c.current,ref=cur.reference_price;
+ const frames={'15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'일봉'};
+ const n=v=>v.toLocaleString('en-US',{maximumSignificantDigits:9});
+ const up=cur.resistance,down=cur.support;
+ const good=(v,sign)=>v&&Number.isFinite(v.price)&&v.price>0&&(v.price-ref)*sign>0&&frames[v.frame];
+ if(!good(up,1)&&!good(down,-1))return '';
+ const upper=good(up,1)?n(up.price)+' USDT ('+frames[up.frame]+') 부근에서 상승이 막히는지, 그 가격 위로 마감하는지 확인.':'위쪽 저항 미확인.';
+ const lower=good(down,-1)?n(down.price)+' USDT ('+frames[down.frame]+') 부근에서 반등하는지, 그 가격 아래로 마감하는지 확인.':'아래쪽 지지 미확인.';
+ return '<div class="price-story-528"><p><b>다음 확인 · 가격이 오른다면:</b> '+esc(upper)+'</p><p><b>가격이 내린다면:</b> '+esc(lower)+'</p><small>두 가격은 관측된 지지·저항이며 진입가나 목표가가 아니에요.</small></div>';
+}
+function prior528(x){
+ const c=priceStory528(x),b=c?.prior_breakout, f=b?.followup;
+ if(!b||!f||b.historical_band_not_current_level!==true||!['UP','DOWN'].includes(b.direction)||![b.lower,b.upper,b.event_close_ms].every(Number.isFinite)||b.lower<=0||b.lower>=b.upper)return '';
+ const n=v=>v.toLocaleString('en-US',{maximumSignificantDigits:8});
+ const up=b.direction==='UP',toward=up?'위':'아래',opposite=up?'아래':'위';
+ const frames={'15m':'15분','1H':'1시간'};
+ if(!frames[b.frame])return '';
+ const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(b.event_close_ms);
+ const labels={ALL_HELD:'그 뒤 '+f.bars+'개 봉 모두 '+toward+'에서 마감했어요.',
+   OUTSIDE_AGAIN:'중간에 되돌아온 뒤 '+f.bars+'번째 봉은 다시 '+toward+'에서 마감했어요.',
+   INSIDE_AGAIN:'그 뒤 '+f.bars+'번째 봉은 이전 가격대 안으로 돌아와 마감했어요.',
+   OPPOSITE_CLOSE:'그 뒤 '+f.bars+'번째 봉은 반대쪽('+opposite+')으로 돌아가 마감했어요.',
+   PENDING:'그 뒤 마감된 봉은 아직 없어요.',UNAVAILABLE:'그 뒤 움직임은 검증할 자료가 부족해요.'};
+ if(!(f.status in labels)||(!['PENDING','UNAVAILABLE'].includes(f.status)&&![1,3,6].includes(f.bars)))return '';
+ return '<p class="prior-story-528"><b>이전 가격대 '+(up?'돌파':'이탈')+' 이후:</b> '+esc(time)+' ('+frames[b.frame]+'봉), '+n(b.lower)+' ~ '+n(b.upper)+' USDT '+toward+'에서 마감. '+esc(labels[f.status])+' 이건 과거 가격대의 움직임이며 현재 지지·저항과는 별개예요.</p>';
+}
+
 function plainPanel527(x,a){
  const o=opportunity525(x),c=candidateContext526(x);
  if(!o&&x.opportunity_525?.version==='5.25'&&x.opportunity_525.score===null){
    const neutral=x.opportunity_525.status==='NEUTRAL';
-   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small></div>';
+   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+prior528(x)+next528(x)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small></div>';
  }
  if(!o||!c||!['LONG','SHORT'].includes(o.technical_side)||o.technical_side!==a.technical_side||o.technical_side!==x.technical_side)return '';
  const up=o.technical_side==='LONG',direction=up?'상승':'하락',ready=ready524(x);
@@ -423,7 +458,7 @@ function plainPanel527(x,a){
    next=warning?(frameNames[c.level_frame]||'기준')+'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
  }
  const oi=plainOI527(o,o.technical_side);
- return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+'<p><b>다음 확인:</b> '+esc(next)+'</p><small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
+ return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+prior528(x)+(next528(x)||'<p><b>다음 확인:</b> '+esc(next)+'</p>')+'<small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
 }
 function plainPullback527(x){
  const w=x.pullback_watch_523||{};
