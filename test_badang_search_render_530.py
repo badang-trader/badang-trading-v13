@@ -1,0 +1,67 @@
+"""Run the complete shipped page scripts, without injecting application helpers.
+Regression for the 5.29 root-page esc ReferenceError on real reaction states.
+The HTTP responses are deterministic fixtures; no network or actual orders.
+"""
+import ast,json,re,shutil,subprocess,tempfile,unittest
+from pathlib import Path
+from test_badang_price_reaction_529 import contact
+
+ROOT=Path(__file__).resolve().parent
+DRIVER=r"""
+const fs=require('fs'),vm=require('vm');
+const cases=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+const source=fs.readFileSync(process.argv[3],'utf8');
+const isRoot=process.argv[4]==='root';
+(async()=>{
+ for(const x of cases){
+  for(const single of [true,false]){
+   const vals={symbol:x.symbol.replace(/USDT$/,''),filter:'ALL',mode:x.mode,limit:'1'};
+   const nodes=new Map(),requests=[];
+   const document={getElementById(id){
+     if(!nodes.has(id))nodes.set(id,{value:vals[id]||'',style:{},disabled:false,addEventListener(){},
+       replaceChildren(){this.innerHTML=''},innerHTML:'',textContent:''});
+     return nodes.get(id);
+    },addEventListener(){},querySelectorAll(){return []}};
+   const response={results:[x],errors:[],technical_candidates:[{symbol:x.symbol}],next_offset:1,total:1};
+   const ctx=vm.createContext({document,window:{innerHeight:900},console,AbortController,URLSearchParams,
+     fetch:async(url)=>{requests.push(url);return {ok:true,json:async()=>response}},
+     setTimeout,clearTimeout,setInterval:()=>0});
+   // Real delivered JS: no injected e/esc or analysis functions.
+   vm.runInContext(source,ctx);
+   const action=isRoot?'start('+single+')':'load(false,'+JSON.stringify(single?x.symbol:'')+')';
+   await vm.runInContext(action,ctx);
+   const msg=document.getElementById('status').textContent;
+   const markup=document.getElementById(isRoot?'results':'cards').innerHTML;
+   if(/오류|실패:/.test(msg)||!markup.includes(x.symbol)||!markup.includes('종합 후보점수'))
+     throw Error(x.symbol+' '+action+': '+msg+' / '+markup.slice(0,120));
+   const active=x.price_reaction_529.status==='AVAILABLE';
+   if(markup.includes('최근 지지·저항 반응')!==active)throw Error('reaction visibility: '+x.symbol);
+   if(!markup.includes('미결제약정(OI)'))throw Error('OI display lost');
+   if(!requests[0]||!requests[0].includes('/api/v13-scan?')||
+      (single&&!requests[0].includes('symbol='+x.symbol)))throw Error('search request mismatch');
+   if(document.getElementById(isRoot?'single':'search-button').disabled)throw Error('controls not restored');
+  }
+ }
+})().catch(err=>{console.error(err);process.exitCode=1});
+"""
+class SearchRenderRegressionTests(unittest.TestCase):
+    def run_page(self,name,kind):
+        if not shutil.which('node'):self.skipTest('Node unavailable')
+        source=(ROOT/name).read_text(encoding='utf-8')
+        html=next(n.value for n in ast.walk(ast.parse(source)) if isinstance(n,ast.Constant) and isinstance(n.value,str) and 'function reaction529' in n.value)
+        js='\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',html,re.S))
+        cases=[]
+        for symbol,side,state,closes in [('BTCUSDT','SUPPORT',None,(100,)),('STRKUSDT','RESISTANCE',None,(100,)),
+                ('ETHUSDT','SUPPORT','INSIDE_CLOSE',()),('XRPUSDT','RESISTANCE',None,(100,))]:
+            x=contact(side,state,closes);x['symbol']=symbol;x['technical_candidate']=True
+            if symbol=='XRPUSDT':x['price_reaction_529'].update(status='AMBIGUOUS',event=None)
+            cases.append(x)
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td);(p/'driver.js').write_text(DRIVER);(p/'page.js').write_text(js);(p/'cases.json').write_text(json.dumps(cases))
+            run=subprocess.run(['node',str(p/'driver.js'),str(p/'cases.json'),str(p/'page.js'),kind],capture_output=True,text=True,timeout=20)
+            self.assertEqual(run.returncode,0,run.stderr)
+    def test_root_search_and_scan_all_reaction_states(self):
+        self.run_page('app.py','root')
+    def test_dashboard_search_and_scan_all_reaction_states(self):
+        self.run_page('badang_dashboard.py','dashboard')
+if __name__=='__main__':unittest.main()
