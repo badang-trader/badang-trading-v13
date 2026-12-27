@@ -405,12 +405,17 @@ function next528(x){
  const cur=c.current,ref=cur.reference_price;
  const frames={'15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'일봉'};
  const n=v=>v.toLocaleString('en-US',{maximumSignificantDigits:9});
+ const distance=v=>{const pct=Math.abs(v/ref-1)*100;return pct<0.01?'0.01% 미만':pct.toFixed(2)+'%'};
+ const tf=frames[cur.reference_frame];
+ const stamp=Number.isFinite(cur.reference_close_ms)&&cur.reference_close_ms>0&&cur.reference_close_ms<=x.analysis_as_of_ms?
+ new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(cur.reference_close_ms):null;
+ const reference=stamp&&tf?'확정봉 기준 '+n(ref)+' USDT · '+stamp+' ('+tf+'봉 마감, 한국시간)':'확정봉 기준 '+n(ref)+' USDT · 마감 시각 미확인';
  const up=cur.resistance,down=cur.support;
  const good=(v,sign)=>v&&Number.isFinite(v.price)&&v.price>0&&(v.price-ref)*sign>0&&frames[v.frame];
  if(!good(up,1)&&!good(down,-1))return '';
- const upper=good(up,1)?n(up.price)+' USDT ('+frames[up.frame]+') 부근에서 상승이 막히는지, 그 가격 위로 마감하는지 확인.':'위쪽 저항 미확인.';
- const lower=good(down,-1)?n(down.price)+' USDT ('+frames[down.frame]+') 부근에서 반등하는지, 그 가격 아래로 마감하는지 확인.':'아래쪽 지지 미확인.';
- return '<div class="price-story-528"><p><b>다음 확인 · 가격이 오른다면:</b> '+esc(upper)+'</p><p><b>가격이 내린다면:</b> '+esc(lower)+'</p><small>두 가격은 관측된 지지·저항이며 진입가나 목표가가 아니에요.</small></div>';
+ const upper=good(up,1)?n(up.price)+' USDT ('+frames[up.frame]+', 기준가보다 '+distance(up.price)+' 위) 부근에서 상승이 막히는지, 그 가격 위로 마감하는지 확인.':'위쪽 저항 미확인.';
+ const lower=good(down,-1)?n(down.price)+' USDT ('+frames[down.frame]+', 기준가보다 '+distance(down.price)+' 아래) 부근에서 반등하는지, 그 가격 아래로 마감하는지 확인.':'아래쪽 지지 미확인.';
+ return '<div class="price-story-528"><p><b>가격 기준:</b> '+esc(reference)+'</p><p><b>다음 확인 · 가격이 오른다면:</b> '+esc(upper)+'</p><p><b>가격이 내린다면:</b> '+esc(lower)+'</p><small>거리는 확정봉 기준이에요. 실시간 가격과 청산가는 거래소에서 별도로 확인하세요. 지지·저항은 진입가나 목표가가 아니에요.</small></div>';
 }
 function prior528(x){
  const c=priceStory528(x),b=c?.prior_breakout, f=b?.followup;

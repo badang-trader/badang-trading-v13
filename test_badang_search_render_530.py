@@ -37,6 +37,8 @@ const isRoot=process.argv[4]==='root';
    const active=x.price_reaction_529.status==='AVAILABLE';
    if(markup.includes('최근 지지·저항 반응')!==active)throw Error('reaction visibility: '+x.symbol);
    if(!markup.includes('미결제약정(OI)'))throw Error('OI display lost');
+   for(const label of ['가격 기준:','확정봉 기준 100 USDT','한국시간','기준가보다 2.00% 위','기준가보다 2.00% 아래','실시간 가격과 청산가는 거래소에서 별도로 확인'])
+     if(!markup.includes(label))throw Error('reference/price distance missing: '+label);
    if(!requests[0]||!requests[0].includes('/api/v13-scan?')||
       (single&&!requests[0].includes('symbol='+x.symbol)))throw Error('search request mismatch');
    if(document.getElementById(isRoot?'single':'search-button').disabled)throw Error('controls not restored');
