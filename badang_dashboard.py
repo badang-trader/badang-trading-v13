@@ -381,17 +381,29 @@ function opportunityPanel525(x){
 }
 
 
+
+function plainOI527(raw,side){
+ const oi=raw?.oi||{};
+ const pct=v=>Number.isFinite(v)?(v>0?'+':'')+(Math.abs(v)>0&&Math.abs(v)<.001?v.toFixed(5):v.toFixed(3))+'%':'미확인';
+ const w=oi.source_exchange==='bitget'&&['AVAILABLE','PARTIAL'].includes(oi.status)&&oi.used_in_opportunity_score===false&&Array.isArray(oi.windows)?oi.windows.find(w=>w&&w.window==='1h'&&Number.isFinite(w.price_change_pct)&&Number.isFinite(w.oi_change_pct)&&Number.isInteger(w.start_ms)&&Number.isInteger(w.end_ms)&&w.end_ms-w.start_ms===3600000&&w.end_ms===oi.anchor_ms):null;
+ if(!w)return '<p><b>미결제약정(OI):</b> 마감된 1시간 가격과 계약 규모를 함께 비교할 자료가 부족해요. 다른 구간은 세부 수치에서 확인할 수 있어요.</p>';
+ const p=w.price_change_pct,z=w.oi_change_pct;
+ const price=p>0?'올랐고':p<0?'내렸고':'변화 없고';
+ const size=z>0?'늘었어요':z<0?'줄었어요':'변화 없어요';
+ const relation=!['LONG','SHORT'].includes(side)?'':p===0?' 가격은 보합이에요.':p*(side==='LONG'?1:-1)>0?' 가격은 분석 방향과 같은 움직임이었어요.':' 가격은 분석 방향과 반대로 움직였어요.';
+ return '<p><b>미결제약정(OI) · 마감된 1시간:</b> 가격은 '+price+' ('+pct(p)+'), 아직 정리되지 않은 계약 규모는 '+size+' ('+pct(z)+').'+relation+' 계약 규모만으로 매수·매도 힘을 판단할 수는 없어요.</p>';
+}
+
 function plainPanel527(x,a){
  const o=opportunity525(x),c=candidateContext526(x);
  if(!o&&x.opportunity_525?.version==='5.25'&&x.opportunity_525.score===null){
    const neutral=x.opportunity_525.status==='NEUTRAL';
-   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p></div>';
+   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small></div>';
  }
  if(!o||!c||!['LONG','SHORT'].includes(o.technical_side)||o.technical_side!==a.technical_side||o.technical_side!==x.technical_side)return '';
  const up=o.technical_side==='LONG',direction=up?'상승':'하락',ready=ready524(x);
  const n=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumSignificantDigits:9}):'미확인';
  const pct=v=>Number.isFinite(v)?v.toFixed(3)+'%':'미확인';
- const signed=v=>Number.isFinite(v)?(v>0?'+':'')+(Math.abs(v)>0&&Math.abs(v)<.001?v.toFixed(5)+'%':pct(v)):'미확인';
  const frameNames={'15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'일봉'};
  const frameDirections={UP:'상승',DOWN:'하락',NEUTRAL:'횡보',UNAVAILABLE:'미확인'};
  const frames=(a.timeframes||[]).filter(f=>frameNames[f.timeframe]).map(f=>frameNames[f.timeframe]+' '+(f.verified?frameDirections[f.direction]||'미확인':'자료 미확인'));
@@ -408,17 +420,9 @@ function plainPanel527(x,a){
        c.room_status==='LOW_ROOM'?'이 가격에 도달한다고 가정해도 비용을 뺀 이익 폭이 예상 손절 시 손실 폭보다 작아요.':
        '이 가격에 도달한다고 가정하면 비용을 뺀 이익 폭이 예상 손절 시 손실 폭과 같거나 커요.';
    room='<p class="'+(warning?'warning':'')+'"><b>가격 여유:</b> '+esc(message)+'</p><p>'+esc(levelType)+' '+level+' ('+esc(frameNames[c.level_frame]||'기준봉')+') · 남은 폭 '+pct(c.room_pct)+' / 예상 왕복 거래비용 '+pct(c.cost_pct)+'.</p>';
-   next=warning?'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
+   next=warning?(frameNames[c.level_frame]||'기준')+'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
  }
- const w=c.oi_window;
- let oi='<p><b>미결제약정(OI):</b> 최근 1시간 가격과 계약 규모를 함께 비교할 자료가 부족해요. 다른 구간은 세부 수치에서 확인할 수 있어요.</p>';
- if(c.oi_status==='AVAILABLE'&&w&&[w.price_change_pct,w.oi_change_pct].every(Number.isFinite)){
-   const p=w.price_change_pct,z=w.oi_change_pct;
-   const price=p>0?'올랐고':p<0?'내렸고':'변화 없고';
-   const size=z>0?'늘었어요':z<0?'줄었어요':'변화 없어요';
-   const relation=p===0?'가격은 보합이에요.':p*(up?1:-1)>0?'가격은 분석 방향과 같은 움직임이었어요.':'가격은 분석 방향과 반대로 움직였어요.';
-   oi='<p><b>미결제약정(OI) · 최근 1시간:</b> 가격은 '+price+' ('+signed(p)+'), 아직 정리되지 않은 계약 규모는 '+size+' ('+signed(z)+'). '+relation+' 계약 규모만으로 매수·매도 힘을 판단할 수는 없어요.</p>';
- }
+ const oi=plainOI527(o,o.technical_side);
  return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+'<p><b>다음 확인:</b> '+esc(next)+'</p><small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
 }
 function plainPullback527(x){

@@ -19,14 +19,15 @@ class PlainSummaryTests(unittest.TestCase):
         if not shutil.which('node'):self.skipTest('node unavailable')
         cases=[item('LONG',[100.1,101]),item('SHORT',[99.9,99]),item('LONG',[101,102]),item('LONG',[103,104]),item('LONG',[103,104],True)]
         # A missing OI result must not be treated as zero or fabricated.
-        missing=copy.deepcopy(cases[0]);missing['candidate_context_526']['oi_status']='UNAVAILABLE';missing['candidate_context_526']['oi_window']=None
+        missing=copy.deepcopy(cases[0]);missing['candidate_context_526']['oi_status']='UNAVAILABLE';missing['candidate_context_526']['oi_window']=None;missing['opportunity_525']['oi']['windows']=[]
         # Neutral/malformed score does not acquire a number or new permission.
         unknown=copy.deepcopy(cases[0]);unknown['opportunity_525'].update(status='UNVERIFIED',score=None)
+        neutral=copy.deepcopy(cases[0]);neutral['opportunity_525'].update(status='NEUTRAL',score=None,technical_side='NEUTRAL')
         for name in ('app.py','badang_dashboard.py'):
             h=next(v.value for v in ast.walk(ast.parse(Path(name).read_text())) if isinstance(v,ast.Constant) and isinstance(v.value,str) and 'function plainPanel527' in v.value)
             scripts='\n'.join(re.findall(r'<script[^>]*>(.*?)</script>',h,re.S))
             a=scripts.index('function chaseAlert522(');b=scripts.index('\nfunction ',scripts.index('function summaryAudit521(',a))
-            js='const e=String,esc=String;\n'+scripts[a:b]+'\nconst xs='+json.dumps(cases+[missing,unknown],ensure_ascii=False)+';'
+            js='const e=String,esc=String;\n'+scripts[a:b]+'\nconst xs='+json.dumps(cases+[missing,unknown,neutral],ensure_ascii=False)+';'
             js+=r"""
 const assert=(v,m)=>{if(!v)throw Error(m)};
 for (const x of xs.slice(0,5)){
@@ -45,6 +46,7 @@ assert(v(xs[3]).includes('예상 손절 시 손실 폭과 같거나 커요'),'ad
 assert(v(xs[4]).includes('진입 검토 조건 통과'),'review label');
 assert(v(xs[5]).includes('자료가 부족해요')&&!v(xs[5]).includes('계약 규모는 늘었어요'),'fabricated OI');
 assert(!v(xs[6]).includes('점 / 100'),'fabricated score');
+assert(v(xs[7]).includes('미결제약정(OI)')&&v(xs[7]).includes('계약 규모는 늘었어요')&&!v(xs[7]).includes('분석 방향과'),'neutral OI suppressed or attributed');
 const x=xs[0];x.summary_audit_521.price_location_522.status='CHASE_LONG';const html=summaryAudit521(x);
 assert(html.indexOf('추격 롱 주의')<html.indexOf('종합 후보점수'),'chase warning not first');
 """
