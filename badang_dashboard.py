@@ -287,7 +287,7 @@ function chaseAlert522(a){
  if(status==='CHASE_LONG'||status==='CHASE_SHORT'){
    const isLong=status==='CHASE_LONG';
    const label=isLong?'추격 롱 주의':'추격 숏 주의';
-   const why=isLong?'가격이 관찰 범위 상단 20% 안에 있습니다.':'가격이 관찰 범위 하단 20% 안에 있습니다.';
+   const why=isLong?'최근 가격 범위의 높은 쪽(상단 20%)에 있어요. 이미 오른 가격을 따라가는 상황일 수 있어요.':'최근 가격 범위의 낮은 쪽(하단 20%)에 있어요. 이미 내린 가격을 따라가는 상황일 수 있어요.';
    return '<div class="position-alert"><b>⚠ '+label+'</b><p>'+esc(why)+' '+esc(where)+'</p><small>기술적 우세 방향 기준 · 점수·진입 판단과 별도인 위치 경고</small></div>';
  }
  if(status==='RANGE_OUTSIDE')return '<div class="position-alert"><b>⚠ 범위 이탈 · 돌파 확인 필요</b><p>'+esc(where)+' · 돌파 지속 여부 미확정</p></div>';
@@ -380,6 +380,57 @@ function opportunityPanel525(x){
  +'<details><summary>후보점수 구성 및 기존 진입 준비도</summary>'+bars+cap+combinedPanel524(x)+'</details>';
 }
 
+
+function plainPanel527(x,a){
+ const o=opportunity525(x),c=candidateContext526(x);
+ if(!o&&x.opportunity_525?.version==='5.25'&&x.opportunity_525.score===null){
+   const neutral=x.opportunity_525.status==='NEUTRAL';
+   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p></div>';
+ }
+ if(!o||!c||!['LONG','SHORT'].includes(o.technical_side)||o.technical_side!==a.technical_side||o.technical_side!==x.technical_side)return '';
+ const up=o.technical_side==='LONG',direction=up?'상승':'하락',ready=ready524(x);
+ const n=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumSignificantDigits:9}):'미확인';
+ const pct=v=>Number.isFinite(v)?v.toFixed(3)+'%':'미확인';
+ const signed=v=>Number.isFinite(v)?(v>0?'+':'')+(Math.abs(v)>0&&Math.abs(v)<.001?v.toFixed(5)+'%':pct(v)):'미확인';
+ const frameNames={'15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'일봉'};
+ const frameDirections={UP:'상승',DOWN:'하락',NEUTRAL:'횡보',UNAVAILABLE:'미확인'};
+ const frames=(a.timeframes||[]).filter(f=>frameNames[f.timeframe]).map(f=>frameNames[f.timeframe]+' '+(f.verified?frameDirections[f.direction]||'미확인':'자료 미확인'));
+ const status=ready?'진입 검토 조건 통과':o.status==='PRIORITY_REBOUND'?'우선 관찰 후보 · 반등 근거 있음':o.watch_candidate?'우선 관찰 후보':o.status==='PULLBACK_WATCH'?'눌림목 관찰 후보':o.status==='PULLBACK_REBOUND'?'반등 관찰 후보':'일반 관찰';
+ const situation=ready?'기존 진입 검토 조건을 충족했어요. 실제 매매는 직접 판단하세요.':o.watch_candidate?'기술적 지표는 '+direction+' 쪽이 우세해요. 다만 실제 진입 조건은 아직 모두 확인되지 않았어요.':'기술적 지표는 '+direction+' 쪽을 가리키지만, 우선 관찰 또는 진입 조건은 아직 부족해요.';
+ const warning=c.room_status!=='ROOM_AT_LEAST_1R';
+ let room='<p><b>가격 여유:</b> 가까운 지지·저항까지 얼마나 움직일 수 있을지 아직 계산하지 못했어요.</p>';
+ let next='가격이 어느 방향으로 움직이는지, 가까운 지지·저항이 어디인지 다시 확인해요.';
+ const valid=['COST_EXCEEDS_ROOM','LOW_ROOM','ROOM_AT_LEAST_1R'].includes(c.room_status)&&[c.level,c.room_pct,c.cost_pct,c.net_rr_reference].every(Number.isFinite)&&c.level>0&&c.room_pct>=0&&c.cost_pct>=0;
+ if(valid){
+   const levelType=up?'위쪽 저항(상승이 막힐 수 있는 가격)':'아래쪽 지지(반등이 나올 수 있는 가격)';
+   const level=n(c.level)+' USDT';
+   const message=c.room_status==='COST_EXCEEDS_ROOM'?'이 가격까지 움직이더라도 남는 폭이 예상 거래비용보다 작거나 같아요.':
+       c.room_status==='LOW_ROOM'?'이 가격에 도달한다고 가정해도 비용을 뺀 이익 폭이 예상 손절 시 손실 폭보다 작아요.':
+       '이 가격에 도달한다고 가정하면 비용을 뺀 이익 폭이 예상 손절 시 손실 폭과 같거나 커요.';
+   room='<p class="'+(warning?'warning':'')+'"><b>가격 여유:</b> '+esc(message)+'</p><p>'+esc(levelType)+' '+level+' ('+esc(frameNames[c.level_frame]||'기준봉')+') · 남은 폭 '+pct(c.room_pct)+' / 예상 왕복 거래비용 '+pct(c.cost_pct)+'.</p>';
+   next=warning?'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
+ }
+ const w=c.oi_window;
+ let oi='<p><b>미결제약정(OI):</b> 최근 1시간 가격과 계약 규모를 함께 비교할 자료가 부족해요. 다른 구간은 세부 수치에서 확인할 수 있어요.</p>';
+ if(c.oi_status==='AVAILABLE'&&w&&[w.price_change_pct,w.oi_change_pct].every(Number.isFinite)){
+   const p=w.price_change_pct,z=w.oi_change_pct;
+   const price=p>0?'올랐고':p<0?'내렸고':'변화 없고';
+   const size=z>0?'늘었어요':z<0?'줄었어요':'변화 없어요';
+   const relation=p===0?'가격은 보합이에요.':p*(up?1:-1)>0?'가격은 분석 방향과 같은 움직임이었어요.':'가격은 분석 방향과 반대로 움직였어요.';
+   oi='<p><b>미결제약정(OI) · 최근 1시간:</b> 가격은 '+price+' ('+signed(p)+'), 아직 정리되지 않은 계약 규모는 '+size+' ('+signed(z)+'). '+relation+' 계약 규모만으로 매수·매도 힘을 판단할 수는 없어요.</p>';
+ }
+ return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+'<p><b>다음 확인:</b> '+esc(next)+'</p><small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
+}
+function plainPullback527(x){
+ const w=x.pullback_watch_523||{};
+ if(!watch523(x))return '';
+ const n=v=>Number.isFinite(v)?v.toLocaleString('en-US',{maximumSignificantDigits:9}):'미확인';
+ const confirmed=w.status==='PULLBACK_REBOUND';
+ if(![w.zone_low,w.zone_high,w.rebound_reference,w.invalidation_reference].every(Number.isFinite)||w.zone_low>w.zone_high)return pullback523(x);
+ const body=confirmed?'가격이 눌렸다가 최근 봉에서 반등 기준을 넘어 마감했어요.':'상승 흐름 중 가격이 잠시 내려와 지지 가격대에 가까워졌어요.';
+ return '<div class="position-alert" style="background:#123e3a;border-color:#31736b;color:#bbf7df"><b>'+(confirmed?'눌림목 반등 확인 · 관찰 후보':'눌림목 형성 · 반등 대기')+'</b><p>'+body+'</p><p>살펴볼 가격대 '+n(w.zone_low)+' ~ '+n(w.zone_high)+' USDT. '+(confirmed?'반등이 유지되는지':'봉이 끝날 때 '+n(w.rebound_reference)+' 위에 있는지')+' 확인하고, '+n(w.invalidation_reference)+' 아래에서 마감하면 이 반등 후보는 더 이상 유효하지 않아요.</p><small>추가 상승이나 수익을 보장하지 않아요.</small></div>';
+}
+
 function summaryAudit521(x){
  const a=x.summary_audit_521||{}, state=a.status, side=a.technical_side;
  const sideKo=side==='LONG'?'롱':side==='SHORT'?'숏':'중립';
@@ -395,13 +446,15 @@ function summaryAudit521(x){
  const frame=tr.map(f=>f.timeframe+' '+(tfKo[f.direction]||'미확인')+(f.verified?'':' (데이터 미검증)')).join(' · ');
  const reasonsHtml=reasons.length?'<p class="warning"><b>대기 사유:</b> '+reasons.slice(0,3).map(esc).join(' · ')+'</p>':'';
  const more=reasons.length>3?'<details><summary>나머지 검증 사유 ('+Number(reasons.length-3)+')</summary><p>'+reasons.slice(3).map(esc).join(' · ')+'</p></details>':'';
- return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+pullback523(x)+opportunityPanel525(x)+'<p class="muted"><b>기존 기술적 '+sideKo+' 방향 점수 참고: '+esc(score)+'</b></p>'
+ const prior=opportunityPanel525(x)+'<p class="muted"><b>기존 기술적 '+sideKo+' 방향 점수 참고: '+esc(score)+'</b></p>'
   +reasonsHtml+'<details><summary>기존 기술적 점수 구성</summary><p>'+esc(math)+'</p><p class="muted">지표 일치 점수 (승률 아님). 동일 계열 가산은 독립적인 확인이 아닙니다.</p></details>'
   +(frame?'<p><b>기준봉 추세:</b> '+esc(frame)+'</p>':'')
   +(state==='REVIEW_ONLY'?'<p>비용 가정 반영 1차 손익비 '+esc(Number.isFinite(a.rr1_net_estimate)?a.rr1_net_estimate+'R':'미확인')+' · 실시간 체결·청산 위험은 별도</p>':'')
   +(a.oi_in_score===false?'<p class="muted">현재 OI는 기술적 점수에 미반영 · 파동 및 수급 자료는 별도 참고.</p>':'')
   +(missing?'<p class="muted">'+esc(missing)+'</p>':'')
-  +more+'<details><summary>기존 진입 조건별 확인</summary>'+checks.map(c=>'<p>'+esc(c.label_ko)+' · '+({PASS:'통과',FAIL:'미통과',PENDING:'판정 대기',UNKNOWN:'미확인'}[c.status]||'미확인')+(c.status!=='PASS'&&c.reason?' — '+esc(c.reason):'')+'</p>').join('')+'</details></div>';
+  +more+'<details><summary>기존 진입 조건별 확인</summary>'+checks.map(c=>'<p>'+esc(c.label_ko)+' · '+({PASS:'통과',FAIL:'미통과',PENDING:'판정 대기',UNKNOWN:'미확인'}[c.status]||'미확인')+(c.status!=='PASS'&&c.reason?' — '+esc(c.reason):'')+'</p>').join('')+'</details>';
+ const plain=plainPanel527(x,a);
+ return '<div class="section"><h3>바당의 쉬운 판단</h3>'+chaseAlert522(a)+(plain?plainPullback527(x)+plain+'<details><summary>세부 수치와 분석 근거 보기</summary>'+pullback523(x)+prior+'</details>':pullback523(x)+prior)+'</div>';
 }
 function render(x){
   const side=x.technical_side;
