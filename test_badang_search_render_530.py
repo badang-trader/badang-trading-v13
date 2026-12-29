@@ -41,6 +41,10 @@ const isRoot=process.argv[4]==='root';
    if(markup.includes('반등 분석 ·')!==show)throw Error('rebound visibility: '+x.symbol);
    if(show)for(const label of ['저점 이후 반등했지만','저점 봉 마감 이후','OI +1.25%','거래량 1.40배','롱·숏 주체를 단정할 수 없어요'])
      if(!markup.includes(label))throw Error('rebound label missing: '+label);
+   if(show&&x.rebound_alignment_535?.status==='AVAILABLE'){
+     for(const label of ['반등 근거 함께 보기','저점 이후 확정봉 3개가 아직 안 지났어요','열린 계약 규모 증가','평소보다 많음'])
+       if(!markup.includes(label))throw Error('alignment label missing: '+label);
+   }
    const level=x.level_strength_533?.status==='AVAILABLE';
    if(markup.includes('중요 지지·저항 한눈에')!==level)throw Error('level ranking visibility: '+x.symbol);
    if(level)for(const label of ['강한 지지 후보','가장 가까운 가격대','별도 반등','근거 적음','분석 용어 쉽게 보기'])
@@ -82,6 +86,14 @@ class SearchRenderRegressionTests(unittest.TestCase):
                         'price_frame':'1H','price_change_pct':2.0408,'oi_change_pct':1.25,
                         'oi_value_kind':'LAST_OBSERVATION_WITHIN_BUCKET','volume_ratio':1.4}}
             if symbol=='BTCUSDT':
+                r=x['rebound_532'];e=r['episode'];f=r['flow']
+                al={k:e[k] for k in ('stage','frame','lower','upper','reference_close_ms','reference_price','observed_low_close_ms','observed_low','event_close_ms')}
+                x['rebound_alignment_535']={'version':'5.35','status':'AVAILABLE','source_exchange':'bitget',
+                    'used_in_score':False,'entry_gate_changed':False,'order_authorized':False,'is_probability':False,
+                    'episode':al,'context_state':'PRICE_RECOVERY_PARTIAL',
+                    'flow':dict(f,start_close=98,end_close=100,price_direction='UP',oi_direction='UP',volume_context='ABOVE'),
+                    'divergence':{'status':'PIVOT_PENDING','used_in_score':False,'indicators':[],'opposing_indicators':[],
+                        'observed_low_open_ms':e['observed_low_close_ms']-3600000,'observable_close_ms':None}}
                 end=x['price_story_528']['current']['reference_close_ms']
                 p=lambda lo,hi:{'low':lo,'high':hi,'center':(lo+hi)/2,'expected_score':50,
                     'change_pct':lo-100,'invalidation':lo-1,'reasons':['확정봉 저점'],'target_ladder':[]}
