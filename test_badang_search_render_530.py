@@ -34,9 +34,13 @@ const isRoot=process.argv[4]==='root';
    const markup=document.getElementById(isRoot?'results':'cards').innerHTML;
    if(/오류|실패:/.test(msg)||!markup.includes(x.symbol)||!markup.includes('종합 후보점수'))
      throw Error(x.symbol+' '+action+': '+msg+' / '+markup.slice(0,120));
-   const active=x.price_reaction_529.status==='AVAILABLE';
+   const show=x.rebound_532?.status==='AVAILABLE'&&x.rebound_532.order_authorized===false;
+   const active=x.price_reaction_529.status==='AVAILABLE'&&!show;
    if(markup.includes('최근 지지·저항 반응')!==active)throw Error('reaction visibility: '+x.symbol);
    if(!markup.includes('미결제약정(OI)'))throw Error('OI display lost');
+   if(markup.includes('반등 분석 ·')!==show)throw Error('rebound visibility: '+x.symbol);
+   if(show)for(const label of ['저점 이후 반등했지만','저점 봉 마감 이후','OI +1.25%','거래량 1.40배','롱·숏 주체를 단정할 수 없어요'])
+     if(!markup.includes(label))throw Error('rebound label missing: '+label);
    for(const label of ['가격 기준:','확정봉 기준 100 USDT','한국시간','기준가보다 2.00% 위','기준가보다 2.00% 아래','실시간 가격과 청산가는 거래소에서 별도로 확인'])
      if(!markup.includes(label))throw Error('reference/price distance missing: '+label);
    if(!requests[0]||!requests[0].includes('/api/v13-scan?')||
@@ -57,6 +61,18 @@ class SearchRenderRegressionTests(unittest.TestCase):
                 ('ETHUSDT','SUPPORT','INSIDE_CLOSE',()),('XRPUSDT','RESISTANCE',None,(100,))]:
             x=contact(side,state,closes);x['symbol']=symbol;x['technical_candidate']=True
             if symbol=='XRPUSDT':x['price_reaction_529'].update(status='AMBIGUOUS',event=None)
+            if symbol in ('BTCUSDT','STRKUSDT'):
+                end=x['price_story_528']['current']['reference_close_ms'];step=3600000
+                x['rebound_532']={'version':'5.32','status':'AVAILABLE','source_exchange':'bitget',
+                    'used_in_score':False,'entry_gate_changed':False,'order_authorized':symbol=='STRKUSDT',
+                    'episode':{'stage':'BOUNCE_BELOW_SUPPORT','frame':'1H','lower':101,'upper':102,
+                        'event_close_ms':end-2*step,'reference_close_ms':end,'reference_price':100,
+                        'observed_low':96,'observed_low_close_ms':end-step,'low_candle_close':98,
+                        'from_low_pct':4.16667,'later_closed_bars':2,'historical_band_not_current_level':True},
+                    'flow':{'status':'ALIGNED_CONTEXT_AVAILABLE','source_exchange':'bitget','used_in_score':False,
+                        'basis':'LOW_CANDLE_CLOSE_TO_LATEST_CLOSE','start_ms':end-step,'end_ms':end,
+                        'price_frame':'1H','price_change_pct':2.0408,'oi_change_pct':1.25,
+                        'oi_value_kind':'LAST_OBSERVATION_WITHIN_BUCKET','volume_ratio':1.4}}
             cases.append(x)
         with tempfile.TemporaryDirectory() as td:
             p=Path(td);(p/'driver.js').write_text(DRIVER);(p/'page.js').write_text(js);(p/'cases.json').write_text(json.dumps(cases))

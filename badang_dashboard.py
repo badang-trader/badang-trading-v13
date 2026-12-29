@@ -444,11 +444,42 @@ function reaction529(x){
  return '<p class="recent-reaction-529"><b>최근 지지·저항 반응:</b> '+esc(time+' ('+f+'봉), '+n(e.lower)+' ~ '+n(e.upper)+' USDT. '+label+' '+now)+' 과거 가격대이며 현재 지지·저항과는 별개예요.</p>';
 }
 
+function rebound532(x){
+ const r=x.rebound_532||{},v=r.episode||{},c=priceStory528(x);
+ if(!c||r.version!=='5.32'||r.status!=='AVAILABLE'||r.source_exchange!=='bitget'||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||v.historical_band_not_current_level!==true)return '';
+ const steps={'15m':900000,'1H':3600000},step=steps[v.frame],f={'15m':'15분','1H':'1시간'}[v.frame];
+ const texts={
+  BELOW_SUPPORT:'기존 지지 아래에 있어요. 아직 후속 종가 반등은 확인되지 않았어요.',
+  BOUNCE_BELOW_SUPPORT:'저점 이후 반등했지만 깨진 지지를 아직 회복하지 못했어요.',
+  RECOVERY_IN_BAND:'깨진 지지 구간 안으로 돌아왔어요. 상단 위 마감이 다음 확인 기준이에요.',
+  RECLAIMED:'기존 지지 상단을 다시 넘었어요. 다음 눌림에서 지켜지는지 확인해요.',
+  RETEST_PENDING:'회복한 가격대를 다시 시험 중이에요. 아직 지지가 확인되지 않았어요.',
+  RETEST_HELD:'회복 후 별도의 봉에서 가격대에 닿고 상단 위로 마감했어요.',
+  RECLAIM_FAILED:'한 차례 상단 위로 회복했지만 다시 하단 아래에서 마감했어요. 회복 재확인이 필요해요.',
+  SUPPORT_BOUNCE:'지지 구간에서 반등했어요. 아직 별도 재접촉에서 지지가 확인되지는 않았어요.',
+  SUPPORT_TESTING:'지지 구간 안에서 마감했어요. 방향을 더 확인해요.',
+  SUPPORT_RETEST_HELD:'처음 반등 후 별도 봉에서 다시 닿고 상단 위로 마감했어요.'
+ };
+ if(!step||!texts[v.stage]||v.frame!==c.current.reference_frame||![v.lower,v.upper,v.event_close_ms,v.reference_close_ms,v.reference_price,v.observed_low,v.observed_low_close_ms,v.low_candle_close,v.from_low_pct].every(Number.isFinite)||v.lower<=0||v.upper<=v.lower||v.observed_low<=0||v.observed_low>v.reference_price||v.low_candle_close<v.observed_low||v.reference_price!==c.current.reference_price||v.reference_close_ms!==c.current.reference_close_ms||v.observed_low_close_ms<v.event_close_ms||v.observed_low_close_ms>v.reference_close_ms||!Number.isInteger(v.later_closed_bars)||v.later_closed_bars<0||v.later_closed_bars>11||v.reference_close_ms-v.event_close_ms!==v.later_closed_bars*step||(v.observed_low_close_ms-v.event_close_ms)%step)return '';
+ const n=z=>z.toLocaleString('en-US',{maximumSignificantDigits:9}),pct=z=>(z>0?'+':'')+z.toFixed(2)+'%';
+ function flow(a,start,end,basis){
+  if(!a||a.used_in_score!==false||a.source_exchange!=='bitget'||a.basis!==basis||a.start_ms!==start||a.end_ms!==end||end<=start||a.price_frame!==v.frame||!Number.isFinite(a.price_change_pct)||!['PRICE_VOLUME_AVAILABLE','ALIGNED_CONTEXT_AVAILABLE'].includes(a.status))return '';
+  const oi=a.status==='ALIGNED_CONTEXT_AVAILABLE'&&Number.isFinite(a.oi_change_pct)&&a.oi_value_kind==='LAST_OBSERVATION_WITHIN_BUCKET'?pct(a.oi_change_pct):'동일 구간 미확인';
+  const volume=Number.isFinite(a.volume_ratio)&&a.volume_ratio>=0?' · 거래량 '+a.volume_ratio.toFixed(2)+'배':' · 거래량 비교 미확인';
+  return '가격 '+pct(a.price_change_pct)+' · OI '+oi+volume;
+ }
+ const before=flow(r.before_flow,v.event_close_ms-step,v.observed_low_close_ms,'EVENT_OPEN_TO_LOW_CANDLE_CLOSE');
+ const after=flow(r.flow,v.observed_low_close_ms,v.reference_close_ms,'LOW_CANDLE_CLOSE_TO_LATEST_CLOSE');
+ return '<div class="price-story-528"><p><b>반등 분석 · '+f+'봉:</b> '+esc(texts[v.stage])+'</p><p>이전 지지 구간 '+n(v.lower)+' ~ '+n(v.upper)+' USDT · 관측 저점 '+n(v.observed_low)+' · 저점 대비 '+pct(v.from_low_pct)+'</p>'+
+  (before?'<p><b>이탈~저점 포함 봉:</b> '+esc(before)+'</p>':'')+
+  '<p><b>저점 봉 마감 이후:</b> '+esc(after||(v.observed_low_close_ms===v.reference_close_ms?'아직 다음 확정봉이 없어요.':'동일 구간 비교 자료가 부족해요.'))+'</p><small>거래량은 구간 전 20봉 평균 대비. OI는 열린 계약 규모이며 롱·숏 주체를 단정할 수 없어요. 과거 지지 구간의 반응 관측이며 전체 추세 전환이나 진입 신호가 아니에요.</small></div>';
+}
+
 function plainPanel527(x,a){
  const o=opportunity525(x),c=candidateContext526(x);
  if(!o&&x.opportunity_525?.version==='5.25'&&x.opportunity_525.score===null){
    const neutral=x.opportunity_525.status==='NEUTRAL';
-   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+prior528(x)+reaction529(x)+next528(x)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small></div>';
+   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+(rebound532(x)||reaction529(x))+prior528(x)+next528(x)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small></div>';
  }
  if(!o||!c||!['LONG','SHORT'].includes(o.technical_side)||o.technical_side!==a.technical_side||o.technical_side!==x.technical_side)return '';
  const up=o.technical_side==='LONG',direction=up?'상승':'하락',ready=ready524(x);
@@ -473,7 +504,7 @@ function plainPanel527(x,a){
    next=warning?(frameNames[c.level_frame]||'기준')+'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
  }
  const oi=plainOI527(o,o.technical_side);
- return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+prior528(x)+reaction529(x)+(next528(x)||'<p><b>다음 확인:</b> '+esc(next)+'</p>')+'<small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
+ return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+(rebound532(x)||reaction529(x))+prior528(x)+(next528(x)||'<p><b>다음 확인:</b> '+esc(next)+'</p>')+'<small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small></div>';
 }
 function plainPullback527(x){
  const w=x.pullback_watch_523||{};
