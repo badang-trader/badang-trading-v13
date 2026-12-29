@@ -555,7 +555,45 @@ function reboundQuality537(x){
  return '<div class="price-story-528"><p><b>반등 구조 다시 확인</b></p><p>'+prior+'</p><p>'+recovery+'</p><p>이전 지지 가격대의 관측 근거이며 현재 지지선 등급이나 상승 확률을 뜻하지 않아요.</p></div>';
 }
 
-function reboundPanel535(x){const r=rebound532(x);return (r?r+reboundAlignment535(x)+reboundQuality537(x):reaction529(x))+oiArchive536(x);}
+function reboundEma541(x){
+ const q=x.rebound_quality_537||{},b=q.episode||{},r=x.rebound_532?.episode||{},a=x.rebound_alignment_535||{},v=x.rebound_ema_541||{},ep=v.episode||{};
+ if(q.status!=='AVAILABLE'||!reboundQuality537(x))return '';
+ const missing='<div class="price-story-528"><p><b>반등과 이동평균선:</b> 이 반등과 같은 시간의 EMA 근거를 확인하지 못했어요.</p></div>';
+ if(!Object.prototype.hasOwnProperty.call(x,'rebound_ema_541'))return '';
+ const tf=x.mode==='scalp'?'15m':x.mode==='swing'?'1H':null,step={'15m':900000,'1H':3600000}[tf];
+ const keys=['stage','frame','lower','upper','reference_close_ms','reference_price','observed_low_close_ms','observed_low','event_close_ms'];
+ if(!step||v.version!=='5.41'||v.status!=='AVAILABLE'||v.source_exchange!=='bitget'||v.symbol!==x.symbol||v.as_of_ms!==x.analysis_as_of_ms||v.used_in_score!==false||v.entry_gate_changed!==false||v.order_authorized!==false||v.is_probability!==false||b.frame!==tf||!keys.every(k=>ep[k]===b[k]&&b[k]===r[k]&&b[k]===a.episode?.[k]))return missing;
+ const f=emaFrame539(x,tf),end=ep.reference_close_ms,start=ep.observed_low_close_ms,p0=ep.low_close_price,p1=ep.reference_price;
+ const positive=n=>Number.isFinite(n)&&n>0,sign=n=>n>0?'UP':n<0?'DOWN':'FLAT',close=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b));
+ if(!f||f.reference_close_ms!==end||f.reference_price!==p1||!positive(p0)||p0!==r.low_candle_close||!positive(p1)||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>end||end-start>11*step||(end-start)%step||v.bars_since_low!==(end-start)/step||v.window_status!==(start===end?'WAIT_NEXT_CLOSE':'OBSERVED')||ep.position!==(p1>ep.upper?'ABOVE':p1<ep.lower?'BELOW':'INSIDE'))return missing;
+ const values=v.ema||{},low=[],current=[],rows=[];
+ for(const k of [20,50,120,200,365]){
+  const z=f.values[k],w=values[k],s=z?.chart_trace?.find(t=>t.open_time_ms===start-step)?.price,t=z?.price;
+  if(!positive(s)||!positive(t)){if(w)return missing;continue}
+  const ab=p0>s,ae=p1>t,trans=start===end?'WAIT_NEXT_CLOSE':ae?(ab?'HELD_ABOVE':'RECOVERED'):(ab?'LOST':'NOT_ABOVE');
+  if(!w||w.period!==k||w.low_close_ema!==s||w.reference_close_ema!==t||!close(w.change_pct,(t/s-1)*100)||w.direction!==sign(t-s)||w.transition!==trans||w.low_in_band!==(ep.lower<=s&&s<=ep.upper)||w.current_in_band!==(ep.lower<=t&&t<=ep.upper))return missing;
+  if(w.low_in_band)low.push(k);if(w.current_in_band)current.push(k);
+  const labels={RECOVERED:'저점 이후 위로 회복',HELD_ABOVE:'두 시점 모두 위',LOST:'저점 이후 아래로 이탈',NOT_ABOVE:'아직 위로 회복하지 못함',WAIT_NEXT_CLOSE:'다음 확정봉 대기'};
+  rows.push({k,text:'EMA'+k+' '+labels[trans]+' · 이평선 '+({UP:'상승',DOWN:'하락',FLAT:'보합'}[w.direction])});
+ }
+ if(!rows.length||Object.keys(values).length!==rows.length||JSON.stringify(low)!==JSON.stringify(v.low_band_periods)||JSON.stringify(current)!==JSON.stringify(v.current_band_periods))return missing;
+ if(start===end)return '<div class="price-story-528"><p><b>반등과 이동평균선 ('+emaFrameName539(tf)+'):</b> 저점 봉이 방금 확정됐어요. 다음 봉부터 변화와 OI를 비교해요.</p></div>';
+ const flow=v.flow||{},af=a.flow||{},qf=q.flow||{},same=af.start_ms===start&&af.end_ms===end&&af.price_frame===tf&&af.start_close===p0&&af.end_close===p1&&af.source_exchange==='bitget'&&af.used_in_score===false&&['PRICE_VOLUME_AVAILABLE','ALIGNED_CONTEXT_AVAILABLE'].includes(af.status);
+ const good=(key,name)=>same&&Number.isFinite(flow[key])&&flow[key]===af[key]&&flow[name]===qf[name];
+ const pd=good('price_change_pct','price_direction')&&flow.price_direction===sign(flow.price_change_pct)?flow.price_direction:'UNKNOWN';
+ const vd=good('volume_ratio','volume_context')&&flow.volume_ratio>=0&&['ABOVE','BELOW','EQUAL'].includes(flow.volume_context)&&flow.volume_context===af.volume_context?flow.volume_context:'UNKNOWN';
+ const od=good('oi_change_pct','oi_direction')&&af.status==='ALIGNED_CONTEXT_AVAILABLE'&&af.oi_value_kind==='LAST_OBSERVATION_WITHIN_BUCKET'&&flow.oi_direction===sign(flow.oi_change_pct)?flow.oi_direction:'UNKNOWN';
+ const word={UP:'상승',DOWN:'하락',FLAT:'변화 없음',UNKNOWN:'미확인'},vol={ABOVE:'평소보다 많음',BELOW:'평소보다 적음',EQUAL:'평소 수준',UNKNOWN:'미확인'};
+ const position={ABOVE:'이전 지지 가격대 위에서 마감',BELOW:'이전 지지 가격대 아래에서 마감',INSIDE:'이전 지지 가격대 안에서 마감'}[ep.position];
+ const price=pd==='UNKNOWN'?'미확인':word[pd]+' '+(flow.price_change_pct>0?'+':'')+flow.price_change_pct.toFixed(2)+'%';
+ const oi=od==='UNKNOWN'?'같은 시각 자료 미확인':({UP:'증가',DOWN:'감소',FLAT:'변화 없음'}[od])+' '+(flow.oi_change_pct>0?'+':'')+flow.oi_change_pct.toFixed(2)+'%';
+ const volText=vol[vd]+(vd==='UNKNOWN'?'':' ('+flow.volume_ratio.toFixed(2)+'배)');
+ const fast=rows.filter(w=>w.k===20||w.k===50),others=rows.filter(w=>w.k!==20&&w.k!==50);
+ const overlap='저점 봉 마감: '+(low.length?low.map(k=>'EMA'+k).join('·'):'겹침 없음')+' / 현재 확정봉: '+(current.length?current.map(k=>'EMA'+k).join('·'):'겹침 없음');
+ return '<div class="price-story-528"><p><b>반등과 이평선 함께 확인 ('+emaFrameName539(tf)+')</b></p><p><b>'+position+'</b> · 저점 봉 마감 이후 '+v.bars_since_low+'개 확정봉</p><p>'+esc((fast.length?fast:rows).map(w=>w.text).join(' / '))+'</p><p>가격: '+esc(price)+' · 거래량: '+esc(volText)+'</p><p>미결제약정(OI): '+esc(oi)+'</p><details><summary>다른 EMA와 이전 지지 가격대 겹침</summary><p>'+esc(others.map(w=>w.text).join(' / '))+'</p><p>'+esc(overlap)+'</p></details><small>저점 봉 마감과 현재 확정봉을 비교했어요. 봉 중간의 실제 반응이나 롱·숏의 증가를 단정하지 않으며 점수와 진입 기준에는 반영하지 않아요.</small></div>';
+}
+
+function reboundPanel535(x){const r=rebound532(x);return (r?r+reboundAlignment535(x)+reboundQuality537(x)+reboundEma541(x):reaction529(x))+oiArchive536(x);}
 
 function levelData533(x){
  const r=x.level_strength_533||{},p=x.reversal_path_514||{};
