@@ -262,7 +262,7 @@ function nearbyLevels(item){
   const digits=item.analysis_reference_price>=1000?1:4;
   return '<section class="panel research"><h2>'+esc(item.symbol)+' · 가까운 1시간봉 대응 구간</h2><p class="sub muted">확정봉의 과거 가격 움직임 기준 · 기술적 근거 100점 기준 · 롱·숏 점수에는 미반영</p>'+['UP','DOWN'].map(side=>{
     const zones=paths.find(p=>p.direction===side)?.zones||[];
-    return '<h3>'+(side==='UP'?'가까운 저항':'가까운 지지')+'</h3>'+(zones.length?zones.map((z,i)=>'<p class="metric">'+(i+1)+'차 · '+fmt(z.low,digits)+' ~ '+fmt(z.high,digits)+' · <strong>'+(Number.isFinite(z.strength_score_100)?fmt(z.strength_score_100,0)+'/100점':'미평가')+'</strong>'+levelTag533(item,side,z)+'<br><span class="sub muted">확정봉 이탈 시 재검토 '+fmt(z.invalidation,digits)+'</span><br><span class="sub">'+esc(nearbyEvidence(z))+'</span><br><span class="sub">'+esc(nearbyDivergence(z))+'</span></p>').join(''):'<p class="muted">확인된 구간 부족</p>');
+    return '<h3>'+(side==='UP'?'가까운 저항':'가까운 지지')+'</h3>'+(zones.length?zones.map((z,i)=>'<p class="metric">'+(i+1)+'차 · '+fmt(z.low,digits)+' ~ '+fmt(z.high,digits)+' · <strong>'+(Number.isFinite(z.strength_score_100)?fmt(z.strength_score_100,0)+'/100점':'미평가')+'</strong>'+levelTag533(item,side,z,'nearby_paths')+'<br><span class="sub muted">확정봉 이탈 시 재검토 '+fmt(z.invalidation,digits)+'</span><br><span class="sub">'+esc(nearbyEvidence(z))+'</span><br><span class="sub">'+esc(nearbyDivergence(z))+'</span></p>').join(''):'<p class="muted">확인된 구간 부족</p>');
   }).join('')+'</section>';
 }
 function topTargets(item){
@@ -583,7 +583,71 @@ function levelZone533(r,side,z){
  if(position!==v.position||(v.grade==='STRONG'&&position!=='EXPECTED_SIDE'))return null;
  return v;
 }
-function levelTag533(x,direction,z){
+function levelData538(x){
+ const r=x.level_rank_538||{},p=x.reversal_path_514||{},frames=x.mode==='scalp'?['5m','15m','30m','1H']:x.mode==='swing'?['1H','4H','1D']:null;
+ if(!frames||r.version!=='5.38'||r.status!=='AVAILABLE'||r.source_exchange!=='bitget'||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.is_probability!==false||r.ranking_basis!=='CONFIRMED_MULTIFRAME_NO_DISTANCE'||r.lookback_bars!==160||p.status!=='AVAILABLE'||p.score_is_probability!==false||p.history_timeframe!==r.reference_frame||r.reference_frame!==frames[0]||p.reference_price!==r.reference_price||p.reference_close_ms!==r.reference_close_ms||!Number.isFinite(r.reference_price)||r.reference_price<=0||!Number.isSafeInteger(r.reference_close_ms)||r.reference_close_ms>x.analysis_as_of_ms||!Array.isArray(r.required_frames)||JSON.stringify(r.required_frames)!==JSON.stringify(frames)||!Array.isArray(r.verified_frames)||!r.verified_frames.includes(frames[0])||new Set(r.verified_frames).size!==r.verified_frames.length||!r.verified_frames.every(t=>frames.includes(t))||r.complete_coverage!==(r.verified_frames.length===frames.length))return null;
+ return r;
+}
+function levelGroup538(x,r,group,side){
+ const g=r?.groups?.[group]?.[side],dir=side==='SUPPORT'?'DOWN':'UP',p=x.reversal_path_514||{},paths=p[group];
+ if(!Array.isArray(paths)||!g||!Array.isArray(g.zones)||!Array.isArray(g.best_ordinals))return null;
+ const m=paths.filter(v=>v.direction===dir);if(m.length!==1||!Array.isArray(m[0].zones)||m[0].zones.length!==g.zones.length||g.zones.length>(group==='paths'?3:5))return null;
+ const order={STRONG:4,WATCH:3,BASIC:2,LIMITED:1,RECHECK:0,CONTACT:-1,WRONG_SIDE:-2},ms={'5m':300000,'15m':900000,'30m':1800000,'1H':3600000,'4H':14400000,'1D':86400000};
+ const max=(v)=>Math.max(0,...v); const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const ni=v=>Number.isSafeInteger(v)&&v>=0;
+ for(let i=0;i<g.zones.length;i++){
+  const z=g.zones[i],orig=m[0].zones[i],b=z.by_frame||{};
+  if(z.ordinal!==i+1||z.side!==side||z.low!==orig.low||z.high!==orig.high||!Number.isFinite(z.low)||z.low<=0||!Number.isFinite(z.high)||z.high<=z.low||!Number.isFinite(z.distance_pct)||z.distance_pct<0||(Object.keys(b).length!==r.verified_frames.length||!r.verified_frames.every(t=>Object.prototype.hasOwnProperty.call(b,t)))||!r.verified_frames.every(t=>ni(b[t].pivot_count)&&ni(b[t].reactions)&&ni(b[t].closed_bars)&&b[t].closed_bars>=64&&b[t].closed_bars<=160&&b[t].reactions<=b[t].closed_bars&&(b[t].reactions===0?b[t].last_reaction_ms===null:ni(b[t].last_reaction_ms)&&b[t].last_reaction_ms<=r.reference_close_ms&&(z.last_break_ms===null||b[t].last_reaction_ms>z.last_break_ms))))return null;
+  const pf=r.verified_frames.filter(t=>b[t].pivot_count>0),rf=r.verified_frames.filter(t=>b[t].reactions>0),hits=max(rf.map(t=>b[t].reactions));
+  const countTF=rf.slice().sort((a,c)=>b[c].reactions-b[a].reactions||ms[c]-ms[a])[0]||null;
+  const pos=r.reference_price>=z.low&&r.reference_price<=z.high?'INSIDE':(side==='SUPPORT'?r.reference_price>z.high:r.reference_price<z.low)?'EXPECTED_SIDE':'OPPOSITE_SIDE';
+  if(!same(z.pivot_frames,pf)||!same(z.reaction_frames,rf)||z.max_separate_reactions!==hits||z.reaction_count_frame!==countTF||pos!==z.position||!(z.last_break_ms===null||ni(z.last_break_ms)&&z.last_break_ms<=r.reference_close_ms))return null;
+  const grade=pos!=='EXPECTED_SIDE'?(pos==='INSIDE'?'CONTACT':'WRONG_SIDE'):z.last_break_ms!==null&&!hits?'RECHECK':r.complete_coverage&&pf.length&&(hits>=2||(pf.length>=2&&hits>=1))?'STRONG':hits||pf.length>=2?'WATCH':pf.length?'BASIC':'LIMITED';
+  if(z.grade!==grade||!same(z.evidence_key,[order[grade],hits,max(rf.map(t=>ms[t])),max(pf.map(t=>ms[t])),pf.length]))return null;
+ }
+ const eligible=g.zones.filter(z=>z.position==='EXPECTED_SIDE'&&order[z.grade]>=2);
+ const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return b[i]-a[i];return 0};
+ const sorted=eligible.slice().sort((a,b)=>cmp(a.evidence_key,b.evidence_key));
+ const best=sorted.length?eligible.filter(v=>cmp(v.evidence_key,sorted[0].evidence_key)===0).map(v=>v.ordinal):[];
+ if(!same(best,g.best_ordinals)||g.tie!==(best.length>1)||g.has_strong!==g.zones.some(z=>z.grade==='STRONG'))return null;
+ return g;
+}
+function levelReason538(z){
+ const tf={'5m':'5분','15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'일'};
+ const p=z.pivot_frames.length?z.pivot_frames.map(t=>tf[t]+'봉').join('·')+' 확정 '+(z.side==='SUPPORT'?'저점':'고점'):'확정 '+(z.side==='SUPPORT'?'저점':'고점')+' 미확인';
+ const react=z.reaction_frames.length?z.reaction_frames.map(t=>tf[t]+'봉 '+z.by_frame[t].reactions+'회').join('·')+' '+(z.side==='SUPPORT'?'별도 반등':'별도 저항 반응'):'별도 반응 미확인';
+ return p+' · '+react+(z.last_break_ms!==null?' · 이전 이탈 이후의 반응만 비교':'');
+}
+function levelBadge538(g,z){
+ const side=z.side==='SUPPORT'?'지지':'저항',best=g.best_ordinals.includes(z.ordinal);
+ if(best&&z.grade==='STRONG')return (g.tie?'공동 최강 ':'가장 강한 ')+side+' 후보';
+ if(best)return (g.tie?'공동 근거 우선':'근거 우선')+' · 강한 '+side+' 기준 미충족';
+ return levelLabel533(z);
+}
+function levelSummary538(x){
+ const r=levelData538(x),missing='<div class="price-story-528"><b>중요 지지·저항 한눈에</b><p>가격대별 비교 자료가 부족해 가장 강한 후보를 구분하지 못했어요.</p></div>';
+ if(!r)return missing;
+ const range=z=>levelPrice533(z.low)+' ~ '+levelPrice533(z.high)+' USDT';
+ const list=(group,side)=>{
+  const g=levelGroup538(x,r,group,side),label=side==='SUPPORT'?'지지':'저항';
+  if(!g||!g.zones.length)return '<p><b>'+label+':</b> 비교할 가격대 자료 부족</p>';
+  const best=g.best_ordinals.map(i=>i+'차').join('·');
+  const intro=g.has_strong?'<p><b style="color:#6ce3c6">'+best+' '+(g.tie?'공동 최강 ':'가장 강한 ')+label+' 후보</b></p>':best?'<p><b>'+best+' 근거 우선</b> · 강한 '+label+' 기준 미충족</p>':'<p>강한 '+label+' 근거 미확인</p>';
+  const rows=g.zones.map(z=>'<p style="margin:6px 0"><b>'+z.ordinal+'차 '+label+' · '+esc(range(z))+'</b><br><span style="color:'+(g.best_ordinals.includes(z.ordinal)&&z.grade==='STRONG'?'#6ce3c6':z.grade==='WATCH'?'#ffd99d':'inherit')+'">'+esc(levelBadge538(g,z))+'</span><br><small>'+esc(levelReason538(z))+'</small></p>').join('');
+  const absent=group==='paths'&&g.zones.length<3?'<small>나머지 차수는 확인된 가격대가 없어요.</small>':'';
+  return '<div style="margin:10px 0"><b>'+label+' 가격대 비교</b>'+intro+rows+absent+'</div>';
+ };
+ const both=g=>list(g,'SUPPORT')+list(g,'RESISTANCE');
+ const near=r.groups?.nearby_paths;
+ return '<div class="price-story-528"><p><b>중요 지지·저항 한눈에</b></p><small>차수는 기존 가격대의 순서, 강도는 확정봉 근거로 별도 비교해요.</small>'+both('paths')+(near&&Object.values(near).some(g=>g.zones?.length)?'<details><summary>가까운 1시간봉 가격대 별도 비교</summary>'+both('nearby_paths')+'</details>':'')+'<small>'+(r.complete_coverage?'각 시간봉에서 최근 최대 160개 확정봉의 근거를 비교했어요.':'일부 시간봉 자료가 부족해 강한 후보를 확정하지 않아요.')+' 같은 가격 반응을 여러 시간봉에서 중복 합산하지 않아요. 거리는 강도 순위에 반영하지 않으며, 강한 후보도 이탈할 수 있어요. 점수·승률·주문 신호가 아니에요.</small></div>';
+}
+
+function levelTag533(x,direction,z,group='paths'){
+ if(Object.prototype.hasOwnProperty.call(x,'level_rank_538')){
+  const r=levelData538(x),g=levelGroup538(x,r,group,direction==='DOWN'?'SUPPORT':'RESISTANCE'),v=g?.zones.find(q=>q.low===z.low&&q.high===z.high);
+  return v?'<span style="display:block;margin:5px 0"><b style="color:'+(g.best_ordinals.includes(v.ordinal)&&v.grade==='STRONG'?'#6ce3c6':'inherit')+'">'+esc(v.ordinal+'차 · '+levelBadge538(g,v))+'</b> · '+esc(levelReason538(v))+'</span>':'';
+ }
+
  const r=levelData533(x);if(!r)return '';
  const v=levelZone533(r,direction==='DOWN'?'SUPPORT':'RESISTANCE',z);if(!v)return '';
  const color=v.grade==='STRONG'?'#6ce3c6':v.grade==='WATCH'?'#ffd99d':v.grade==='RECHECK'||v.grade==='WRONG_SIDE'?'#ffb2b2':'inherit';
@@ -601,6 +665,7 @@ function levelContext534(x,r,side,key,z){
  return '<small style="display:block;margin:4px 0">평소 '+tf+'봉 움직임의 '+ratio+' 거리. '+(side==='SUPPORT'?'구간 아래쪽보다 더 아래에서':'구간 위쪽보다 더 위에서')+' '+tf+'봉이 마감되면 '+(side==='SUPPORT'?'지지':'저항')+' 근거를 다시 확인해요.'+(stamp?' 최근 별도 반응: '+stamp+'(한국시간).':'')+'</small>';
 }
 function levelSummary533(x){
+ if(Object.prototype.hasOwnProperty.call(x,'level_rank_538'))return levelSummary538(x);
  const r=levelData533(x);if(!r)return x.level_strength_533?'<div class="price-story-528"><b>중요 지지·저항 한눈에</b><p>검증 가능한 가격대 또는 확정봉 자료가 부족해 강한 후보를 구분하지 못했어요.</p></div>':'';
  const frames={'5m':'5분','15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'1일'};
  const t=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(r.reference_close_ms);
