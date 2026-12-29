@@ -631,17 +631,25 @@ function emaSummary539(x,detail=false){
 }
 function emaOverlap539(x,group,side,z){
  const r=emaData539(x),rank=levelData538(x),list=r?.overlaps?.[group]?.[side];
- if(!rank||!Array.isArray(list)||!z)return '';
+ if(!rank||!Array.isArray(list)||!z||!['SUPPORT','RESISTANCE'].includes(side))return '';
  const item=list.find(v=>v.ordinal===z.ordinal&&v.low===z.low&&v.high===z.high);
  if(!item||!Array.isArray(item.matches))return '';
- const groups={};
+ const groups={},seen=new Set(),directions=[];
  for(const v of item.matches){
-  const f=emaFrame539(x,v.frame),a=f?.values?.[v.period];
-  if(!f||!a||f.reference_close_ms!==v.reference_close_ms||v.reference_close_ms>rank.reference_close_ms||a.price!==v.price||v.price<z.low||v.price>z.high)continue;
-  (groups[v.frame]??=[]).push(v.period);
+  if(!v||typeof v!=='object')continue;
+  const f=emaFrame539(x,v.frame),a=f?.values?.[v.period],key=v.frame+'/'+v.period;
+  if(!f||!a||!rank.required_frames.includes(v.frame)||![20,50,120,200,365].includes(v.period)||f.reference_close_ms!==v.reference_close_ms||v.reference_close_ms>rank.reference_close_ms||a.price!==v.price||v.price<z.low||v.price>z.high||seen.has(key))continue;
+  seen.add(key);
+  const s=a.slope_5bar_pct,valid=Number.isFinite(s),direction=!valid?'변화 미확인':s>0?'상승':s<0?'하락':'보합';
+  if(valid)directions.push(Math.sign(s));
+  const change=!valid?'':s===0?' 0%':Math.abs(s)<.001?' (변화폭 0.001% 미만)':' '+(s>0?'+':'')+s.toFixed(3)+'%';
+  (groups[v.frame]??=[]).push({k:v.period,t:'EMA '+v.period+' '+direction+change+' ('+levelPrice533(a.price)+')'});
  }
- const out=Object.entries(groups).map(([tf,ks])=>emaFrameName539(tf)+' EMA '+[...new Set(ks)].sort((a,b)=>a-b).join('·'));
- return out.length?'<br><small>같은 가격대 이평선: '+esc(out.join(' / '))+' (추가 점수 없음)</small>':'';
+ const out=Object.entries(groups).map(([tf,ks])=>emaFrameName539(tf)+' '+ks.sort((a,b)=>a.k-b.k).map(v=>v.t).join(' · '));
+ if(!out.length)return '';
+ const aligned=side==='SUPPORT'?1:-1;
+ const note=directions.length!==seen.size?'일부 이평선 방향 미확인':directions.every(d=>d===aligned)?(side==='SUPPORT'?'겹친 이평선이 모두 상승 중':'겹친 이평선이 모두 하락 중'):directions.every(d=>d===-aligned)?(side==='SUPPORT'?'겹친 이평선이 모두 하락 중':'겹친 이평선이 모두 상승 중'):directions.every(d=>d===0)?'겹친 이평선이 모두 보합':'겹친 이평선 방향이 섞여 있어요';
+ return '<br><small>같은 가격대 이평선: '+esc(out.join(' / '))+'<br>'+esc(note)+' · 최근 5개 확정봉 동안의 변화예요. 실제 지지·저항 반응은 별도로 확인하며 점수에는 더하지 않아요.</small>';
 }
 
 function levelData538(x){

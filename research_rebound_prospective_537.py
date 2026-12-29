@@ -40,6 +40,12 @@ def main():
             if r['outcome_status']!='PENDING' or now()<r['due_ms']:continue
             try:
                 raw,sha=fetch('/api/v2/mix/market/history-candles',dict(symbol=r['symbol'],productType='USDT-FUTURES',granularity=r['frame'],limit=200,endTime=r['due_ms']+FRAME_MS[r['frame']]))
+                # History endpoint may return only completed candles. Permit a
+                # disposable boundary marker, but never fabricate an outcome bar.
+                step=FRAME_MS[r['frame']]
+                if raw and max(int(b[0]) for b in raw)==r['due_ms']-step and now()>=r['due_ms']:
+                    last=max(raw,key=lambda b:int(b[0]))[4]
+                    raw=list(raw)+[[r['due_ms'],last,last,last,last,0]]
                 future=forward(raw,r['frame'],r['ref_ms'],r['due_ms'])
                 if not future:raise ValueError('missing exact closed bars')
                 results.append({'symbol':r['symbol'],'mode':r['mode'],'ref_ms':r['ref_ms'],'observed_ms':now(),
