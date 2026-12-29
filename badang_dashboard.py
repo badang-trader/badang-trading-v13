@@ -304,6 +304,65 @@ function alignedFrame543(x,tf){
  if(JSON.stringify(a.divergence_directions)!==JSON.stringify(dirs)||a.opposing_evidence!==(dirs.length>1))return null;
  return a;
 }
+function balanceFrame544(x,tf){
+ const root=x.market_balance_544||{},f=root.frames?.[tf],w=waveFrame542(x,tf),step={'5m':300000,'15m':900000,'30m':1800000,'1H':3600000,'4H':14400000,'1D':86400000}[tf];
+ if(!w||!step||root.version!=='5.44'||root.status!=='AVAILABLE'||root.symbol!==x.symbol||root.source_exchange!=='bitget'||root.as_of_ms!==x.analysis_as_of_ms||root.used_in_score!==false||root.entry_gate_changed!==false||root.order_authorized!==false||root.is_probability!==false||f?.status!=='AVAILABLE'||f.timeframe!==tf||f.reference_close_ms!==w.reference_close_ms||f.reference_price!==w.reference_price||!Array.isArray(f.windows)||f.windows.length!==2)return null;
+ const end=f.reference_close_ms,ref=f.reference_price,dir=v=>v>0?'UP':v<0?'DOWN':'FLAT',near=(a,b,tol=1e-9)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol*Math.max(1,Math.abs(b)),round5=n=>Math.round(n*1e5)/1e5,posit=v=>Number.isFinite(v)&&v>0;
+ const periods={'5m':300000,'15m':900000,'1h':3600000,'4h':14400000,'1d':86400000};
+ let oiCount=0;
+ for(const [i,n] of [1,4].entries()){
+  const c=f.windows[i],a=end-n*step,p=w.bars.find(b=>b.open_ms===a-step)?.close;
+  if(!posit(p)||c.start_ms!==a||c.end_ms!==end||c.price_frame!==tf||c.bar_count!==n||c.end_close!==ref||c.start_close!==p||c.source_exchange!=='bitget'||c.used_in_score!==false||c.baseline_bars!==20||!near(c.price_change_pct,round5((ref/p-1)*100))||c.price_direction!==dir(c.price_change_pct)||!['PRICE_VOLUME_AVAILABLE','ALIGNED_CONTEXT_AVAILABLE'].includes(c.status))return null;
+  if(c.volume_ratio!==null){
+   if(!posit(c.baseline_volume_mean)||!Number.isFinite(c.interval_volume_mean)||c.interval_volume_mean<0||!near(c.volume_ratio,round5(c.interval_volume_mean/c.baseline_volume_mean))||c.volume_context!==(c.volume_ratio>1?'ABOVE':c.volume_ratio<1?'BELOW':'EQUAL')&&Math.abs(c.interval_volume_mean/c.baseline_volume_mean-1)>1e-5)return null;
+  }else if(c.volume_context!=='UNKNOWN')return null;
+  const o=c.oi;
+  if(!o||!['AVAILABLE','UNAVAILABLE'].includes(o.status)||o.latest_compatible_end_ms!==null&&(!Number.isSafeInteger(o.latest_compatible_end_ms)||o.latest_compatible_end_ms>end))return null;
+  if(o.status==='AVAILABLE'){
+   const e=o.evidence,k=periods[e?.source_period];
+   if(!k||a%k||end%k||e.start_ms!==a||e.end_ms!==end||e.timestamp_kind!=='COMPLETED_BUCKET_END'||e.value_kind!=='LAST_OBSERVATION_WITHIN_BUCKET'||e.unit!=='base_coin'||!posit(e.start_oi)||!Number.isFinite(e.end_oi)||e.end_oi<0||!['DIRECT','ARCHIVE_SUPPLEMENTED'].includes(e.source)||!near(e.oi_change_pct,round5((e.end_oi/e.start_oi-1)*100))||c.oi_change_pct!==e.oi_change_pct||c.oi_direction!==dir(e.oi_change_pct)||c.status!=='ALIGNED_CONTEXT_AVAILABLE'||o.latest_compatible_end_ms!==end)return null;
+   oiCount++;
+  }else if(o.evidence!==null||c.oi_change_pct!==null||c.oi_direction!=='UNKNOWN'||c.status!=='PRICE_VOLUME_AVAILABLE'||!['NO_VERIFIED_SERIES','LATEST_BUCKET_MISSING','EXACT_START_MISSING','BOUNDARY_MISMATCH','ARCHIVE_CONFLICT','CONFLICTING_VERIFIED_SERIES'].includes(o.reason))return null;
+ }
+ if(oiCount!==f.oi_available_windows)return null;
+ const E=f.ema,M=f.momentum,base=emaFrame539(x,tf),values=E?.values;
+ if(!values||!M||!['AVAILABLE','UNAVAILABLE'].includes(E.status))return null;
+ for(const [k,v] of Object.entries(values)){
+  const b=base?.values?.[k];
+  if(!['20','50','200'].includes(k)||!b||base.reference_close_ms!==end||base.reference_price!==ref||v.price!==b.price||v.previous_5bar_price!==b.previous_5bar_price||!posit(v.price)||v.position!==dir(ref-v.price)||!(v.slope_5bar_pct===null&&b.slope_5bar_pct===null)&&!near(v.slope_5bar_pct,b.slope_5bar_pct))return null;
+ }
+ const a=values['20'],b=values['50'],ed=a&&b&&a.previous_5bar_price!==null?(ref>a.price&&a.price>b.price&&a.price>a.previous_5bar_price?'UP':ref<a.price&&a.price<b.price&&a.price<a.previous_5bar_price?'DOWN':'MIXED'):'UNKNOWN';
+ if(E.direction!==ed||(E.status==='AVAILABLE')!==!!Object.keys(values).length)return null;
+ const trend=(v,p,m)=>v>m&&v>p?'UP':v<m&&v<p?'DOWN':'MIXED';
+ const last=w.bars.at(-1),prev=w.bars.at(-2),tr=Math.max(last.high-last.low,Math.abs(last.high-prev.close),Math.abs(last.low-prev.close));
+ if(![M.rsi14,M.rsi14_prior4].every(v=>Number.isFinite(v)&&v>=0&&v<=100)||![M.macd_histogram,M.macd_histogram_prior4,M.atr14,M.previous_atr14,M.true_range].every(Number.isFinite)||M.atr14<0||M.previous_atr14<0||!near(M.true_range,tr)||!near(M.atr14,(13*M.previous_atr14+tr)/14)||Math.abs(M.atr14-x.structure_427[tf].atr14)>5.01e-9||M.rsi_direction!==trend(M.rsi14,M.rsi14_prior4,50)||M.macd_direction!==trend(M.macd_histogram,M.macd_histogram_prior4,0)||!(M.previous_atr14>0?near(M.range_vs_prior_atr,tr/M.previous_atr14):M.range_vs_prior_atr===null))return null;
+ const D={PRICE_4_BARS:f.windows[1].price_direction,EMA_20_50:ed,RSI_14:M.rsi_direction,MACD_HISTOGRAM:M.macd_direction,PRICE_VS_EMA_200:values['200']?.position||'UNKNOWN'},ta=alignedFrame543(x,tf);
+ if(ta)for(const d of ta.divergences)if(d.is_latest_turn===true&&d.indicators.some(k=>k.status==='UNBROKEN'))D['LATEST_PIVOT_DIVERGENCE_'+d.direction]=d.direction;
+ if(Object.keys(D).length!==Object.keys(f.directions||{}).length||!Object.entries(D).every(([k,v])=>f.directions[k]===v)||f.opposing_evidence!==(Object.values(D).includes('UP')&&Object.values(D).includes('DOWN')))return null;
+ return f;
+}
+function marketBalance544(x){
+ const tfs=x.mode==='swing'?['1H','4H','1D']:['5m','15m','30m','1H'],primary=x.mode==='swing'?'1H':'15m',label={PRICE_4_BARS:'최근 4봉 가격',EMA_20_50:'단기 EMA',RSI_14:'RSI 흐름',MACD_HISTOGRAM:'MACD 힘',PRICE_VS_EMA_200:'EMA200 위·아래',LATEST_PIVOT_DIVERGENCE_UP:'최신 저점 다이버전스',LATEST_PIVOT_DIVERGENCE_DOWN:'최신 고점 다이버전스'},pct=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(3)+'%':'미확인';
+ const cards=tfs.map(tf=>{
+  const f=balanceFrame544(x,tf),name=emaFrameName539(tf);
+  if(!f)return '<p><b>'+name+'</b> · 동일 최신 확정봉 분석 자료 미확인</p>';
+  const ups=Object.keys(f.directions).filter(k=>f.directions[k]==='UP').map(k=>label[k]),downs=Object.keys(f.directions).filter(k=>f.directions[k]==='DOWN').map(k=>label[k]);
+  const brief=f.opposing_evidence?'상승·하락 근거가 함께 있어요':ups.length?'상승 쪽 기술적 단서가 있어요':downs.length?'하락 쪽 기술적 단서가 있어요':'뚜렷한 방향 근거가 부족해요';
+  const rows=f.windows.map((c,i)=>{
+   const o=c.oi,ev=o.evidence,vol=c.volume_ratio===null?'직전 20봉 비교 자료 부족':c.volume_ratio.toFixed(2)+'배 ('+(c.volume_context==='ABOVE'?'많음':c.volume_context==='BELOW'?'적음':'비슷함')+')';
+   const reason={NO_VERIFIED_SERIES:'검증된 OI 자료 없음',LATEST_BUCKET_MISSING:'최신 봉에 맞는 OI가 아직 없음',EXACT_START_MISSING:'비교 시작 시각의 OI 없음',BOUNDARY_MISMATCH:'시간 기준이 다름',ARCHIVE_CONFLICT:'직접·보관 OI가 달라 보완하지 않음',CONFLICTING_VERIFIED_SERIES:'시간대별 OI가 달라 판단 보류'}[o.reason];
+   const oi=o.status==='AVAILABLE'?pct(ev.oi_change_pct)+' ('+(ev.source==='DIRECT'?'직접 조회':'보관 자료 보완')+' · '+ev.source_period+')':reason+(o.latest_compatible_end_ms!==null?' · 마지막 확인 '+esc(waveTime542(o.latest_compatible_end_ms,tf)):'');
+   const interpretation=ev?(c.price_change_pct>0&&ev.oi_change_pct>0?'가격 상승과 미결제 규모 증가가 함께 나타났어요.':c.price_change_pct>0&&ev.oi_change_pct<0?'가격은 올랐지만 미결제 규모는 줄었어요.':c.price_change_pct<0&&ev.oi_change_pct>0?'가격은 내려가고 미결제 규모는 늘었어요.':c.price_change_pct<0&&ev.oi_change_pct<0?'가격과 미결제 규모가 함께 감소했어요.':'가격 또는 OI 변화가 크지 않아요.'):'현재 가격과 정확히 같은 구간의 OI를 비교할 수 없어요.';
+   return '<p><b>최근 '+(i===0?'1':'4')+'봉</b> · 가격 '+pct(c.price_change_pct)+' · 거래량 '+vol+'<br>OI '+oi+'<br><small>'+interpretation+'</small></p>';
+  }).join('');
+  const ema=f.ema.values,m=f.momentum,emaText=Object.entries(ema).map(([k,v])=>'EMA'+k+' '+(v.position==='UP'?'위':v.position==='DOWN'?'아래':'같음')+' ('+levelPrice533(v.price)+')').join(' · ')||'EMA 자료 미확인';
+  const atr=m.range_vs_prior_atr===null?'변동폭 비교 자료 부족':'최근 봉 실제 변동폭은 직전 평균 변동폭(ATR14)의 '+m.range_vs_prior_atr.toFixed(2)+'배예요.';
+  const details='<p data-balance-close="'+f.reference_price+'">최신 확정봉 '+levelPrice533(f.reference_price)+' USDT · '+esc(waveTime542(f.reference_close_ms,tf))+'</p><p><b>상승 근거:</b> '+(ups.join(' · ')||'뚜렷한 상승 단서 없음')+'</p><p><b>하락 근거:</b> '+(downs.join(' · ')||'뚜렷한 하락 단서 없음')+'</p>'+rows+'<p>'+emaText+'</p><p>RSI '+m.rsi14.toFixed(1)+' (4봉 전 '+m.rsi14_prior4.toFixed(1)+') · MACD 막대 '+(m.macd_histogram>0?'양수':m.macd_histogram<0?'음수':'0')+' · '+(m.macd_histogram>m.macd_histogram_prior4?'4봉 전보다 증가':m.macd_histogram<m.macd_histogram_prior4?'4봉 전보다 감소':'변화 없음')+'</p><p>'+atr+'</p>';
+  return '<details '+(tf===primary?'open':'')+'><summary><b>'+name+' · '+brief+'</b></summary>'+details+'</details>';
+ }).join('');
+ return '<section class="section"><h3>상승·하락 근거 함께 보기</h3>'+cards+'<small>시간봉마다 최신 마감 시각을 별도로 확인해요. OI의 증감은 롱·숏의 어느 쪽이 늘었는지 말해주지 않으며 거래량·ATR은 방향 자체가 아니에요. 점수·진입 조건은 변경하지 않아요.</small></section>';
+}
+
 function technicalAlignment543(x){
  const tfs=x.mode==='swing'?['1H','4H','1D']:['5m','15m','30m','1H'],price=p=>levelPrice533(p)+' USDT',time=(p,t)=>esc(waveTime542(p,t));
  const cards=tfs.map(tf=>{
@@ -381,6 +440,7 @@ function renderResearch(item){
     return '<li>'+esc(summary)+details.join('')+'</li>';
   }));
   return `<section class="panel research"><h2>${esc(item.symbol)} · 파동과 반전 구간</h2>
+    ${marketBalance544(item)}
     <details open><summary>엘리엇 파동 · 최신 확정봉 그래프</summary>${waveTimeline542(item)}</details>
     ${technicalAlignment543(item)}
     <details><summary>시간별 파동 가설·과거 형태 참고</summary>
