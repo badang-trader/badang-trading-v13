@@ -41,6 +41,10 @@ const isRoot=process.argv[4]==='root';
    if(markup.includes('반등 분석 ·')!==show)throw Error('rebound visibility: '+x.symbol);
    if(show)for(const label of ['저점 이후 반등했지만','저점 봉 마감 이후','OI +1.25%','거래량 1.40배','롱·숏 주체를 단정할 수 없어요'])
      if(!markup.includes(label))throw Error('rebound label missing: '+label);
+   const level=x.level_strength_533?.status==='AVAILABLE';
+   if(markup.includes('중요 지지·저항 한눈에')!==level)throw Error('level ranking visibility: '+x.symbol);
+   if(level)for(const label of ['강한 지지 후보','가장 가까운 가격대','별도 반등','근거 적음','분석 용어 쉽게 보기'])
+     if(!markup.includes(label))throw Error('level label missing: '+label);
    for(const label of ['가격 기준:','확정봉 기준 100 USDT','한국시간','기준가보다 2.00% 위','기준가보다 2.00% 아래','실시간 가격과 청산가는 거래소에서 별도로 확인'])
      if(!markup.includes(label))throw Error('reference/price distance missing: '+label);
    if(!requests[0]||!requests[0].includes('/api/v13-scan?')||
@@ -73,6 +77,24 @@ class SearchRenderRegressionTests(unittest.TestCase):
                         'basis':'LOW_CANDLE_CLOSE_TO_LATEST_CLOSE','start_ms':end-step,'end_ms':end,
                         'price_frame':'1H','price_change_pct':2.0408,'oi_change_pct':1.25,
                         'oi_value_kind':'LAST_OBSERVATION_WITHIN_BUCKET','volume_ratio':1.4}}
+            if symbol=='BTCUSDT':
+                end=x['price_story_528']['current']['reference_close_ms']
+                p=lambda lo,hi:{'low':lo,'high':hi,'center':(lo+hi)/2,'expected_score':50,
+                    'change_pct':lo-100,'invalidation':lo-1,'reasons':['확정봉 저점'],'target_ladder':[]}
+                a,b=p(95,96),p(98,99)
+                x['reversal_path_514']={'status':'AVAILABLE','score_is_probability':False,
+                    'history_timeframe':'1H','reference_price':100,'reference_close_ms':end,
+                    'history':[{'price':100}],'valid_frames':['1H','4H','1D'],'required_frames':['1H','4H','1D'],
+                    'paths':[{'direction':'DOWN','zones':[a,b]}]}
+                best={'side':'SUPPORT','low':95,'high':96,'grade':'STRONG','position':'EXPECTED_SIDE',
+                    'pivot_frames':['1H','4H'],'separate_reactions':2,'distance_pct':4}
+                near={'side':'SUPPORT','low':98,'high':99,'grade':'LIMITED','position':'EXPECTED_SIDE',
+                    'pivot_frames':[],'separate_reactions':0,'distance_pct':1}
+                x['level_strength_533']={'version':'5.33','status':'AVAILABLE','source_exchange':'bitget',
+                    'used_in_score':False,'entry_gate_changed':False,'order_authorized':False,'is_probability':False,
+                    'lookback_bars':96,'reference_price':100,'reference_frame':'1H','reference_close_ms':end,
+                    'verified_frames':['1H','4H','1D'],'complete_coverage':True,
+                    'sides':{'SUPPORT':{'zones':[near,best],'nearest':near,'best':best},'RESISTANCE':{'zones':[]}}}
             cases.append(x)
         with tempfile.TemporaryDirectory() as td:
             p=Path(td);(p/'driver.js').write_text(DRIVER);(p/'page.js').write_text(js);(p/'cases.json').write_text(json.dumps(cases))
