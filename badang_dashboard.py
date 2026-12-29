@@ -219,6 +219,85 @@ function zoneScoreText(zone){
   }
   return details;
 }
+function waveFrame542(x,tf){
+ const r=x.wave_timeline_542||{},f=r.frames?.[tf],s=x.structure_427?.[tf],step={'5m':300000,'15m':900000,'30m':1800000,'1H':3600000,'4H':14400000,'1D':86400000}[tf];
+ const positive=q=>Number.isFinite(q)&&q>0,integer=q=>Number.isSafeInteger(q)&&q>=0,bs=f?.bars,end=f?.reference_close_ms,ref=f?.reference_price;
+ if(!step||r.version!=='5.42'||r.status!=='AVAILABLE'||r.symbol!==x.symbol||r.source_exchange!=='bitget'||r.as_of_ms!==x.analysis_as_of_ms||!integer(r.as_of_ms)||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.is_probability!==false||r.lookback!==64||r.pivot_confirmation_bars!==3||!f||f.status!=='AVAILABLE'||f.timeframe!==tf||s?.status!=='OK'||s.timeframe!==tf||!integer(end)||!integer(f.reference_open_ms)||end!==f.reference_open_ms+step||end>r.as_of_ms||r.as_of_ms-end>=step||s.last_closed_time!==f.reference_open_ms||s.last_closed_price!==ref||!positive(ref)||!Array.isArray(bs)||bs.length!==64||!bs.every((b,i)=>b&&b.open_ms===end-(bs.length-i)*step&&positive(b.high)&&positive(b.low)&&positive(b.close)&&b.low<=b.close&&b.close<=b.high)||bs.at(-1).close!==ref)return null;
+ // Reconstruct the exact three-right-closed-bar confirmed turning points.
+ const expected=[];
+ for(let i=3;i<bs.length-3;i++){
+  const b=bs[i],left=bs.slice(i-3,i),right=bs.slice(i+1,i+4);
+  const hi=left.every(t=>b.high>t.high)&&right.every(t=>b.high>=t.high),lo=left.every(t=>b.low<t.low)&&right.every(t=>b.low<=t.low);
+  if(hi===lo)continue;
+  const v={open_ms:b.open_ms,close_ms:b.open_ms+step,price:hi?b.high:b.low,kind:hi?'H':'L',confirmed_close_ms:bs[i+3].open_ms+step,bars_since_pivot:(end-b.open_ms-step)/step};
+  const last=expected.at(-1);
+  if(last?.kind===v.kind){if(v.kind==='H'?v.price>last.price:v.price<last.price)expected[expected.length-1]=v}
+  else expected.push(v);
+ }
+ const samePoints=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((p,i)=>p&&['open_ms','close_ms','price','kind','confirmed_close_ms','bars_since_pivot'].every(k=>p[k]===b[i][k]));
+ if(!samePoints(f.confirmed_points,expected)||!Array.isArray(f.candidates)||!integer(f.candidate_rejections))return null;
+ const range=p=>{
+  const a=bs.filter(b=>b.open_ms>p.open_ms);
+  if(!a.length)return null;
+  const hi=a.reduce((best,b)=>b.high>=best.high?b:best),lo=a.reduce((best,b)=>b.low<=best.low?b:best);
+  return {from_close_ms:p.close_ms,to_close_ms:end,bar_count:a.length,high:hi.high,high_close_ms:hi.open_ms+step,low:lo.low,low_close_ms:lo.open_ms+step};
+ };
+ const actual=expected.length?range(expected.at(-1)):null,rr=f.current_range;
+ if(actual?(!rr||!Object.keys(actual).every(k=>rr[k]===actual[k])):rr!==null)return null;
+ const alts=s.wave?.alternatives||[],seen=new Set();
+ for(const c of f.candidates){
+  if(!c||![3,5].includes(c.wave)||!['UP','DOWN'].includes(c.direction)||seen.has(c.wave+'/'+c.direction))return null;
+  seen.add(c.wave+'/'+c.direction);
+  const a=alts.find(a=>a.wave===c.wave&&a.direction===c.direction),p=expected.slice(-c.wave),up=c.direction==='UP';
+  if(!a||a.reference_price!==ref||a.stage!==c.stage||!samePoints(c.points,p)||p.length!==c.wave||!Array.isArray(a.pivot_times)||a.pivot_times.length!==p.length||!Array.isArray(a.pivot_prices)||a.pivot_prices.length!==p.length||p.some((v,i)=>a.pivot_times[i]!==v.open_ms||!positive(a.pivot_prices[i])||Math.abs(a.pivot_prices[i]-v.price)>5.00001e-9)||a.last_pivot_confirmed_close_ms!==p.at(-1).confirmed_close_ms||!actual||c.extreme_is_confirmed_pivot!==false||c.observed_extreme!==(up?actual.high:actual.low)||c.observed_extreme_close_ms!==(up?actual.high_close_ms:actual.low_close_ms)||c.observed_extreme_age_bars!==(end-c.observed_extreme_close_ms)/step||!Number.isFinite(c.latest_to_extreme_pct)||Math.abs(c.latest_to_extreme_pct-(ref/c.observed_extreme-1)*100)>1e-8||c.active_leg_invalidation!==p.at(-1).price||c.structural_invalidation!==p[c.wave===3?0:1].price||c.bars_since_last_confirmed_pivot!==p.at(-1).bars_since_pivot||c.bars_since_pivot_confirmation!==(end-p.at(-1).confirmed_close_ms)/step)return null;
+ }
+ if(f.candidates.length+f.candidate_rejections!==alts.length)return null;
+ return f;
+}
+function waveTime542(ms,tf){
+ if(!Number.isSafeInteger(ms)||ms<=0)return '미확인';
+ return new Date(ms).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+}
+function waveGraph542(f,c){
+ const bs=f.bars,step=f.reference_close_ms-f.reference_open_ms,ref=f.reference_price,end=f.reference_close_ms;
+ const pts=c?c.points:f.confirmed_points.slice(-5),lo=Math.min(...bs.map(b=>b.low)),hi=Math.max(...bs.map(b=>b.high)),span=hi-lo||hi*.001;
+ const first=bs[0].open_ms+step,X=t=>18+(t-first)/(end-first)*302,Y=p=>34+(hi-p)/span*98;
+ const priceLine=bs.map(b=>X(b.open_ms+step).toFixed(2)+','+Y(b.close).toFixed(2)).join(' ');
+ const guides=bs.map(b=>'<line x1="'+X(b.open_ms+step)+'" x2="'+X(b.open_ms+step)+'" y1="'+Y(b.high)+'" y2="'+Y(b.low)+'" stroke="#6c8199" opacity=".35" stroke-width="1"/>').join('');
+ const col=c?.direction==='DOWN'?'#ff9696':'#ffcc80';
+ const pivotLine=pts.map(p=>X(p.close_ms).toFixed(2)+','+Y(p.price).toFixed(2)).join(' ');
+ const markers=pts.map((p,i)=>{const px=X(p.close_ms),py=Y(p.price),label=c?(i===0?'시작':i+'파'):(p.kind==='H'?'고점':'저점');
+  return '<circle cx="'+px+'" cy="'+py+'" r="3.2" fill="'+col+'"/><text x="'+Math.max(20,Math.min(310,px))+'" y="'+Math.max(13,Math.min(153,py+(p.kind==='H'?-9:15)))+'" text-anchor="middle" font-size="9" fill="'+col+'">'+label+'</text>';
+ }).join('');
+ const active=c?'<circle cx="'+X(c.observed_extreme_close_ms)+'" cy="'+Y(c.observed_extreme)+'" r="4.2" fill="none" stroke="#fbbf24" stroke-width="2"/>':'';
+ const latestLabel='현재 '+levelPrice533(ref);
+ return '<svg viewBox="0 0 340 182" width="100%" role="img" aria-label="실제 확정봉 종가와 과거 전환점, 최신 종가" style="max-width:560px;background:#101f32;border-radius:10px"><line x1="18" x2="320" y1="'+Y(ref)+'" y2="'+Y(ref)+'" stroke="#60a5fa" opacity=".36" stroke-dasharray="2 3"/>'+guides+'<polyline points="'+priceLine+'" fill="none" stroke="#60a5fa" stroke-width="1.8"/>'+(pts.length>1?'<polyline points="'+pivotLine+'" fill="none" stroke="'+col+'" stroke-width="1.4" stroke-dasharray="3 3"/>':'')+markers+active+'<circle data-current-close="'+ref+'" cx="320" cy="'+Y(ref)+'" r="4.4" fill="#60a5fa" stroke="white" stroke-width="1.1"/><text x="315" y="14" text-anchor="end" font-size="11" font-weight="bold" fill="#b7dbff">'+esc(latestLabel)+'</text><text x="18" y="171" font-size="9" fill="#bdcfe0">'+esc(waveTime542(first,f.timeframe))+'</text><text x="320" y="171" font-size="9" fill="#bdcfe0" text-anchor="end">'+esc(waveTime542(end,f.timeframe))+'</text></svg>';
+}
+function waveTimeline542(x){
+ const tfs=x.mode==='swing'?['1H','4H','1D']:['5m','15m','30m','1H'],trends=x.timeframe_trends||{};
+ const price=p=>levelPrice533(p)+' USDT',time=(p,tf)=>esc(waveTime542(p,tf));
+ const cards=tfs.map(tf=>{
+  const f=waveFrame542(x,tf),name=emaFrameName539(tf);
+  if(!f)return '<p><b>'+name+'</b> · 최신 확정봉과 연결되는 파동 그래프 미확인</p>';
+  const last=f.confirmed_points.at(-1),r=f.current_range;
+  const head='<p><b>'+name+' · 최신 확정봉 '+price(f.reference_price)+'</b><br><small>한국시간 '+time(f.reference_close_ms,tf)+' 마감 · 실시간 호가와 다를 수 있어요.</small></p>';
+  const history=last?'<p>마지막 확정 '+(last.kind==='H'?'고점':'저점')+': '+price(last.price)+' ('+time(last.close_ms,tf)+') · '+last.bars_since_pivot+'봉 전</p>':'<p>확정 전환점 미확인</p>';
+  const rangeText=r?'<p>그 이후 실제 확정봉 최고가 '+price(r.high)+' · 최저가 '+price(r.low)+'</p>':'';
+  if(!f.candidates.length)return '<div class="section">'+head+'<p><b>현재 파동 번호 미확정</b> · 추세 '+({UP:'상승',DOWN:'하락'}[trends[tf]]||'혼조·미확인')+'</p>'+waveGraph542(f,null)+history+rangeText+'<small>최근 64개 확정봉 종가(파란선)와 확인된 고점·저점(점선). 억지로 파동 번호를 붙이지 않아요.</small></div>';
+  const rows=f.candidates.map(c=>{
+   const a=x.structure_427[tf].wave.alternatives.find(a=>a.wave===c.wave&&a.direction===c.direction),up=c.direction==='UP',goal=(a.future_targets||[]).find(t=>Number.isFinite(t.price)&&t.price>0&&(t.price-f.reference_price)*(up?1:-1)>0);
+   const labels=c.points.map((p,i)=>'<tr><td>'+(i===0?'시작 후보':i+'파 종료 후보')+'</td><td>'+price(p.price)+'</td><td>'+time(p.close_ms,tf)+'<br><small>확인 '+time(p.confirmed_close_ms,tf)+'</small></td></tr>').join('');
+   const extremeText=c.observed_extreme_age_bars<3?'극값 이후 확정봉 3개가 아직 지나지 않았어요.':'현재 마지막 확정 전환점 이후 관측된 극값이며, 새 파동 종료점은 확인되지 않았어요.';
+   const pct=c.latest_to_extreme_pct,move=Math.abs(pct)<1e-9?'극값과 현재 종가가 같아요.':'극값 대비 최신 종가 '+(pct>0?'+':'')+pct.toFixed(2)+'% · '+(up?'고가에서 밀림':'저가에서 반등')+'.';
+   const legs=(a.flow_validation?.oi_legs||[]).map((leg,i)=>'<li>'+(i+1)+'파 후보 구간 · '+esc(marketFlowText517(leg.market_context_517))+'</li>').join('');
+   const conflict=['UP','DOWN'].includes(trends[tf])&&trends[tf]!==c.direction?'<p class="warning">같은 시간봉 추세와 파동 후보 방향이 달라요. 조정인지 추세 전환인지는 미확정이에요.</p>':'';
+   return '<div style="margin:12px 0"><p><b>'+(up?'상승':'하락')+' '+c.wave+'파 진행 후보</b> · 종료 미확정</p>'+conflict+waveGraph542(f,c)+'<small>파란 실선: 실제 종가 · 점선: 과거 전환점 연결 · 동그라미: 진행 후보 구간 관측 극값 (종료점 아님)</small><p><b>현재 '+c.wave+'파 후보 구간 관측 '+(up?'최고가':'최저가')+': '+price(c.observed_extreme)+'</b> ('+time(c.observed_extreme_close_ms,tf)+')</p><p>'+esc(move)+' '+esc(extremeText)+'</p><table class="prices"><tr><th>파동 후보</th><th>실제 가격</th><th>봉 마감·확인 시각</th></tr>'+labels+'<tr><td><b>진행 중 · 최신 종가</b></td><td><b>'+price(f.reference_price)+'</b></td><td>'+time(f.reference_close_ms,tf)+'</td></tr></table><p>현재 파동 해석 재검토 가격: '+price(c.active_leg_invalidation)+' · 전체 구조 무효화 '+price(c.structural_invalidation)+'</p><p>조건부 피보나치 참고 목표: '+(goal?price(goal.price):'미확인')+' (그래프의 실제 가격과 별도)</p>'+(legs?'<details><summary>과거 완료 후보 구간의 가격·OI·거래량</summary><ul>'+legs+'</ul></details>':'')+'</div>';
+  }).join('');
+  return '<div class="section">'+head+rows+(f.candidates.length>1?'<p>여러 해석이 가능해요. 단일 파동 번호로 확정하지 않아요.</p>':'')+'</div>';
+ }).join('');
+ return '<section class="section"><h3>엘리엇 파동 · 최신 확정봉 기준</h3>'+cards+'<small>파동 번호는 확정 전환점에 대한 가설이에요. 과거 후보 가격을 현재 종가로 바꾸지 않고 최신 움직임을 별도 표시해요. 확정봉 기준이며 점수·진입 조건은 변경하지 않아요.</small></section>';
+}
+
 function renderResearch(item){
   const structures=item.structure_427||{};
   const frames=(item.research_timeframes_47||Object.keys(structures)).map(tf=>{
@@ -240,7 +319,8 @@ function renderResearch(item){
     return '<li>'+esc(summary)+details.join('')+'</li>';
   }));
   return `<section class="panel research"><h2>${esc(item.symbol)} · 파동과 반전 구간</h2>
-    <details><summary>시간별 상승·조정 구조(엘리엇 파동) 후보</summary>
+    <details open><summary>엘리엇 파동 · 최신 확정봉 그래프</summary>${waveTimeline542(item)}</details>
+    <details><summary>시간별 파동 가설·과거 형태 참고</summary>
     <p class="sub muted">확정봉에서 가능한 파동 해석을 보여줘요.</p>${frames.join('')||'<p>파동 자료 없음</p>'}</details>
     <details><summary>지지·저항과 반전 근거</summary><p class="sub muted">반전 근거 점수는 100점 기준 기술적 강도예요. 구간 도달 후 반전 확인은 별도예요.</p>
     ${zones.length?'<ul>'+zones.join('')+'</ul>':'<p>반전 구간 자료 없음</p>'}</details></section>`;
