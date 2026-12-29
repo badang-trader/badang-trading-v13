@@ -507,6 +507,17 @@ function levelTag533(x,direction,z){
  const color=v.grade==='STRONG'?'#6ce3c6':v.grade==='WATCH'?'#ffd99d':v.grade==='RECHECK'||v.grade==='WRONG_SIDE'?'#ffb2b2':'inherit';
  return '<span style="display:block;margin:5px 0"><b style="color:'+color+'">'+esc(levelLabel533(v))+'</b> · '+esc(levelReason533(v))+'</span>';
 }
+function levelContext534(x,r,side,key,z){
+ const c=x.level_context_534,p=x.reversal_path_514||{},d=c?.sides?.[side]?.[key];
+ if(!z||!d||c.version!=='5.34'||c.status!=='AVAILABLE'||c.source_exchange!=='bitget'||c.used_in_score!==false||c.entry_gate_changed!==false||c.order_authorized!==false||c.is_probability!==false||c.distance_basis!=='WILDER_ATR14_SAME_FRAME'||c.reference_frame!==r.reference_frame||c.reference_price!==r.reference_price||c.reference_close_ms!==r.reference_close_ms||!Number.isFinite(c.atr14)||c.atr14<=0||c.atr14!==p.atr14_wilder||d.side!==side||d.low!==z.low||d.high!==z.high||z.position!=='EXPECTED_SIDE')return '';
+ const gap=side==='SUPPORT'?r.reference_price-z.high:z.low-r.reference_price;
+ if(!Number.isFinite(d.gap_to_near_edge_atr)||d.gap_to_near_edge_atr<0||Math.abs(d.gap_to_near_edge_atr-gap/c.atr14)>0.000001||d.recheck_boundary!==(side==='SUPPORT'?z.low:z.high)||d.recheck_on_close!==(side==='SUPPORT'?'BELOW':'ABOVE'))return '';
+ const tf=r.reference_frame==='5m'?'5분':'1시간';
+ const ratio=d.gap_to_near_edge_atr<0.05?'0.1배 미만':'약 '+d.gap_to_near_edge_atr.toFixed(1)+'배';
+ const last=d.last_reaction_close_ms;
+ const stamp=Number.isInteger(last)&&last>0&&last<=r.reference_close_ms&&last===z.last_reaction_ms&&z.separate_reactions>0?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(last):null;
+ return '<small style="display:block;margin:4px 0">평소 '+tf+'봉 움직임의 '+ratio+' 거리. '+(side==='SUPPORT'?'구간 아래쪽보다 더 아래에서':'구간 위쪽보다 더 위에서')+' '+tf+'봉이 마감되면 '+(side==='SUPPORT'?'지지':'저항')+' 근거를 다시 확인해요.'+(stamp?' 최근 별도 반응: '+stamp+'(한국시간).':'')+'</small>';
+}
 function levelSummary533(x){
  const r=levelData533(x);if(!r)return x.level_strength_533?'<div class="price-story-528"><b>중요 지지·저항 한눈에</b><p>검증 가능한 가격대 또는 확정봉 자료가 부족해 강한 후보를 구분하지 못했어요.</p></div>':'';
  const frames={'5m':'5분','15m':'15분','30m':'30분','1H':'1시간','4H':'4시간','1D':'1일'};
@@ -519,11 +530,11 @@ function levelSummary533(x){
   const near=levelZone533(r,side,d?.nearest),best=levelZone533(r,side,d?.best);
   const showBest=best&&best.position==='EXPECTED_SIDE'&&['STRONG','WATCH','BASIC'].includes(best.grade);
   const showNear=near&&near.position==='EXPECTED_SIDE';
-  const b=showBest?'<p><b style="color:'+(best.grade==='STRONG'?'#6ce3c6':'#ffd99d')+'">'+esc((best.grade==='STRONG'?levelLabel533(best):'근거 우선 · '+levelLabel533(best)))+' · '+esc(range(best))+'</b><br><small>'+esc(levelReason533(best))+' · 기준가에서 '+dist(best)+'</small></p>':'<p><b>강한 '+(side==='SUPPORT'?'지지':'저항')+' 근거 미확인</b></p>';
+  const b=showBest?'<p><b style="color:'+(best.grade==='STRONG'?'#6ce3c6':'#ffd99d')+'">'+esc((best.grade==='STRONG'?levelLabel533(best):'근거 우선 · '+levelLabel533(best)))+' · '+esc(range(best))+'</b><br><small>'+esc(levelReason533(best))+' · 기준가에서 '+dist(best)+'</small></p>'+levelContext534(x,r,side,'best',best):'<p><b>강한 '+(side==='SUPPORT'?'지지':'저항')+' 근거 미확인</b></p>';
   const same=showBest&&showNear&&near.low===best.low&&near.high===best.high;
-  return '<div style="margin:10px 0"><b>'+label+'</b>'+b+(showNear?'<p>가장 가까운 가격대: '+(same?'위 후보와 같아요.':esc(range(near))+' · '+esc(levelLabel533(near))+' · '+dist(near))+'</p>':'<p>가까운 가격대 자료 부족</p>')+'</div>';
+  return '<div style="margin:10px 0"><b>'+label+'</b>'+b+(showNear?'<p>가장 가까운 가격대: '+(same?'위 후보와 같아요.':esc(range(near))+' · '+esc(levelLabel533(near))+' · '+dist(near))+'</p>'+(!same?levelContext534(x,r,side,'nearest',near):''):'<p>가까운 가격대 자료 부족</p>')+'</div>';
  });
- return '<div class="price-story-528"><p><b>중요 지지·저항 한눈에</b> <small>가격 기준 '+levelPrice533(r.reference_price)+' · '+esc(t+' '+frames[r.reference_frame]+'봉 마감(한국시간)')+'</small></p>'+parts.join('')+'<small>'+(r.complete_coverage?'최근 최대 '+r.lookback_bars+'개 확정봉 근거를 비교했어요.':'일부 시간봉 자료가 부족해 강한 후보를 확정하지 않아요.')+' 강한 후보는 여러 번 반응했거나, 여러 시간봉 근거와 실제 반응이 함께 확인된 경우예요. 요약 가격은 읽기 쉽게 반올림했어요. 가까운 구간이 가장 강한 것은 아니에요. 강한 후보도 이탈할 수 있으며 승률·매매 지시가 아니에요.</small></div>';
+ return '<div class="price-story-528"><p><b>중요 지지·저항 한눈에</b> <small>가격 기준 '+levelPrice533(r.reference_price)+' · '+esc(t+' '+frames[r.reference_frame]+'봉 마감(한국시간)')+'</small></p>'+parts.join('')+'<small>'+(r.complete_coverage?'최근 최대 '+r.lookback_bars+'개 확정봉 근거를 비교했어요.':'일부 시간봉 자료가 부족해 강한 후보를 확정하지 않아요.')+' 강한 후보는 여러 번 반응했거나, 여러 시간봉 근거와 실제 반응이 함께 확인된 경우예요. 평소 봉 움직임 비교는 거리 설명이며 도달 시간이나 확률을 뜻하지 않아요. 요약 가격은 읽기 쉽게 반올림했어요. 가까운 구간이 가장 강한 것은 아니에요. 강한 후보도 이탈할 수 있으며, 실제 반등 성공률이 더 높다고 확인된 것은 아니에요.</small><details><summary>과거 실제 가격대 검증 결과</summary><p>2026년 12월 26~28일 한국시간, Bitget 6개 종목의 단타·스윙 확정봉 216개 관찰 시점. 가장 가까운 강한 후보에 실제로 닿은 78개 관찰 기록 중 36개는 이후 3개 봉까지 반대편 종가 이탈 없이 버텼고, 36개는 종가로 이탈했으며, 6개는 구간 안에 남았어요. 55개는 관찰 기간에 닿지 않았어요.</p><small>짧은 기간의 과거 기록으로 서로 겹치는 시장·시간봉이 포함되며, 매매 승률이나 수익률이 아니에요. 점수에는 반영하지 않아요.</small></details></div>';
 }
 function easyTerms533(){
  return '<details><summary>분석 용어 쉽게 보기</summary><p><b>지지·저항:</b> 하락이 멈추기 쉬웠던 가격대 / 상승이 막혔던 가격대.</p><p><b>재시험·눌림목:</b> 넘었던 가격대를 다시 확인하는 움직임 / 상승 뒤 잠깐 내려오는 움직임.</p><p><b>EMA·RSI·MACD:</b> 최근 가격의 평균 흐름, 상승·하락 힘의 균형, 추세의 힘이 강해지거나 약해지는 모습.</p><p><b>다이버전스·OBV:</b> 가격과 보조 지표의 방향이 엇갈리는 단서 / 거래량을 이용해 흐름을 보는 지표. 반전 확정은 아니에요.</p><p><b>엘리엇·피보나치:</b> 반복되는 상승·조정 구조의 가설 / 되돌림·목표 가격을 추정하는 비율.</p><p><b>ATR·OI·CVD:</b> 평소 가격 움직임 폭 / 미결제 계약 규모 / 매수·매도 체결량의 차이 누적(전체 자료가 확인될 때만 사용).</p><p><b>반전·목표 점수:</b> 확인된 기술적 근거를 숫자로 나타낸 참고값. 실제 확률이나 약속된 수익이 아니에요.</p></details>';

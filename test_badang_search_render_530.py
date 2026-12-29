@@ -45,6 +45,10 @@ const isRoot=process.argv[4]==='root';
    if(markup.includes('중요 지지·저항 한눈에')!==level)throw Error('level ranking visibility: '+x.symbol);
    if(level)for(const label of ['강한 지지 후보','가장 가까운 가격대','별도 반등','근거 적음','분석 용어 쉽게 보기'])
      if(!markup.includes(label))throw Error('level label missing: '+label);
+   const distance=x.level_context_534?.status==='AVAILABLE';
+   if(markup.includes('평소 1시간봉 움직임의 약 2.0배 거리')!==distance)throw Error('distance display mismatch');
+   if(distance)for(const label of ['평소 1시간봉 움직임의 약 0.5배 거리','지지 근거를 다시 확인','최근 별도 반응:'])
+     if(!markup.includes(label))throw Error('distance context missing: '+label);
    for(const label of ['가격 기준:','확정봉 기준 100 USDT','한국시간','기준가보다 2.00% 위','기준가보다 2.00% 아래','실시간 가격과 청산가는 거래소에서 별도로 확인'])
      if(!markup.includes(label))throw Error('reference/price distance missing: '+label);
    if(!requests[0]||!requests[0].includes('/api/v13-scan?')||
@@ -83,11 +87,11 @@ class SearchRenderRegressionTests(unittest.TestCase):
                     'change_pct':lo-100,'invalidation':lo-1,'reasons':['확정봉 저점'],'target_ladder':[]}
                 a,b=p(95,96),p(98,99)
                 x['reversal_path_514']={'status':'AVAILABLE','score_is_probability':False,
-                    'history_timeframe':'1H','reference_price':100,'reference_close_ms':end,
+                    'history_timeframe':'1H','reference_price':100,'reference_close_ms':end,'atr14_wilder':2,
                     'history':[{'price':100}],'valid_frames':['1H','4H','1D'],'required_frames':['1H','4H','1D'],
                     'paths':[{'direction':'DOWN','zones':[a,b]}]}
                 best={'side':'SUPPORT','low':95,'high':96,'grade':'STRONG','position':'EXPECTED_SIDE',
-                    'pivot_frames':['1H','4H'],'separate_reactions':2,'distance_pct':4}
+                    'pivot_frames':['1H','4H'],'separate_reactions':2,'distance_pct':4,'last_reaction_ms':end-3600000}
                 near={'side':'SUPPORT','low':98,'high':99,'grade':'LIMITED','position':'EXPECTED_SIDE',
                     'pivot_frames':[],'separate_reactions':0,'distance_pct':1}
                 x['level_strength_533']={'version':'5.33','status':'AVAILABLE','source_exchange':'bitget',
@@ -95,6 +99,9 @@ class SearchRenderRegressionTests(unittest.TestCase):
                     'lookback_bars':96,'reference_price':100,'reference_frame':'1H','reference_close_ms':end,
                     'verified_frames':['1H','4H','1D'],'complete_coverage':True,
                     'sides':{'SUPPORT':{'zones':[near,best],'nearest':near,'best':best},'RESISTANCE':{'zones':[]}}}
+                from badang_level_context_534 import level_context
+                x['level_context_534']=level_context(x)
+                self.assertEqual(x['level_context_534']['status'],'AVAILABLE')
             cases.append(x)
         with tempfile.TemporaryDirectory() as td:
             p=Path(td);(p/'driver.js').write_text(DRIVER);(p/'page.js').write_text(js);(p/'cases.json').write_text(json.dumps(cases))
