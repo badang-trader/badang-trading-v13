@@ -503,7 +503,32 @@ function reboundAlignment535(x){
  const conclusion=full?'여러 상승 근거가 한 구간에서 동시에 확인됐어요. 반등 지속을 보장하지는 않아요.':dir==='UP'?'가격은 반등했지만 거래량·OI·상승 단서가 모두 일치한 것은 아니에요.':wait?'아직 반등 지속 여부를 비교할 다음 봉이 없어요.':dir==='UNKNOWN'?'동일 구간 비교 자료가 부족해요.':'저점 봉 마감 후 상승이 확인되지 않았어요.';
  return '<div class="price-story-528"><p><b>반등 근거 함께 보기:</b> '+conclusion+'</p><p>가격: '+price+' · 거래량: '+volume+'</p><p>OI: '+open+' · 다이버전스: '+dt+(ds==='MATCHED_BULLISH'?' ('+d.indicators.join('·')+')':'')+'</p><small>확인된 사실만 표시하며 점수·진입 조건에는 반영하지 않아요. OI 증가만으로 롱·숏을 판단할 수 없어요.</small></div>';
 }
-function reboundPanel535(x){const r=rebound532(x);return r?r+reboundAlignment535(x):reaction529(x);}
+function oiArchive536(x){
+ const a=x.oi_archive_536||{},p=x.mode==='scalp'?'15m':x.mode==='swing'?'1h':null,s=a.periods?.[p],r=a.rebound,e=x.rebound_532?.episode;
+ if(!p||a.version!=='5.36'||a.status!=='AVAILABLE'||a.symbol!==x.symbol||a.source_exchange!=='bitget'||a.used_in_score!==false||a.entry_gate_changed!==false||a.order_authorized!==false||a.continuous_collection!==false||a.storage_kind!=='VERSIONED_REPOSITORY_SNAPSHOT'||!s)return '';
+ if(!['direct_count','archive_count','added_count','matching_overlap','conflicting_overlap'].every(k=>Number.isInteger(s[k])&&s[k]>=0))return '';
+ const period=p==='15m'?'15분':'1시간';
+ const txt={DIRECT:'저점 봉과 최신 확정봉의 OI를 거래소에서 직접 확인했어요.',
+ ARCHIVE_SUPPLEMENTED:'부족했던 OI를 동일 시간대의 검증된 보관 자료로 보완했어요.',
+ WAIT_NEXT_CLOSE:'아직 다음 확정봉이 없어 OI 변화를 비교할 수 없어요.',
+ DIRECT_UNVERIFIED:'거래소 직접 자료의 시간 기준을 확인하지 못했거나 조회가 실패했어요.',
+ ARCHIVE_CONFLICT:'직접 자료와 보관 자료가 서로 달라 보완하지 않았어요.',
+ LATEST_BUCKET_MISSING:'최신 확정봉과 같은 시간의 OI가 아직 없어요.',
+ HISTORY_TOO_SHORT:'저점이 보관·직접 조회 범위보다 오래됐어요.',
+ EXACT_ENDPOINT_MISSING:'저점 또는 최신 확정봉의 정확한 시간에 OI 값이 없어요.',
+ BOUNDARY_MISMATCH:'가격 봉과 OI의 시간 기준이 맞지 않아요.',
+ NO_VERIFIED_SERIES:'검증된 OI 자료가 없어요.'};
+ const verified=r&&e&&r.used_in_score===false&&r.continuous_coverage_verified===false&&r.period===p&&r.start_ms===e.observed_low_close_ms&&r.end_ms===e.reference_close_ms&&r.start_ms<=r.end_ms&&r.end_ms<=a.as_of_ms&&txt[r.reason];
+ let explanation=verified?txt[r.reason]:s.status==='DIRECT_UNVERIFIED'?'직접 자료를 확인하지 못했어요. 보관 자료만으로 현재 반등을 판단하지 않아요.':s.status==='ARCHIVE_CONFLICT'?'보관 자료가 직접 자료와 달라 사용하지 않았어요.':'반등 구간이 확인되면 같은 시간의 OI를 비교해요.';
+ if(verified&&['DIRECT','ARCHIVE_SUPPLEMENTED'].includes(r.reason)){
+  const f=x.rebound_alignment_535?.flow;
+  if(!Number.isFinite(r.oi_change_pct)||!f||f.start_ms!==r.start_ms||f.end_ms!==r.end_ms||f.oi_change_pct!==r.oi_change_pct||f.status!=='ALIGNED_CONTEXT_AVAILABLE')explanation='OI 끝값은 조회됐지만 가격과 같은 구간의 비교는 아직 확인되지 않았어요.';
+ }
+ const archiveLabel=a.archive_status==='AVAILABLE'?'보관 '+s.archive_count+'개 · 보완 가능 '+s.added_count+'개':'보관 자료 미확인';
+ return '<div class="price-story-528"><p><b>OI 확인 상태 ('+period+' 기준):</b> '+explanation+'</p><p>직접 확인 '+s.direct_count+'개 · '+archiveLabel+'</p><small>보관 자료는 확인된 시점만 사용해요. 자동 연속 수집은 아직 연결하지 않았고, 점수에는 반영하지 않아요.</small></div>';
+}
+
+function reboundPanel535(x){const r=rebound532(x);return (r?r+reboundAlignment535(x):reaction529(x))+oiArchive536(x);}
 
 function levelData533(x){
  const r=x.level_strength_533||{},p=x.reversal_path_514||{};

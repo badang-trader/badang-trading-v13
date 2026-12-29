@@ -45,6 +45,12 @@ const isRoot=process.argv[4]==='root';
      for(const label of ['반등 근거 함께 보기','저점 이후 확정봉 3개가 아직 안 지났어요','열린 계약 규모 증가','평소보다 많음'])
        if(!markup.includes(label))throw Error('alignment label missing: '+label);
    }
+   if(x.oi_archive_536?.status==='AVAILABLE'){
+     for(const label of ['OI 확인 상태 (1시간 기준)','직접 확인 29개','보관 40개','보완 가능 11개','자동 연속 수집은 아직 연결하지 않았고'])
+       if(!markup.includes(label))throw Error('archive label missing: '+label);
+     if(x.symbol==='BTCUSDT'&&!markup.includes('부족했던 OI를 동일 시간대의 검증된 보관 자료로 보완했어요.'))throw Error('archive source missing');
+     if(x.symbol==='ETHUSDT'&&!markup.includes('반등 구간이 확인되면 같은 시간의 OI를 비교해요.'))throw Error('archive missing episode');
+   }
    const level=x.level_strength_533?.status==='AVAILABLE';
    if(markup.includes('중요 지지·저항 한눈에')!==level)throw Error('level ranking visibility: '+x.symbol);
    if(level)for(const label of ['강한 지지 후보','가장 가까운 가격대','별도 반등','근거 적음','분석 용어 쉽게 보기'])
@@ -114,6 +120,17 @@ class SearchRenderRegressionTests(unittest.TestCase):
                 from badang_level_context_534 import level_context
                 x['level_context_534']=level_context(x)
                 self.assertEqual(x['level_context_534']['status'],'AVAILABLE')
+            if symbol in ('BTCUSDT','ETHUSDT'):
+                e=x.get('rebound_532',{}).get('episode',{})
+                end=x['price_story_528']['current']['reference_close_ms']
+                x['oi_archive_536']={'version':'5.36','status':'AVAILABLE','symbol':symbol,'source_exchange':'bitget',
+                    'as_of_ms':end,'archive_status':'AVAILABLE','continuous_collection':False,'storage_kind':'VERSIONED_REPOSITORY_SNAPSHOT',
+                    'used_in_score':False,'entry_gate_changed':False,'order_authorized':False,
+                    'periods':{'1h':{'status':'ARCHIVE_EXTENDED','direct_count':29,'archive_count':40,
+                    'added_count':11,'matching_overlap':29,'conflicting_overlap':0}}}
+                if symbol=='BTCUSDT':
+                    x['oi_archive_536']['rebound']={'period':'1h','start_ms':e['observed_low_close_ms'],'end_ms':e['reference_close_ms'],
+                        'reason':'ARCHIVE_SUPPLEMENTED','used_in_score':False,'continuous_coverage_verified':False,'oi_change_pct':1.25}
             cases.append(x)
         with tempfile.TemporaryDirectory() as td:
             p=Path(td);(p/'driver.js').write_text(DRIVER);(p/'page.js').write_text(js);(p/'cases.json').write_text(json.dumps(cases))

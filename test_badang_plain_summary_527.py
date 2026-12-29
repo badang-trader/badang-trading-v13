@@ -50,5 +50,5 @@ assert(v(xs[7]).includes('미결제약정(OI)')&&v(xs[7]).includes('계약 규�
 const x=xs[0];x.summary_audit_521.price_location_522.status='CHASE_LONG';const html=summaryAudit521(x);
 assert(html.indexOf('추격 롱 주의')<html.indexOf('종합 후보점수'),'chase warning not first');
 """
-            subprocess.run(['node','-e',js],check=True,capture_output=True,text=True)
+            subprocess.run(['node'],input=js,check=True,capture_output=True,text=True)
 if __name__=='__main__':unittest.main()
