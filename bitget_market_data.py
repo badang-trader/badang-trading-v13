@@ -17,10 +17,10 @@ SESSION=requests.Session()
 _REQUEST_LOCK=threading.Lock()
 _LAST_REQUEST=[0.0]
 
-def _get(path, params):
+def _get(path, params, *, optional_history=False):
     """Bounded retries for rate limits; never substitute stale candles."""
     # Optional derivatives must not block the confirmed-candle scanner.
-    optional = path in ('/api/v3/market/open-interest-history',
+    optional = (optional_history and path=='/api/v2/mix/market/history-candles') or path in ('/api/v3/market/open-interest-history',
                         '/api/v2/mix/market/open-interest',
                         '/api/v2/mix/market/current-fund-rate')
     attempts = 1 if optional else 3

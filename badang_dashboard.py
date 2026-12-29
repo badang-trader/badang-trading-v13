@@ -583,6 +583,67 @@ function levelZone533(r,side,z){
  if(position!==v.position||(v.grade==='STRONG'&&position!=='EXPECTED_SIDE'))return null;
  return v;
 }
+function emaData539(x){
+ const r=x.ema_context_539||{};
+ if(r.version!=='5.39'||r.status!=='AVAILABLE'||r.source_exchange!=='bitget'||r.symbol!==x.symbol||r.as_of_ms!==x.analysis_as_of_ms||!Number.isSafeInteger(r.as_of_ms)||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.is_probability!==false||r.method!=='SMA_SEED_THEN_RECURSIVE_EMA'||r.target_closed_bars!==540||JSON.stringify(r.periods)!=='[20,50,120,200,365]')return null;
+ return r;
+}
+function emaFrame539(x,tf){
+ const r=emaData539(x),v=r?.frames?.[tf],ms={'5m':300000,'15m':900000,'30m':1800000,'1H':3600000,'4H':14400000,'1D':86400000}[tf],periods=[20,50,120,200,365];
+ const integer=n=>Number.isSafeInteger(n)&&n>=0,positive=n=>Number.isFinite(n)&&n>0,eq=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-7*Math.max(1,Math.abs(b));
+ if(!v||v.status!=='AVAILABLE'||v.timeframe!==tf||!ms||!integer(v.reference_close_ms)||v.reference_close_ms>r.as_of_ms||r.as_of_ms-v.reference_close_ms>ms+120000||!positive(v.reference_price)||!integer(v.closed_bar_count)||!integer(v.base_closed_count)||v.base_closed_count<64||v.closed_bar_count<v.base_closed_count||v.added_count!==v.closed_bar_count-v.base_closed_count||v.closed_bar_count>5000||!integer(v.first_open_ms)||v.first_open_ms+ms*v.closed_bar_count!==v.reference_close_ms||!integer(v.pages)||v.pages>2)return null;
+ const values=v.values||{},ready=[],missing=[],comp=[];
+ for(const k of periods){
+  const a=values[k];
+  if(v.closed_bar_count<k){if(a!==null)return null;missing.push(k);continue}
+  if(!a||!positive(a.price)||a.warmup_after_seed!==v.closed_bar_count-k||!eq(a.distance_pct,(v.reference_price/a.price-1)*100))return null;
+  if(v.closed_bar_count>=k+5){if(!positive(a.previous_5bar_price)||!eq(a.slope_5bar_pct,(a.price/a.previous_5bar_price-1)*100))return null;comp.push(k)}
+  else if(a.previous_5bar_price!==null||a.slope_5bar_pct!==null)return null;
+  if(!Array.isArray(a.chart_trace)||a.chart_trace.length!==Math.min(24,v.closed_bar_count-k+1)||!a.chart_trace.every((b,i)=>positive(b.price)&&b.open_time_ms===v.reference_close_ms-(a.chart_trace.length-i)*ms)||!eq(a.chart_trace.at(-1).price,a.price))return null;
+  ready.push(k);
+ }
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),prices=ready.map(k=>values[k].price);
+ const order=prices.length<2?'UNAVAILABLE':prices.every((a,i)=>i===0||prices[i-1]>a)?'BULLISH':prices.every((a,i)=>i===0||prices[i-1]<a)?'BEARISH':'MIXED';
+ if(!same(v.ready_periods,ready)||!same(v.missing_periods,missing)||v.array!==order)return null;
+ if(comp.length>=2){
+  const a=comp.map(k=>values[k].price),b=comp.map(k=>values[k].previous_5bar_price),now=(Math.max(...a)/Math.min(...a)-1)*100,prev=(Math.max(...b)/Math.min(...b)-1)*100,s=v.spread;
+  if(!s||!same(s.periods,comp)||!eq(s.now_pct,now)||!eq(s.previous_pct,prev)||!eq(s.change_pp,now-prev))return null;
+ }else if(v.spread!==null)return null;
+ return v;
+}
+function emaFrameName539(tf){return ({'5m':'5분봉','15m':'15분봉','30m':'30분봉','1H':'1시간봉','4H':'4시간봉','1D':'일봉'})[tf]||'시간봉';}
+function emaSummary539(x,detail=false){
+ if(!Object.prototype.hasOwnProperty.call(x,'ema_context_539'))return '';
+ const r=emaData539(x),tfs=x.mode==='swing'?['1H','4H','1D']:['5m','15m','30m','1H'],heading='이동평균선(EMA) 분석';
+ if(!r)return '<div class="price-story-528"><b>'+heading+'</b><p>현재 확인 가능한 EMA 참고 자료가 없어요. 기존 기술적 점수는 그대로예요.</p></div>';
+ const rows=tfs.map(tf=>{
+  const v=emaFrame539(x,tf),name=emaFrameName539(tf);if(!v)return '<p><b>'+name+'</b> · 확정봉 자료 미확인</p>';
+  const count=v.ready_periods.length,order=({BULLISH:'정배열',BEARISH:'역배열',MIXED:'혼합 배열',UNAVAILABLE:'배열 미확인'})[v.array],color=v.array==='BULLISH'?'#6ce3c6':v.array==='BEARISH'?'#ffb2b2':'inherit';
+  const prefix=count===5?'5개 EMA':('확인된 '+count+'개 EMA');
+  const missing=v.missing_periods.length?' · '+v.missing_periods.map(k=>'EMA'+k).join('·')+' 미확인':'';
+  const s=v.spread,spread=s?'5봉 전과 비교해 '+s.periods.length+'개 이평선 간격이 '+(Math.abs(s.change_pp)<.005?'거의 그대로예요.':s.change_pp>0?'넓어졌어요(확산).':'좁아졌어요(수렴).'):'이평선 간격 변화 미확인';
+  const change=v.ready_periods.map(k=>v.values[k].slope_5bar_pct).filter(Number.isFinite),up=change.filter(a=>a>0).length,down=change.filter(a=>a<0).length;
+  const slope=change.length?' · 5봉 기울기: 상승 '+up+'개, 하락 '+down+'개'+(change.length-up-down?' 보합 '+(change.length-up-down)+'개':''):' · 기울기 미확인';
+  const table='<table class="prices">'+r.periods.map(k=>{const a=v.values[k];return '<tr><td>EMA '+k+'</td><td>'+(a?levelPrice533(a.price):'최소 '+k+'봉 필요')+'</td><td>'+(a&&Number.isFinite(a.slope_5bar_pct)?'5봉 '+(a.slope_5bar_pct>0?'+':'')+a.slope_5bar_pct.toFixed(3)+'%':a?'5봉 변화 확인에 '+(k+5)+'봉 필요':'미확인')+'</td></tr>';}).join('')+'</table>';
+  return '<div style="margin:10px 0"><b>'+name+' · <span style="color:'+color+'">'+prefix+' '+order+'</span></b><p><small>확정봉 '+v.closed_bar_count+'개(추가 '+v.added_count+'개)'+missing+esc(slope)+'</small></p><p>'+esc(spread)+'</p>'+(detail?table:'<details><summary>EMA별 가격·기울기</summary>'+table+'</details>')+'</div>';
+ }).join('');
+ return '<div class="price-story-528"><b>'+heading+'</b>'+rows+'<small>별도 과거 확정봉으로 계산한 참고값이며 종합점수와 진입 기준에는 반영하지 않아요. 자료 기간·초기값에 따라 거래소 차트와 차이가 날 수 있고 배열이나 수렴만으로 반전을 단정하지 않아요.</small></div>';
+}
+function emaOverlap539(x,group,side,z){
+ const r=emaData539(x),rank=levelData538(x),list=r?.overlaps?.[group]?.[side];
+ if(!rank||!Array.isArray(list)||!z)return '';
+ const item=list.find(v=>v.ordinal===z.ordinal&&v.low===z.low&&v.high===z.high);
+ if(!item||!Array.isArray(item.matches))return '';
+ const groups={};
+ for(const v of item.matches){
+  const f=emaFrame539(x,v.frame),a=f?.values?.[v.period];
+  if(!f||!a||f.reference_close_ms!==v.reference_close_ms||v.reference_close_ms>rank.reference_close_ms||a.price!==v.price||v.price<z.low||v.price>z.high)continue;
+  (groups[v.frame]??=[]).push(v.period);
+ }
+ const out=Object.entries(groups).map(([tf,ks])=>emaFrameName539(tf)+' EMA '+[...new Set(ks)].sort((a,b)=>a-b).join('·'));
+ return out.length?'<br><small>같은 가격대 이평선: '+esc(out.join(' / '))+' (추가 점수 없음)</small>':'';
+}
+
 function levelData538(x){
  const r=x.level_rank_538||{},p=x.reversal_path_514||{},frames=x.mode==='scalp'?['5m','15m','30m','1H']:x.mode==='swing'?['1H','4H','1D']:null;
  if(!frames||r.version!=='5.38'||r.status!=='AVAILABLE'||r.source_exchange!=='bitget'||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.is_probability!==false||r.ranking_basis!=='CONFIRMED_MULTIFRAME_NO_DISTANCE'||r.lookback_bars!==160||p.status!=='AVAILABLE'||p.score_is_probability!==false||p.history_timeframe!==r.reference_frame||r.reference_frame!==frames[0]||p.reference_price!==r.reference_price||p.reference_close_ms!==r.reference_close_ms||!Number.isFinite(r.reference_price)||r.reference_price<=0||!Number.isSafeInteger(r.reference_close_ms)||r.reference_close_ms>x.analysis_as_of_ms||!Array.isArray(r.required_frames)||JSON.stringify(r.required_frames)!==JSON.stringify(frames)||!Array.isArray(r.verified_frames)||!r.verified_frames.includes(frames[0])||new Set(r.verified_frames).size!==r.verified_frames.length||!r.verified_frames.every(t=>frames.includes(t))||r.complete_coverage!==(r.verified_frames.length===frames.length))return null;
@@ -633,7 +694,7 @@ function levelSummary538(x){
   if(!g||!g.zones.length)return '<p><b>'+label+':</b> 비교할 가격대 자료 부족</p>';
   const best=g.best_ordinals.map(i=>i+'차').join('·');
   const intro=g.has_strong?'<p><b style="color:#6ce3c6">'+best+' '+(g.tie?'공동 최강 ':'가장 강한 ')+label+' 후보</b></p>':best?'<p><b>'+best+' 근거 우선</b> · 강한 '+label+' 기준 미충족</p>':'<p>강한 '+label+' 근거 미확인</p>';
-  const rows=g.zones.map(z=>'<p style="margin:6px 0"><b>'+z.ordinal+'차 '+label+' · '+esc(range(z))+'</b><br><span style="color:'+(g.best_ordinals.includes(z.ordinal)&&z.grade==='STRONG'?'#6ce3c6':z.grade==='WATCH'?'#ffd99d':'inherit')+'">'+esc(levelBadge538(g,z))+'</span><br><small>'+esc(levelReason538(z))+'</small></p>').join('');
+  const rows=g.zones.map(z=>'<p style="margin:6px 0"><b>'+z.ordinal+'차 '+label+' · '+esc(range(z))+'</b><br><span style="color:'+(g.best_ordinals.includes(z.ordinal)&&z.grade==='STRONG'?'#6ce3c6':z.grade==='WATCH'?'#ffd99d':'inherit')+'">'+esc(levelBadge538(g,z))+'</span><br><small>'+esc(levelReason538(z))+'</small>'+emaOverlap539(x,group,side,z)+'</p>').join('');
   const absent=group==='paths'&&g.zones.length<3?'<small>나머지 차수는 확인된 가격대가 없어요.</small>':'';
   return '<div style="margin:10px 0"><b>'+label+' 가격대 비교</b>'+intro+rows+absent+'</div>';
  };
@@ -645,7 +706,7 @@ function levelSummary538(x){
 function levelTag533(x,direction,z,group='paths'){
  if(Object.prototype.hasOwnProperty.call(x,'level_rank_538')){
   const r=levelData538(x),g=levelGroup538(x,r,group,direction==='DOWN'?'SUPPORT':'RESISTANCE'),v=g?.zones.find(q=>q.low===z.low&&q.high===z.high);
-  return v?'<span style="display:block;margin:5px 0"><b style="color:'+(g.best_ordinals.includes(v.ordinal)&&v.grade==='STRONG'?'#6ce3c6':'inherit')+'">'+esc(v.ordinal+'차 · '+levelBadge538(g,v))+'</b> · '+esc(levelReason538(v))+'</span>':'';
+  return v?'<span style="display:block;margin:5px 0"><b style="color:'+(g.best_ordinals.includes(v.ordinal)&&v.grade==='STRONG'?'#6ce3c6':'inherit')+'">'+esc(v.ordinal+'차 · '+levelBadge538(g,v))+'</b> · '+esc(levelReason538(v))+emaOverlap539(x,group,direction==='DOWN'?'SUPPORT':'RESISTANCE',v)+'</span>':'';
  }
 
  const r=levelData533(x);if(!r)return '';
@@ -691,7 +752,7 @@ function plainPanel527(x,a){
  const o=opportunity525(x),c=candidateContext526(x);
  if(!o&&x.opportunity_525?.version==='5.25'&&x.opportunity_525.score===null){
    const neutral=x.opportunity_525.status==='NEUTRAL';
-   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+levelSummary533(x)+reboundPanel535(x)+prior528(x)+next528(x)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small>'+'</div>';
+   return '<div class="plain-summary-527"><p><b>'+(neutral?'상승과 하락 방향이 비슷해요.':'분석에 필요한 자료를 충분히 확인하지 못했어요.')+'</b></p><p>후보점수는 표시하지 않아요. 방향과 자료를 다시 확인해요.</p>'+plainOI527(x.opportunity_525,null)+levelSummary533(x)+emaSummary539(x)+reboundPanel535(x)+prior528(x)+next528(x)+'<small>OI는 확인된 참고 자료이며 점수에는 더하지 않아요.</small>'+'</div>';
  }
  if(!o||!c||!['LONG','SHORT'].includes(o.technical_side)||o.technical_side!==a.technical_side||o.technical_side!==x.technical_side)return '';
  const up=o.technical_side==='LONG',direction=up?'상승':'하락',ready=ready524(x);
@@ -716,7 +777,7 @@ function plainPanel527(x,a){
    next=warning?(frameNames[c.level_frame]||'기준')+'봉이 끝났을 때 '+level+(up?' 위':' 아래')+'에 있는지, 이후에도 그 가격을 유지하는지 확인해요.':'가격이 '+direction+' 흐름을 유지하는지, 반대 방향으로 바뀌는지 확인해요.';
  }
  const oi=plainOI527(o,o.technical_side);
- return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+levelSummary533(x)+reboundPanel535(x)+prior528(x)+(next528(x)||'<p><b>다음 확인:</b> '+esc(next)+'</p>')+'<small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small>'+'</div>';
+ return '<div class="plain-summary-527"><p><b style="font-size:1.45em">종합 후보점수 '+n(o.score)+'점 / 100</b></p><p><b>'+esc(status)+'</b></p><p><b>지금 상황:</b> '+esc(situation)+'</p>'+(frames.length?'<p><b>시간별 흐름:</b> '+esc(frames.join(' · '))+'</p>':'')+room+oi+levelSummary533(x)+emaSummary539(x)+reboundPanel535(x)+prior528(x)+(next528(x)||'<p><b>다음 확인:</b> '+esc(next)+'</p>')+'<small>가격 도달과 비용은 가정이며, 점수는 승률이 아니에요. OI는 참고 자료이며 점수에는 더하지 않아요.</small>'+'</div>';
 }
 function plainPullback527(x){
  const w=x.pullback_watch_523||{};
