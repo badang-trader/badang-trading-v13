@@ -454,11 +454,11 @@ function rebound532(x){
   RECOVERY_IN_BAND:'깨진 지지 구간 안으로 돌아왔어요. 상단 위 마감이 다음 확인 기준이에요.',
   RECLAIMED:'기존 지지 상단을 다시 넘었어요. 다음 눌림에서 지켜지는지 확인해요.',
   RETEST_PENDING:'회복한 가격대를 다시 시험 중이에요. 아직 지지가 확인되지 않았어요.',
-  RETEST_HELD:'회복 후 별도의 봉에서 가격대에 닿고 상단 위로 마감했어요.',
+  RETEST_HELD:'회복 후 후속 봉에서도 가격대에 닿고 상단 위에서 마감했어요.',
   RECLAIM_FAILED:'한 차례 상단 위로 회복했지만 다시 하단 아래에서 마감했어요. 회복 재확인이 필요해요.',
   SUPPORT_BOUNCE:'지지 구간에서 반등했어요. 아직 별도 재접촉에서 지지가 확인되지는 않았어요.',
   SUPPORT_TESTING:'지지 구간 안에서 마감했어요. 방향을 더 확인해요.',
-  SUPPORT_RETEST_HELD:'처음 반등 후 별도 봉에서 다시 닿고 상단 위로 마감했어요.'
+  SUPPORT_RETEST_HELD:'처음 반등 후 후속 봉도 가격대에 닿고 상단 위로 마감했어요.'
  };
  if(!step||!texts[v.stage]||v.frame!==c.current.reference_frame||![v.lower,v.upper,v.event_close_ms,v.reference_close_ms,v.reference_price,v.observed_low,v.observed_low_close_ms,v.low_candle_close,v.from_low_pct].every(Number.isFinite)||v.lower<=0||v.upper<=v.lower||v.observed_low<=0||v.observed_low>v.reference_price||v.low_candle_close<v.observed_low||v.reference_price!==c.current.reference_price||v.reference_close_ms!==c.current.reference_close_ms||v.observed_low_close_ms<v.event_close_ms||v.observed_low_close_ms>v.reference_close_ms||!Number.isInteger(v.later_closed_bars)||v.later_closed_bars<0||v.later_closed_bars>11||v.reference_close_ms-v.event_close_ms!==v.later_closed_bars*step||(v.observed_low_close_ms-v.event_close_ms)%step)return '';
  const n=z=>z.toLocaleString('en-US',{maximumSignificantDigits:9}),pct=z=>(z>0?'+':'')+z.toFixed(2)+'%';
@@ -528,7 +528,34 @@ function oiArchive536(x){
  return '<div class="price-story-528"><p><b>OI 확인 상태 ('+period+' 기준):</b> '+explanation+'</p><p>직접 확인 '+s.direct_count+'개 · '+archiveLabel+'</p><small>보관 자료는 확인된 시점만 사용해요. 자동 연속 수집은 아직 연결하지 않았고, 점수에는 반영하지 않아요.</small></div>';
 }
 
-function reboundPanel535(x){const r=rebound532(x);return (r?r+reboundAlignment535(x):reaction529(x))+oiArchive536(x);}
+function reboundQuality537(x){
+ const q=x.rebound_quality_537||{},e=q.episode||{},p=x.rebound_532?.episode||{},a=q.prior||{},r=q.recovery||{},s={'15m':900000,'1H':3600000}[p.frame];
+ if(!s||q.version!=='5.37'||q.status!=='AVAILABLE'||q.source_exchange!=='bitget'||q.used_in_score!==false||q.entry_gate_changed!==false||q.order_authorized!==false||q.is_probability!==false||!['stage','frame','lower','upper','reference_close_ms','reference_price','observed_low_close_ms','observed_low','event_close_ms'].every(k=>e[k]===p[k]))return '';
+ const num=v=>Number.isSafeInteger(v)&&v>=0;
+ if(![e.reference_close_ms,e.event_close_ms,a.known_at_ms,a.pre_event_end_ms,a.separate_reactions,r.separate_contacts].every(num)||a.lookback_bars!==64||a.same_frame_only!==true||a.historical_band_not_current_level!==true||a.pre_event_end_ms!==e.event_close_ms-s||a.known_at_ms>a.pre_event_end_ms||a.separate_reactions>64||(a.separate_reactions>0&&(!num(a.last_reaction_close_ms)||a.last_reaction_close_ms>a.pre_event_end_ms||a.last_reaction_close_ms<=a.known_at_ms))||r.above_band_now!==(e.reference_price>e.upper))return '';
+ let prior='';
+ if(a.label==='PRIOR_REPEATED'&&a.separate_reactions>=2)prior='반등 시작 전, 같은 가격대에서 별도의 지지 반응이 '+a.separate_reactions+'번 확인됐어요.';
+ else if(a.label==='PRIOR_ONCE'&&a.separate_reactions===1)prior='반등 시작 전, 같은 가격대에서 별도의 지지 반응이 1번 확인됐어요.';
+ else if(a.label==='PRIOR_BROKEN'&&a.separate_reactions===0&&num(a.last_break_close_ms)&&a.last_break_close_ms<=a.pre_event_end_ms)prior='이전 이탈 뒤 확인된 별도 지지 반응이 없어요.';
+ else if(a.label==='PIVOT_ONLY'&&a.separate_reactions===0&&a.last_break_close_ms===null)prior='확정 저점은 있었지만 이전의 별도 지지 반응은 확인되지 않았어요.';
+ if(!prior)return '';
+ let recovery='';
+ if(r.above_band_now&&num(r.first_above_close_ms)&&r.first_above_close_ms>=e.event_close_ms&&r.first_above_close_ms<=e.reference_close_ms){
+  if(r.label==='ABOVE_NOT_SEPARATELY_TESTED'&&r.separate_contacts===0)recovery='지지 상단은 회복했지만, 가격이 완전히 벗어났다가 다시 닿은 재시험은 아직 확인되지 않았어요.';
+  else if(r.separate_contacts>0&&num(r.last_contact_close_ms)&&r.last_contact_close_ms>r.first_above_close_ms&&r.last_contact_close_ms<=e.reference_close_ms){
+   if(r.label==='ABOVE_SEPARATE_HELD'&&r.last_contact_result==='HELD')recovery='가격대에서 완전히 벗어난 뒤 다시 닿은 봉이 지지 상단 위에서 마감했어요.';
+   if(r.label==='ABOVE_RETEST_UNCONFIRMED'&&r.last_contact_result==='INSIDE')recovery='가격대에서 벗어났다가 다시 닿았지만 지지 유지가 명확하지 않았어요.';
+  }
+ }else if(!r.above_band_now&&r.separate_contacts===0){
+  if(e.reference_price<e.lower&&r.label==='BELOW_AFTER_ABOVE')recovery='지지 상단을 회복했다가 다시 지지 아래로 내려왔어요.';
+  if(e.reference_price<e.lower&&r.label==='BELOW_BAND')recovery='아직 지지 가격대 아래에서 마감했어요.';
+  if(e.reference_price>=e.lower&&e.reference_price<=e.upper&&r.label==='INSIDE_BAND')recovery='지지 가격대 안으로 들어왔지만 아직 상단 위로 회복하지 못했어요.';
+ }
+ if(!recovery)return '';
+ return '<div class="price-story-528"><p><b>반등 구조 다시 확인</b></p><p>'+prior+'</p><p>'+recovery+'</p><p>이전 지지 가격대의 관측 근거이며 현재 지지선 등급이나 상승 확률을 뜻하지 않아요.</p></div>';
+}
+
+function reboundPanel535(x){const r=rebound532(x);return (r?r+reboundAlignment535(x)+reboundQuality537(x):reaction529(x))+oiArchive536(x);}
 
 function levelData533(x){
  const r=x.level_strength_533||{},p=x.reversal_path_514||{};

@@ -45,6 +45,10 @@ const isRoot=process.argv[4]==='root';
      for(const label of ['반등 근거 함께 보기','저점 이후 확정봉 3개가 아직 안 지났어요','열린 계약 규모 증가','평소보다 많음'])
        if(!markup.includes(label))throw Error('alignment label missing: '+label);
    }
+   if(x.symbol==='BTCUSDT'){
+     for(const label of ['반등 구조 다시 확인','별도의 지지 반응이 2번','지지 가격대 아래에서 마감'])
+       if(!markup.includes(label))throw Error('5.37 evidence missing: '+label);
+   }else if(markup.includes('반등 구조 다시 확인'))throw Error('5.37 evidence leaked');
    if(x.oi_archive_536?.status==='AVAILABLE'){
      for(const label of ['OI 확인 상태 (1시간 기준)','직접 확인 29개','보관 40개','보완 가능 11개','자동 연속 수집은 아직 연결하지 않았고'])
        if(!markup.includes(label))throw Error('archive label missing: '+label);
@@ -100,6 +104,13 @@ class SearchRenderRegressionTests(unittest.TestCase):
                     'flow':dict(f,start_close=98,end_close=100,price_direction='UP',oi_direction='UP',volume_context='ABOVE'),
                     'divergence':{'status':'PIVOT_PENDING','used_in_score':False,'indicators':[],'opposing_indicators':[],
                         'observed_low_open_ms':e['observed_low_close_ms']-3600000,'observable_close_ms':None}}
+                x['rebound_quality_537']={'version':'5.37','status':'AVAILABLE','source_exchange':'bitget',
+                    'used_in_score':False,'entry_gate_changed':False,'order_authorized':False,'is_probability':False,
+                    'episode':al,'prior':{'label':'PRIOR_REPEATED','known_at_ms':end-16*step,
+                        'pre_event_end_ms':end-3*step,'lookback_bars':64,'separate_reactions':2,
+                        'last_reaction_close_ms':end-5*step,'last_break_close_ms':None,'same_frame_only':True,
+                        'historical_band_not_current_level':True},
+                    'recovery':{'label':'BELOW_BAND','above_band_now':False,'separate_contacts':0}}
                 end=x['price_story_528']['current']['reference_close_ms']
                 p=lambda lo,hi:{'low':lo,'high':hi,'center':(lo+hi)/2,'expected_score':50,
                     'change_pct':lo-100,'invalidation':lo-1,'reasons':['확정봉 저점'],'target_ladder':[]}
