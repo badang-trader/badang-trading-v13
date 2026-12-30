@@ -1,0 +1,583 @@
+{
+  "version": "5.48",
+  "direction": {
+    "modes": {
+      "scalp": {
+        "observed": 10,
+        "movement": {
+          "DOWN": 9,
+          "UP": 1
+        },
+        "time_windows": 1,
+        "hindsight_majority_count_not_forecast": 9,
+        "comparisons": {
+          "PRICE_4_BARS": {
+            "n": 10,
+            "indicator_match": 6,
+            "baseline_match": 6,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "EMA_20_50": {
+            "n": 9,
+            "indicator_match": 9,
+            "baseline_match": 5,
+            "indicator_only": 4,
+            "baseline_only": 0
+          },
+          "RSI_14": {
+            "n": 1,
+            "indicator_match": 1,
+            "baseline_match": 1,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "MACD_HISTOGRAM": {
+            "n": 3,
+            "indicator_match": 0,
+            "baseline_match": 1,
+            "indicator_only": 0,
+            "baseline_only": 1
+          },
+          "PRICE_VS_EMA_200": {
+            "n": 10,
+            "indicator_match": 10,
+            "baseline_match": 6,
+            "indicator_only": 4,
+            "baseline_only": 0
+          },
+          "LATEST_PIVOT_DIVERGENCE_UP": {
+            "n": 5,
+            "indicator_match": 0,
+            "baseline_match": 3,
+            "indicator_only": 0,
+            "baseline_only": 3
+          },
+          "LATEST_PIVOT_DIVERGENCE_DOWN": {
+            "n": 0,
+            "indicator_match": 0,
+            "baseline_match": 0,
+            "indicator_only": 0,
+            "baseline_only": 0
+          }
+        }
+      },
+      "swing": {
+        "observed": 10,
+        "movement": {
+          "UP": 7,
+          "DOWN": 3
+        },
+        "time_windows": 1,
+        "hindsight_majority_count_not_forecast": 7,
+        "comparisons": {
+          "PRICE_4_BARS": {
+            "n": 10,
+            "indicator_match": 2,
+            "baseline_match": 2,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "EMA_20_50": {
+            "n": 9,
+            "indicator_match": 2,
+            "baseline_match": 2,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "RSI_14": {
+            "n": 9,
+            "indicator_match": 2,
+            "baseline_match": 2,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "MACD_HISTOGRAM": {
+            "n": 9,
+            "indicator_match": 2,
+            "baseline_match": 2,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "PRICE_VS_EMA_200": {
+            "n": 10,
+            "indicator_match": 2,
+            "baseline_match": 2,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "LATEST_PIVOT_DIVERGENCE_UP": {
+            "n": 0,
+            "indicator_match": 0,
+            "baseline_match": 0,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "LATEST_PIVOT_DIVERGENCE_DOWN": {
+            "n": 0,
+            "indicator_match": 0,
+            "baseline_match": 0,
+            "indicator_only": 0,
+            "baseline_only": 0
+          }
+        }
+      },
+      "ALL": {
+        "observed": 20,
+        "movement": {
+          "DOWN": 12,
+          "UP": 8
+        },
+        "time_windows": 2,
+        "hindsight_majority_count_not_forecast": 12,
+        "comparisons": {
+          "PRICE_4_BARS": {
+            "n": 20,
+            "indicator_match": 8,
+            "baseline_match": 8,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "EMA_20_50": {
+            "n": 18,
+            "indicator_match": 11,
+            "baseline_match": 7,
+            "indicator_only": 4,
+            "baseline_only": 0
+          },
+          "RSI_14": {
+            "n": 10,
+            "indicator_match": 3,
+            "baseline_match": 3,
+            "indicator_only": 0,
+            "baseline_only": 0
+          },
+          "MACD_HISTOGRAM": {
+            "n": 12,
+            "indicator_match": 2,
+            "baseline_match": 3,
+            "indicator_only": 0,
+            "baseline_only": 1
+          },
+          "PRICE_VS_EMA_200": {
+            "n": 20,
+            "indicator_match": 12,
+            "baseline_match": 8,
+            "indicator_only": 4,
+            "baseline_only": 0
+          },
+          "LATEST_PIVOT_DIVERGENCE_UP": {
+            "n": 5,
+            "indicator_match": 0,
+            "baseline_match": 3,
+            "indicator_only": 0,
+            "baseline_only": 3
+          },
+          "LATEST_PIVOT_DIVERGENCE_DOWN": {
+            "n": 0,
+            "indicator_match": 0,
+            "baseline_match": 0,
+            "indicator_only": 0,
+            "baseline_only": 0
+          }
+        }
+      }
+    },
+    "missing": [],
+    "summary": {
+      "cohort_outcomes": {
+        "ALL/DOWN_ONLY": {
+          "DOWN": 4,
+          "MATCH": 4,
+          "UP": 7,
+          "OPPOSED": 7
+        },
+        "ALL/MIXED": {
+          "DOWN": 7,
+          "UP": 1
+        },
+        "ALL/UP_ONLY": {
+          "DOWN": 1,
+          "OPPOSED": 1
+        },
+        "scalp/DOWN_ONLY": {
+          "DOWN": 2,
+          "MATCH": 2
+        },
+        "scalp/MIXED": {
+          "DOWN": 7,
+          "UP": 1
+        },
+        "swing/DOWN_ONLY": {
+          "UP": 7,
+          "OPPOSED": 7,
+          "DOWN": 2,
+          "MATCH": 2
+        },
+        "swing/UP_ONLY": {
+          "DOWN": 1,
+          "OPPOSED": 1
+        }
+      },
+      "individual_indicators": {
+        "ALL/EMA_20_50": {
+          "OBSERVED": 20,
+          "MATCH": 11,
+          "OPPOSED": 7,
+          "ABSTAIN": 2
+        },
+        "ALL/LATEST_PIVOT_DIVERGENCE_DOWN": {
+          "OBSERVED": 20,
+          "ABSTAIN": 20
+        },
+        "ALL/LATEST_PIVOT_DIVERGENCE_UP": {
+          "OBSERVED": 20,
+          "ABSTAIN": 15,
+          "OPPOSED": 5
+        },
+        "ALL/MACD_HISTOGRAM": {
+          "OBSERVED": 20,
+          "ABSTAIN": 8,
+          "OPPOSED": 10,
+          "MATCH": 2
+        },
+        "ALL/PRICE_4_BARS": {
+          "OBSERVED": 20,
+          "OPPOSED": 12,
+          "MATCH": 8
+        },
+        "ALL/PRICE_VS_EMA_200": {
+          "OBSERVED": 20,
+          "MATCH": 12,
+          "OPPOSED": 8
+        },
+        "ALL/RSI_14": {
+          "OBSERVED": 20,
+          "ABSTAIN": 10,
+          "OPPOSED": 7,
+          "MATCH": 3
+        },
+        "scalp/EMA_20_50": {
+          "OBSERVED": 10,
+          "MATCH": 9,
+          "ABSTAIN": 1
+        },
+        "scalp/LATEST_PIVOT_DIVERGENCE_DOWN": {
+          "OBSERVED": 10,
+          "ABSTAIN": 10
+        },
+        "scalp/LATEST_PIVOT_DIVERGENCE_UP": {
+          "OBSERVED": 10,
+          "ABSTAIN": 5,
+          "OPPOSED": 5
+        },
+        "scalp/MACD_HISTOGRAM": {
+          "OBSERVED": 10,
+          "ABSTAIN": 7,
+          "OPPOSED": 3
+        },
+        "scalp/PRICE_4_BARS": {
+          "OBSERVED": 10,
+          "OPPOSED": 4,
+          "MATCH": 6
+        },
+        "scalp/PRICE_VS_EMA_200": {
+          "OBSERVED": 10,
+          "MATCH": 10
+        },
+        "scalp/RSI_14": {
+          "OBSERVED": 10,
+          "ABSTAIN": 9,
+          "MATCH": 1
+        },
+        "swing/EMA_20_50": {
+          "OBSERVED": 10,
+          "OPPOSED": 7,
+          "MATCH": 2,
+          "ABSTAIN": 1
+        },
+        "swing/LATEST_PIVOT_DIVERGENCE_DOWN": {
+          "OBSERVED": 10,
+          "ABSTAIN": 10
+        },
+        "swing/LATEST_PIVOT_DIVERGENCE_UP": {
+          "OBSERVED": 10,
+          "ABSTAIN": 10
+        },
+        "swing/MACD_HISTOGRAM": {
+          "OBSERVED": 10,
+          "OPPOSED": 7,
+          "ABSTAIN": 1,
+          "MATCH": 2
+        },
+        "swing/PRICE_4_BARS": {
+          "OBSERVED": 10,
+          "OPPOSED": 8,
+          "MATCH": 2
+        },
+        "swing/PRICE_VS_EMA_200": {
+          "OBSERVED": 10,
+          "OPPOSED": 8,
+          "MATCH": 2
+        },
+        "swing/RSI_14": {
+          "OBSERVED": 10,
+          "OPPOSED": 7,
+          "MATCH": 2,
+          "ABSTAIN": 1
+        }
+      },
+      "non_directional_context": {
+        "ALL/OI_DOWN": {
+          "UP": 6,
+          "DOWN": 6
+        },
+        "ALL/OI_UP": {
+          "DOWN": 6,
+          "UP": 2
+        },
+        "ALL/VOLUME_ABOVE": {
+          "UP": 7,
+          "DOWN": 4
+        },
+        "ALL/VOLUME_BELOW": {
+          "DOWN": 8,
+          "UP": 1
+        },
+        "scalp/OI_DOWN": {
+          "DOWN": 5,
+          "UP": 1
+        },
+        "scalp/OI_UP": {
+          "DOWN": 4
+        },
+        "scalp/VOLUME_ABOVE": {
+          "DOWN": 1
+        },
+        "scalp/VOLUME_BELOW": {
+          "DOWN": 8,
+          "UP": 1
+        },
+        "swing/OI_DOWN": {
+          "UP": 5,
+          "DOWN": 1
+        },
+        "swing/OI_UP": {
+          "UP": 2,
+          "DOWN": 2
+        },
+        "swing/VOLUME_ABOVE": {
+          "UP": 7,
+          "DOWN": 3
+        }
+      },
+      "completed_observations": 20
+    },
+    "score_present": false,
+    "only_descriptive": true,
+    "time_windows_not_independent": true
+  },
+  "support": {
+    "rows": [
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "outcome": "BREAK",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "ABOVE_RETEST_NOT_CONFIRMED",
+        "position": "ABOVE",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 712497
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "scalp",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "INSIDE",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 712545
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "scalp",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "BELOW",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 724359
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "scalp",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "BELOW",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 712542
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "scalp",
+        "outcome": "BREAK",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "ABOVE_RETEST_NOT_CONFIRMED",
+        "position": "ABOVE",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 689009
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "scalp",
+        "outcome": "BREAK",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SEPARATE_SUPPORT_HELD",
+        "position": "ABOVE",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 724209
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UNKNOWN",
+          "volume_context": "UNKNOWN",
+          "oi_direction": "UNKNOWN",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "BELOW",
+        "ema20": "WAIT_NEXT_CLOSE",
+        "capture_delay_ms": 700530
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "outcome": "BREAK",
+        "flow": {
+          "price_direction": "UP",
+          "volume_context": "ABOVE",
+          "oi_direction": "UP",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SEPARATE_SUPPORT_HELD",
+        "position": "ABOVE",
+        "ema20": "NOT_ABOVE",
+        "capture_delay_ms": 2524281
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UP",
+          "volume_context": "ABOVE",
+          "oi_direction": "DOWN",
+          "divergence_status": "MATCHED_BULLISH"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "BELOW",
+        "ema20": "NOT_ABOVE",
+        "capture_delay_ms": 2512442
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "outcome": "BREAK",
+        "flow": {
+          "price_direction": "UP",
+          "volume_context": "ABOVE",
+          "oi_direction": "UP",
+          "divergence_status": "NO_MATCHED_BULLISH"
+        },
+        "state": "ABOVE_RETEST_NOT_CONFIRMED",
+        "position": "ABOVE",
+        "ema20": "RECOVERED",
+        "capture_delay_ms": 2500422
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "swing",
+        "outcome": "HELD",
+        "flow": {
+          "price_direction": "UP",
+          "volume_context": "ABOVE",
+          "oi_direction": "UP",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "ABOVE_RETEST_NOT_CONFIRMED",
+        "position": "ABOVE",
+        "ema20": "RECOVERED",
+        "capture_delay_ms": 2500454
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "swing",
+        "outcome": "BELOW",
+        "flow": {
+          "price_direction": "UP",
+          "volume_context": "ABOVE",
+          "oi_direction": "UP",
+          "divergence_status": "PIVOT_PENDING"
+        },
+        "state": "SUPPORT_NOT_RECOVERED",
+        "position": "BELOW",
+        "ema20": "NOT_ABOVE",
+        "capture_delay_ms": 2500472
+      }
+    ],
+    "outcomes": {
+      "scalp": {
+        "BREAK": 3,
+        "BELOW": 4
+      },
+      "swing": {
+        "BREAK": 2,
+        "BELOW": 2,
+        "HELD": 1
+      }
+    },
+    "pending_at_freeze": 12,
+    "no_episode": 8,
+    "first_candle_open_precedes_capture": true,
+    "exact_bar_recheck_count": 12,
+    "exact_bar_recheck_missing": [],
+    "not_trade_return": true
+  },
+  "no_score_change": true,
+  "no_order": true
+}
