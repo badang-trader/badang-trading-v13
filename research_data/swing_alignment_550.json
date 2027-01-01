@@ -1,0 +1,4995 @@
+{
+  "protocol": {
+    "version": "5.50",
+    "kind": "fixed retrospective diagnostic, not prospective or independent of all prior research",
+    "source": "Bitget USDT futures public historical OHLCV",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "STRKUSDT",
+      "XRPUSDT",
+      "SUIUSDT",
+      "DOGEUSDT",
+      "AVAXUSDT",
+      "ADAUSDT",
+      "LINKUSDT"
+    ],
+    "frames": [
+      "1H",
+      "4H",
+      "1D"
+    ],
+    "cutoffs_utc_ms": [
+      1797984000000,
+      1798070400000,
+      1798156800000,
+      1798243200000,
+      1798329600000,
+      1798416000000
+    ],
+    "period_end_ms": 1798588800000,
+    "history_bars": 260,
+    "horizons_hours": [
+      4,
+      12,
+      24
+    ],
+    "wait_hours": 1,
+    "daily_open_offset_utc_hours": 16,
+    "ema": "SMA seed then recursive EMA20/50; exact 260 preceding bars per frame",
+    "baseline": "1H EMA20 vs EMA50; no direction for equal values",
+    "subgroups": "1H baseline against 4H and 1D EMA direction separately and jointly; opposing/mixed cases retained",
+    "structure": "same-frame confirmed 3-right-bar high/low pairs, no later bars",
+    "comparison": "directional endpoint and adverse/favorable path only; coverage and daily clusters disclosed",
+    "no_oi_backfill": true,
+    "no_live_score_change": true,
+    "no_orders": true,
+    "not_trade_return": true
+  },
+  "protocol_sha256": "29533f0a58f244b6a17ea6285cdbd3b4259d49521d5db3f0d405e8fd1c1f5e5e",
+  "planned": 60,
+  "observed": 60,
+  "missing": {},
+  "source_errors": {},
+  "sources": {
+    "BTCUSDT/4H": {
+      "page_hashes": [
+        "d962056450f695be0b3f8f31d3f6f4fe242418187b039ba3fa7d1c524f6b9de1",
+        "73aaec88e53900a749129af7c7eaa5570a8e209f43b7500c265e0b720edf2c2b"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "ff9598f79a9f8b9bfe1e8eb70ec7682932001a15ecacf3a68880eaf27a5b972b"
+    },
+    "BTCUSDT/1H": {
+      "page_hashes": [
+        "e9799b7916497acd24f226642a0e02b68d09c47a1f3401c10612b5448bfa4aec",
+        "15d734a64ac9a4133d5dc3e6a421e5861779b2c35b51be9d43ba80d677962658",
+        "9d075489b8b388010d97b625b0e2d3ded228a4b27a1b52e2df7f1dadc7351fd7"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "15940320da32501441e171d70c6ebb6528ea8d87c83eac7b013539f0fe5a8dc4"
+    },
+    "BTCUSDT/1D": {
+      "page_hashes": [
+        "330110eaf4555f49ce55c86e487749000067c3a3c082f51eae1ab5a213027460",
+        "a2ca6c09e2cb5b29b2acd2857e06e907ef4061e3134ae7135b466af4b9bc03f8",
+        "ac5d3eed67a3dcf93ebd34f328f6bc827ce38de91d9ff747eb3bf84260e9e07c"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "5ea8d8be85d0c76814b699cd9dc79a4ac1786920e68d58577de30975ed548368"
+    },
+    "ETHUSDT/4H": {
+      "page_hashes": [
+        "c19c20c1bd0a42825c371094ef5203bc041ff7ead55ec829f6f73ff093e91bfb",
+        "c923c415e8a06aa03a812601b2cf4a3dda1e8a1a025671b87560b73f92749413"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "381f4450c44ad729a6655cd6dd93c1d8d1a267fec7b45620a0da3e488febc10a"
+    },
+    "ETHUSDT/1H": {
+      "page_hashes": [
+        "bddff0ba2defb162e0e67cc6b18dcfc3defa0ff57b80d826f2fdab7ac696e218",
+        "74da36e9e2fedc327af35ed80215a4a6eced1e152240c4c5b1908fa9151940cc",
+        "552d7995b5bb0fd270056c42b6fdb8f37593e00af7e2736e6358efa9257dc20b"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "c1e9106ee97135f1211a7ccf62d2ed912d9bd9a31f97c945ab3fa63b4789df7d"
+    },
+    "ETHUSDT/1D": {
+      "page_hashes": [
+        "7f1cd3b44579cb55ff78dd7e45a7fb4e3afdb82435d412272ce7cc50d3150085",
+        "42558893d3e0d15a5468899c7f0f268476fa9dc12e171c4694a9386331946554",
+        "dc9b66ff371742f2ef9ffd17ec49b994456889f8eb730e9e6eb923339ff401e3"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "d6d23269cd96243a7e750bf2a2fcdb9b90b381e8e593621179995b7e2834ad8c"
+    },
+    "SOLUSDT/4H": {
+      "page_hashes": [
+        "a3149b8ddfc4111fe7cd30c53f4d5da122bfa6e18e9c763ce7b1510b92be50cb",
+        "27680db32df6fb46479187342e90edf5ff2a9b30a31370e13c7dcd3e43e752d4"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "e413785432b9899b8a833525461d711f96bbaac6fe07be6cad1f2cb1cbc993a8"
+    },
+    "SOLUSDT/1H": {
+      "page_hashes": [
+        "c4fbe4a8f1027e1d23e7c64f947209dca31d20cc04c1637cb248de79fb64387e",
+        "f62265b902f89f791d56ca9dd5b67b420c239dfd75acba8cbddb02b88ac6ffba",
+        "52ec6796ddfe30c35958cb3953a17e35568bceb9a71178d210c0f2904adca9d7"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "1f20a03adb32615e311c61e4d9010453e12ef4e6328b566c8028e50f62e3d976"
+    },
+    "SOLUSDT/1D": {
+      "page_hashes": [
+        "ef093f0526c613624c8e2419631ae61fae3181204836d9146e32721709dbe7af",
+        "30a6fd5d69b09b1a7fe4c93f824c78585e95f8183d15cc4bbab1fedcbd0d8548",
+        "faeb2cec76e2b89784d57e06a2d7ebef3b0ef4d816179dd47f868a9816548c9a"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "b1ee71fc964d89e36372ccf807714070ad30dfb0d6540bc725e06b46e98e883d"
+    },
+    "STRKUSDT/1H": {
+      "page_hashes": [
+        "618e510bc189a3352bcea015f2e8174332771d2830495841b82e26cc70d58fa4",
+        "6dd42fae3050715e23b0f71474f19b566d895c2370a9a30c9208c7df65816f2e",
+        "4d57d3bb72cc40e69dac0314c6cdc3f008e832f5486f0c44822519a995904b9c"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "8edeb17148582a2527e5d2f13614da6de6397d18ac42ccb0345a735623468865"
+    },
+    "STRKUSDT/4H": {
+      "page_hashes": [
+        "eb5e8c5cbf19ba8a65441c4f4e0c5affa8476f5d1d012a4aa2fa8bf8b88fd18d",
+        "883b6978f72ea5c4905f751e3ae0e139c8de120b178aab47b42e15ad98e73163"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "c1f29fb7746749664493467a70be396bdf02b4a5450336101bd331a9b7cbd42d"
+    },
+    "STRKUSDT/1D": {
+      "page_hashes": [
+        "c6152940d5b810cc5d89852c448567fdc1701112b08d60dc666ba1f04d7efaf1",
+        "a0526beadf4a8392ce0c658fab9acde04bed6820dff187bde098f8c5b00da009",
+        "a06e9f1bab3ff8fedccc90be51e2a4fcfcc8123c3770a64b75d542553d24dfad"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "de125db9c6c066324b703201ada21ffd63ce925dc954b26c03a31b8329c6811d"
+    },
+    "XRPUSDT/4H": {
+      "page_hashes": [
+        "41ad8e6698d031a5dce9cc0a1efb2c00a425e47b363a594f9bd5b5b179694bfc",
+        "ac749466dcc8a2fc506200e5c1ee42b8d4b8ee39d89a9092cedaabd44f59847a"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "c994e295a3a34a1f43a8a61f237e05065ffad28cc6f907178e5d08fa6944b65f"
+    },
+    "XRPUSDT/1H": {
+      "page_hashes": [
+        "92335122fcdff7c59c7c92713cd044d9863a7d7f7ff623cdf7fea317c3bdd192",
+        "1501e663c3904c818bb954a3b1db68a129b452bbd74827e6fdcb7a035ba3acdb",
+        "f441bc35136f0771fe142c81092a8b568cab15e2c11bafa5ea76c67552e1dbf0"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "8f155581d04cb19dfec4d84d38239ce95bb325d501800dd858f7f3f60305d24f"
+    },
+    "XRPUSDT/1D": {
+      "page_hashes": [
+        "b95e31e4b5083a69c80ca91a4c196163c74d54d28739f76addc1abae07d47549",
+        "685469b7be4f6a0726e548b99399e48d51f08bf8abfccaa59b664fcea9a1b3b2",
+        "91bd2e949e733c88b0347f5317a62c5f533b0ab452cc4b05ac973033caaefa15"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "1e40998f91fa901eeb35da3b47cf5d9717779168e4435107269a30689a4fa4c9"
+    },
+    "SUIUSDT/1H": {
+      "page_hashes": [
+        "50bcc1d4006ad82d865a9a7fdcee24f66994a220c329bf92326a293c246deecd",
+        "118b2d1ea4f9e2bbeb9f9b5d5be4e9373f896b204c42870c634cce35ca5c90b2",
+        "fd95f0cc8ae5a6a2c4303f27b92381323d0816d3f4689bdcdfd2087b9579cc31"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "4c1a88951358da8383f4543091446e3b9fa4622592f92e74cf828e0c506730e6"
+    },
+    "SUIUSDT/4H": {
+      "page_hashes": [
+        "c7dd468a613b0975dac48c840088d688e512db822a76b570b094cb063603c548",
+        "78196cf689adc3ee2629418c6101ed5edf37ff669b0c6506de9e5deefca644e0"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "7fff1f485ea01e6a30552668e8c0838de3d1c76f38bfd9427c35ef46d58f2800"
+    },
+    "DOGEUSDT/4H": {
+      "page_hashes": [
+        "d9b2a5f0607f937356ece399e42c68a82f4a4deb1189763cce73443c7e9851ab",
+        "1218bddb334e5ad804f080600eefda4898961e93b6257e4145ecca0ee866139b"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "dd7eebe88a77a0a856f2d3552a07f63205122bb976910f1c0a0f4fc03f148bce"
+    },
+    "SUIUSDT/1D": {
+      "page_hashes": [
+        "59e190cf894cb1c257b0b10da6882901a36a85956dbcd8cacc97fb4c292c4b67",
+        "20411ea21f6dcc071725335e24e64154fe9f044c5f413ff79ff08a010da01847",
+        "5344ea07a60908dac7b5183812ce16dd2933020fb0d4264d4be8c20c6c5c72a6"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "c573e845bda7756d396ee53e2c77120009058f2eeac2e3d732593ad7323fd65f"
+    },
+    "DOGEUSDT/1H": {
+      "page_hashes": [
+        "1140048e6c506050828dc907aa9c09f834a6a2b4a07e6c365061a121451b0354",
+        "413772f34d6b8e665cf02495d77f1fd025281ebfb0183a3c1021dd3d75bfc62c",
+        "4dc46bf6ab1d41907ea8f03df3339677728aaaab24a34ca18c57e0b1c048740f"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "aba5d805d37d448e556d3533f454622769951c1e7f51c5b739011b1eac00fbf6"
+    },
+    "AVAXUSDT/4H": {
+      "page_hashes": [
+        "b2cd36661f454a32e4f12a2f290bb5f5f95b78a176c4d71f4385645bc21a47fb",
+        "033e1b0928b38c04246c340c4a22f2a927f3ff419d32ca781bebe77aa59fee76"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "c5e636a3c3850ecdfb177b3a63e685047221af1c2e405e4f4e4931083127aec5"
+    },
+    "DOGEUSDT/1D": {
+      "page_hashes": [
+        "52cd7d57b1a9dabc1130ce17f477f817f354a34417469f120560baff6d738f1d",
+        "684cf647fa3a75f7b25af223dccebccd55f3164e67454e50c1bea183e62dc947",
+        "1fee2e140d75b5aa1d2fe673668f5cb78cccd66eb57964686bcd5613d5334f98"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "b5d84fae64dfbfee5c74a8af8c33b79b2d4e97a7a0d2eb88d18b066d3f899ec9"
+    },
+    "AVAXUSDT/1H": {
+      "page_hashes": [
+        "e37779cc59f06cf66e476b2929c6c84b22f7e0d72bb35661c623a7f2bcb3d09c",
+        "07e8e3fe17c9843898be70b25ebc1d3e1472213e3f4eccbdf6759a092cb3a653",
+        "aea6d3f5de7b0d9f601de9a6825a5f74fb7070342e20d3239616fa9cc37a05db"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "a5ab4c208751203d9914d370d6b26a320cd440a4e78d97208153c3d14eeefda7"
+    },
+    "ADAUSDT/4H": {
+      "page_hashes": [
+        "18c58a38e574d382c401a89fdc2ca847516cdfe006e1ae0256e7d2fda3609f7e",
+        "4ef406349f11987ba5a1e34ac2cbf2570965345595094ecba92f9b7bbd826f7d"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "0a97ee1ecb0856454edf412af3b785fd7b91fdb1023cea23297fdb3bd0936bd6"
+    },
+    "AVAXUSDT/1D": {
+      "page_hashes": [
+        "6a51a7e3eed2382399768b4aa8410fbe2e6eb945cddfd5d8bef0951d30113d1b",
+        "c4845e03b4363113ff519f67c7cae58d2f8304c61b1e2f80d16c297d0a1c0c26",
+        "6193c9adfa1966341932d81c2965fd21b9b1faa8ab7abd964e22017e695827d5"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "b8d519fe1973a3726b3c95b1f4936c93857dbb5a42b331606c5069e4adf0354e"
+    },
+    "ADAUSDT/1H": {
+      "page_hashes": [
+        "197461f5b632a5c11618bd409bf8e2acaeddc772372c2452da8fb1a1913a9b16",
+        "4445db2c87639ddcabdd70566e29444d408aae1dcdb7bab60e54477e832bcdc3",
+        "ffc0ae7bcc4f281baf94e7f2b0eb6fcd93ccf60f633a1cd1e8e43ebb9e0c604d"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "59ade34773c839387760caa0137e583a2943942d0ab2982d5b070e0e4a2a9e28"
+    },
+    "LINKUSDT/4H": {
+      "page_hashes": [
+        "10fd08930cdf254571afd90a5c54cb845435c99f6a9798e1adf99f5b3cc34d7f",
+        "85a53d7986741b83f3896c528d220121df795e623674fc8046dce43ee95df7e6"
+      ],
+      "bars": 400,
+      "earliest_open_ms": 1792828800000,
+      "latest_open_ms": 1798574400000,
+      "parsed_sha256": "b2999dff2b606ee1cd4bc8f16ea14e33c0c98ee5e12254409297da854e4d6afb"
+    },
+    "ADAUSDT/1D": {
+      "page_hashes": [
+        "acb177eeffc100177f9dc8c02c5c0c83b8106d5a7854508200157aaa38949578",
+        "8cde3b5cd2badfb781342db52a263f99faba4a30314314afd25194626e038f9d",
+        "0269a13be53617f97f597a7fb1888049839c69727dc3e15d08a78b6985ad4d04"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "5bca9ae8a1e0c5da8842a792b0fd364419a50374e6fda717b4e189e87b3cba9d"
+    },
+    "LINKUSDT/1H": {
+      "page_hashes": [
+        "7db07fdd58beb83e60b58b7e4efe6caed599f18d39650a7f10d26278b6646a9e",
+        "739488356dabe3ac24410cd19ea04dd400c35b121db7e2cc01b6925a9888ac96",
+        "0a8e13ac47ccfd0d19967faa7a8332bade0a2d1772decc35c32e2b4b5b09e14d"
+      ],
+      "bars": 600,
+      "earliest_open_ms": 1796428800000,
+      "latest_open_ms": 1798585200000,
+      "parsed_sha256": "d37e8ae69f0ed43f4794568eefb2cc30531032aca4f77ac2bb73747b6a0fb960"
+    },
+    "LINKUSDT/1D": {
+      "page_hashes": [
+        "40110b7ca631238426d30f1958c0835c1e7367affd0e698da7781ee1bf198f0a",
+        "d62a1b113c2a6a79da8ec3bae58eabb12776e2f150e7819f915afd4892887a0c",
+        "a29258cc686a5ec35db2ee1bb5093f5b3188fb1bbd7fe02ee57ad299ed0f6b5e"
+      ],
+      "bars": 270,
+      "earliest_open_ms": 1775232000000,
+      "latest_open_ms": 1798473600000,
+      "parsed_sha256": "153fae4397e467a49d41d23ace10c1864ebd796986efa01879107174a14096ef"
+    }
+  },
+  "summary": {
+    "4": {
+      "1D/ALIGNED": {
+        "observed": 24,
+        "directional": 24,
+        "nonflat": 24,
+        "correct": 16,
+        "accuracy": 0.6666666666666666,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5972222222222222,
+        "median_adverse_pct": 0.5266145158644098,
+        "adverse_at_least_1pct": 5,
+        "up_count": 4,
+        "down_count": 20,
+        "coverage": 0.4
+      },
+      "1D/OPPOSED": {
+        "observed": 36,
+        "directional": 36,
+        "nonflat": 36,
+        "correct": 15,
+        "accuracy": 0.4166666666666667,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.39351851851851855,
+        "median_adverse_pct": 0.836429710769615,
+        "adverse_at_least_1pct": 18,
+        "up_count": 34,
+        "down_count": 2,
+        "coverage": 0.6
+      },
+      "1D_structure/ALIGNED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 15,
+        "correct": 7,
+        "accuracy": 0.4666666666666667,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4722222222222222,
+        "median_adverse_pct": 0.28609895658028295,
+        "adverse_at_least_1pct": 7,
+        "up_count": 13,
+        "down_count": 2,
+        "coverage": 0.25
+      },
+      "1D_structure/NEUTRAL": {
+        "observed": 30,
+        "directional": 30,
+        "nonflat": 30,
+        "correct": 13,
+        "accuracy": 0.43333333333333335,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.44166666666666665,
+        "median_adverse_pct": 1.3696658047910593,
+        "adverse_at_least_1pct": 16,
+        "up_count": 24,
+        "down_count": 6,
+        "coverage": 0.5
+      },
+      "1D_structure/OPPOSED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 15,
+        "correct": 11,
+        "accuracy": 0.7333333333333333,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.62,
+        "median_adverse_pct": 0.47570069426587924,
+        "adverse_at_least_1pct": 0,
+        "up_count": 1,
+        "down_count": 14,
+        "coverage": 0.25
+      },
+      "4H/ALIGNED": {
+        "observed": 44,
+        "directional": 44,
+        "nonflat": 44,
+        "correct": 22,
+        "accuracy": 0.5,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5403439153439153,
+        "median_adverse_pct": 0.5639334855984335,
+        "adverse_at_least_1pct": 19,
+        "up_count": 34,
+        "down_count": 10,
+        "coverage": 0.7333333333333333
+      },
+      "4H/OPPOSED": {
+        "observed": 16,
+        "directional": 16,
+        "nonflat": 16,
+        "correct": 9,
+        "accuracy": 0.5625,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.6333333333333333,
+        "median_adverse_pct": 0.511145505904409,
+        "adverse_at_least_1pct": 4,
+        "up_count": 4,
+        "down_count": 12,
+        "coverage": 0.26666666666666666
+      },
+      "4H_structure/ALIGNED": {
+        "observed": 28,
+        "directional": 28,
+        "nonflat": 28,
+        "correct": 14,
+        "accuracy": 0.5,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.46944444444444444,
+        "median_adverse_pct": 0.6189156189156275,
+        "adverse_at_least_1pct": 11,
+        "up_count": 20,
+        "down_count": 8,
+        "coverage": 0.4666666666666667
+      },
+      "4H_structure/NEUTRAL": {
+        "observed": 21,
+        "directional": 21,
+        "nonflat": 21,
+        "correct": 12,
+        "accuracy": 0.5714285714285714,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5722222222222222,
+        "median_adverse_pct": 0.5465903175429387,
+        "adverse_at_least_1pct": 8,
+        "up_count": 14,
+        "down_count": 7,
+        "coverage": 0.35
+      },
+      "4H_structure/OPPOSED": {
+        "observed": 11,
+        "directional": 11,
+        "nonflat": 11,
+        "correct": 5,
+        "accuracy": 0.45454545454545453,
+        "time_clusters": 4,
+        "equal_time_cluster_accuracy": 0.2833333333333333,
+        "median_adverse_pct": 0.3896103896103842,
+        "adverse_at_least_1pct": 4,
+        "up_count": 4,
+        "down_count": 7,
+        "coverage": 0.18333333333333332
+      },
+      "ALL": {
+        "observed": 60,
+        "directional": 60,
+        "nonflat": 60,
+        "correct": 31,
+        "accuracy": 0.5166666666666667,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5166666666666666,
+        "median_adverse_pct": 0.5266145158644098,
+        "adverse_at_least_1pct": 23,
+        "up_count": 38,
+        "down_count": 22,
+        "coverage": 1.0
+      },
+      "joint/ALIGNED": {
+        "observed": 14,
+        "directional": 14,
+        "nonflat": 14,
+        "correct": 10,
+        "accuracy": 0.7142857142857143,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.6888888888888889,
+        "median_adverse_pct": 0.5639334855984335,
+        "adverse_at_least_1pct": 4,
+        "up_count": 4,
+        "down_count": 10,
+        "coverage": 0.23333333333333334
+      },
+      "joint/MIXED_OR_NEUTRAL": {
+        "observed": 40,
+        "directional": 40,
+        "nonflat": 40,
+        "correct": 18,
+        "accuracy": 0.45,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4666666666666667,
+        "median_adverse_pct": 0.511145505904409,
+        "adverse_at_least_1pct": 16,
+        "up_count": 30,
+        "down_count": 10,
+        "coverage": 0.6666666666666666
+      },
+      "joint/OPPOSED": {
+        "observed": 6,
+        "directional": 6,
+        "nonflat": 6,
+        "correct": 3,
+        "accuracy": 0.5,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.5,
+        "median_adverse_pct": 0.7519703883340223,
+        "adverse_at_least_1pct": 3,
+        "up_count": 4,
+        "down_count": 2,
+        "coverage": 0.1
+      }
+    },
+    "12": {
+      "1D/ALIGNED": {
+        "observed": 24,
+        "directional": 24,
+        "nonflat": 24,
+        "correct": 12,
+        "accuracy": 0.5,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.3472222222222222,
+        "median_adverse_pct": 1.0766867515846101,
+        "adverse_at_least_1pct": 12,
+        "up_count": 4,
+        "down_count": 20,
+        "coverage": 0.4
+      },
+      "1D/OPPOSED": {
+        "observed": 36,
+        "directional": 36,
+        "nonflat": 36,
+        "correct": 19,
+        "accuracy": 0.5277777777777778,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5,
+        "median_adverse_pct": 0.9019376257902223,
+        "adverse_at_least_1pct": 18,
+        "up_count": 34,
+        "down_count": 2,
+        "coverage": 0.6
+      },
+      "1D_structure/ALIGNED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 15,
+        "correct": 8,
+        "accuracy": 0.5333333333333333,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5277777777777778,
+        "median_adverse_pct": 0.42120042120041834,
+        "adverse_at_least_1pct": 7,
+        "up_count": 13,
+        "down_count": 2,
+        "coverage": 0.25
+      },
+      "1D_structure/NEUTRAL": {
+        "observed": 30,
+        "directional": 30,
+        "nonflat": 30,
+        "correct": 15,
+        "accuracy": 0.5,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5166666666666667,
+        "median_adverse_pct": 1.7063219494758308,
+        "adverse_at_least_1pct": 17,
+        "up_count": 24,
+        "down_count": 6,
+        "coverage": 0.5
+      },
+      "1D_structure/OPPOSED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 15,
+        "correct": 8,
+        "accuracy": 0.5333333333333333,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.6,
+        "median_adverse_pct": 0.6212282570109862,
+        "adverse_at_least_1pct": 6,
+        "up_count": 1,
+        "down_count": 14,
+        "coverage": 0.25
+      },
+      "4H/ALIGNED": {
+        "observed": 44,
+        "directional": 44,
+        "nonflat": 44,
+        "correct": 23,
+        "accuracy": 0.5227272727272727,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5588624338624338,
+        "median_adverse_pct": 1.0187726319801693,
+        "adverse_at_least_1pct": 22,
+        "up_count": 34,
+        "down_count": 10,
+        "coverage": 0.7333333333333333
+      },
+      "4H/OPPOSED": {
+        "observed": 16,
+        "directional": 16,
+        "nonflat": 16,
+        "correct": 8,
+        "accuracy": 0.5,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.6333333333333333,
+        "median_adverse_pct": 1.033120731174686,
+        "adverse_at_least_1pct": 8,
+        "up_count": 4,
+        "down_count": 12,
+        "coverage": 0.26666666666666666
+      },
+      "4H_structure/ALIGNED": {
+        "observed": 28,
+        "directional": 28,
+        "nonflat": 28,
+        "correct": 13,
+        "accuracy": 0.4642857142857143,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.44166666666666665,
+        "median_adverse_pct": 1.4884696016771448,
+        "adverse_at_least_1pct": 15,
+        "up_count": 20,
+        "down_count": 8,
+        "coverage": 0.4666666666666667
+      },
+      "4H_structure/NEUTRAL": {
+        "observed": 21,
+        "directional": 21,
+        "nonflat": 21,
+        "correct": 12,
+        "accuracy": 0.5714285714285714,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5222222222222223,
+        "median_adverse_pct": 0.6212282570109862,
+        "adverse_at_least_1pct": 10,
+        "up_count": 14,
+        "down_count": 7,
+        "coverage": 0.35
+      },
+      "4H_structure/OPPOSED": {
+        "observed": 11,
+        "directional": 11,
+        "nonflat": 11,
+        "correct": 6,
+        "accuracy": 0.5454545454545454,
+        "time_clusters": 4,
+        "equal_time_cluster_accuracy": 0.3666666666666667,
+        "median_adverse_pct": 0.7272727272727098,
+        "adverse_at_least_1pct": 5,
+        "up_count": 4,
+        "down_count": 7,
+        "coverage": 0.18333333333333332
+      },
+      "ALL": {
+        "observed": 60,
+        "directional": 60,
+        "nonflat": 60,
+        "correct": 31,
+        "accuracy": 0.5166666666666667,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5166666666666666,
+        "median_adverse_pct": 1.033120731174686,
+        "adverse_at_least_1pct": 30,
+        "up_count": 38,
+        "down_count": 22,
+        "coverage": 1.0
+      },
+      "joint/ALIGNED": {
+        "observed": 14,
+        "directional": 14,
+        "nonflat": 14,
+        "correct": 8,
+        "accuracy": 0.5714285714285714,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.35555555555555557,
+        "median_adverse_pct": 1.0187726319801693,
+        "adverse_at_least_1pct": 7,
+        "up_count": 4,
+        "down_count": 10,
+        "coverage": 0.23333333333333334
+      },
+      "joint/MIXED_OR_NEUTRAL": {
+        "observed": 40,
+        "directional": 40,
+        "nonflat": 40,
+        "correct": 19,
+        "accuracy": 0.475,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4875,
+        "median_adverse_pct": 1.2478426077769278,
+        "adverse_at_least_1pct": 20,
+        "up_count": 30,
+        "down_count": 10,
+        "coverage": 0.6666666666666666
+      },
+      "joint/OPPOSED": {
+        "observed": 6,
+        "directional": 6,
+        "nonflat": 6,
+        "correct": 4,
+        "accuracy": 0.6666666666666666,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.6,
+        "median_adverse_pct": 0.8221704585340994,
+        "adverse_at_least_1pct": 3,
+        "up_count": 4,
+        "down_count": 2,
+        "coverage": 0.1
+      }
+    },
+    "24": {
+      "1D/ALIGNED": {
+        "observed": 24,
+        "directional": 24,
+        "nonflat": 24,
+        "correct": 14,
+        "accuracy": 0.5833333333333334,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4027777777777778,
+        "median_adverse_pct": 1.7695356044736765,
+        "adverse_at_least_1pct": 15,
+        "up_count": 4,
+        "down_count": 20,
+        "coverage": 0.4
+      },
+      "1D/OPPOSED": {
+        "observed": 36,
+        "directional": 36,
+        "nonflat": 35,
+        "correct": 14,
+        "accuracy": 0.4,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.375,
+        "median_adverse_pct": 1.8769223344739239,
+        "adverse_at_least_1pct": 23,
+        "up_count": 34,
+        "down_count": 2,
+        "coverage": 0.6
+      },
+      "1D_structure/ALIGNED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.3055555555555555,
+        "median_adverse_pct": 1.610429447852757,
+        "adverse_at_least_1pct": 9,
+        "up_count": 13,
+        "down_count": 2,
+        "coverage": 0.25
+      },
+      "1D_structure/NEUTRAL": {
+        "observed": 30,
+        "directional": 30,
+        "nonflat": 30,
+        "correct": 12,
+        "accuracy": 0.4,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4083333333333333,
+        "median_adverse_pct": 2.1623454240328464,
+        "adverse_at_least_1pct": 19,
+        "up_count": 24,
+        "down_count": 6,
+        "coverage": 0.5
+      },
+      "1D_structure/OPPOSED": {
+        "observed": 15,
+        "directional": 15,
+        "nonflat": 15,
+        "correct": 11,
+        "accuracy": 0.7333333333333333,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.6666666666666666,
+        "median_adverse_pct": 1.6666666666666607,
+        "adverse_at_least_1pct": 10,
+        "up_count": 1,
+        "down_count": 14,
+        "coverage": 0.25
+      },
+      "4H/ALIGNED": {
+        "observed": 44,
+        "directional": 44,
+        "nonflat": 43,
+        "correct": 15,
+        "accuracy": 0.3488372093023256,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.36904761904761907,
+        "median_adverse_pct": 1.9761230452765122,
+        "adverse_at_least_1pct": 29,
+        "up_count": 34,
+        "down_count": 10,
+        "coverage": 0.7333333333333333
+      },
+      "4H/OPPOSED": {
+        "observed": 16,
+        "directional": 16,
+        "nonflat": 16,
+        "correct": 13,
+        "accuracy": 0.8125,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.8,
+        "median_adverse_pct": 1.2696002705536724,
+        "adverse_at_least_1pct": 9,
+        "up_count": 4,
+        "down_count": 12,
+        "coverage": 0.26666666666666666
+      },
+      "4H_structure/ALIGNED": {
+        "observed": 28,
+        "directional": 28,
+        "nonflat": 28,
+        "correct": 13,
+        "accuracy": 0.4642857142857143,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.44166666666666665,
+        "median_adverse_pct": 1.9230854691416,
+        "adverse_at_least_1pct": 18,
+        "up_count": 20,
+        "down_count": 8,
+        "coverage": 0.4666666666666667
+      },
+      "4H_structure/NEUTRAL": {
+        "observed": 21,
+        "directional": 21,
+        "nonflat": 20,
+        "correct": 10,
+        "accuracy": 0.5,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.5222222222222223,
+        "median_adverse_pct": 1.2231404958677805,
+        "adverse_at_least_1pct": 13,
+        "up_count": 14,
+        "down_count": 7,
+        "coverage": 0.35
+      },
+      "4H_structure/OPPOSED": {
+        "observed": 11,
+        "directional": 11,
+        "nonflat": 11,
+        "correct": 5,
+        "accuracy": 0.45454545454545453,
+        "time_clusters": 4,
+        "equal_time_cluster_accuracy": 0.4666666666666667,
+        "median_adverse_pct": 1.9784796945505168,
+        "adverse_at_least_1pct": 7,
+        "up_count": 4,
+        "down_count": 7,
+        "coverage": 0.18333333333333332
+      },
+      "ALL": {
+        "observed": 60,
+        "directional": 60,
+        "nonflat": 59,
+        "correct": 28,
+        "accuracy": 0.4745762711864407,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.47777777777777775,
+        "median_adverse_pct": 1.8262414076130162,
+        "adverse_at_least_1pct": 38,
+        "up_count": 38,
+        "down_count": 22,
+        "coverage": 1.0
+      },
+      "joint/ALIGNED": {
+        "observed": 14,
+        "directional": 14,
+        "nonflat": 14,
+        "correct": 6,
+        "accuracy": 0.42857142857142855,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.4222222222222222,
+        "median_adverse_pct": 1.9254421184156045,
+        "adverse_at_least_1pct": 9,
+        "up_count": 4,
+        "down_count": 10,
+        "coverage": 0.23333333333333334
+      },
+      "joint/MIXED_OR_NEUTRAL": {
+        "observed": 40,
+        "directional": 40,
+        "nonflat": 39,
+        "correct": 17,
+        "accuracy": 0.4358974358974359,
+        "time_clusters": 6,
+        "equal_time_cluster_accuracy": 0.46071428571428574,
+        "median_adverse_pct": 1.8769223344739239,
+        "adverse_at_least_1pct": 26,
+        "up_count": 30,
+        "down_count": 10,
+        "coverage": 0.6666666666666666
+      },
+      "joint/OPPOSED": {
+        "observed": 6,
+        "directional": 6,
+        "nonflat": 6,
+        "correct": 5,
+        "accuracy": 0.8333333333333334,
+        "time_clusters": 5,
+        "equal_time_cluster_accuracy": 0.8,
+        "median_adverse_pct": 0.9127232336506308,
+        "adverse_at_least_1pct": 3,
+        "up_count": 4,
+        "down_count": 2,
+        "coverage": 0.1
+      }
+    }
+  },
+  "records": [
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 46182.39303920963,
+          "ema50": 45836.06715286391,
+          "ema50_slope_5bar_pct": 0.8099761880010048,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797973200000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 45866.63135713192,
+          "ema50": 46095.709812547095,
+          "ema50_slope_5bar_pct": -0.10143278229143293,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 48549.86605333388,
+          "ema50": 56732.53254755166,
+          "ema50_slope_5bar_pct": -4.051429954479779,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": -0.5604665710440493,
+          "adverse_pct": 1.7108868683166856,
+          "favorable_pct": 0.2546426472725294
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": -0.5351918666001265,
+          "adverse_pct": 1.7108868683166856,
+          "favorable_pct": 0.2546426472725294
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": -1.0061438594052508,
+          "adverse_pct": 2.896059884199731,
+          "favorable_pct": 0.2546426472725294
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 46942.80233120596,
+          "ema50": 46587.53014943377,
+          "ema50_slope_5bar_pct": 0.220425606359953,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798070400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 46404.17171349578,
+          "ema50": 46302.4461618313,
+          "ema50_slope_5bar_pct": 0.3695834211976168,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 48370.04071493001,
+          "ema50": 56337.64475228786,
+          "ema50_slope_5bar_pct": -3.8407285012678094,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": 0.366803828036244,
+          "adverse_pct": 0.24425220103572176,
+          "favorable_pct": 0.5923328638357761
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 3.140598205129286,
+          "adverse_pct": 0.24425220103572176,
+          "favorable_pct": 3.2737879941958203
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 4.916958506912672,
+          "adverse_pct": 0.24425220103572176,
+          "favorable_pct": 6.2709837746752095
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 48500.50801221725,
+          "ema50": 47736.86177287456,
+          "ema50_slope_5bar_pct": 0.4743117956864884,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 47329.53174464278,
+          "ema50": 46748.37236034118,
+          "ema50_slope_5bar_pct": 0.8913137955871786,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 48463.07493256156,
+          "ema50": 56063.54223041315,
+          "ema50_slope_5bar_pct": -3.575132586034213,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.008517265714358402,
+          "adverse_pct": 0.3143276632678771,
+          "favorable_pct": 0.6333195434745642
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 1.8758263775663364,
+          "adverse_pct": 0.3143276632678771,
+          "favorable_pct": 2.747629361042847
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 1.1581453451114943,
+          "adverse_pct": 0.4601351406160026,
+          "favorable_pct": 2.747629361042847
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 49588.845301771566,
+          "ema50": 48947.45978216798,
+          "ema50_slope_5bar_pct": 0.33630155507333725,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798225200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 48400.19796920138,
+          "ema50": 47377.82111103606,
+          "ema50_slope_5bar_pct": 1.1271652485924433,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 48555.115415180095,
+          "ema50": 55803.420866500506,
+          "ema50_slope_5bar_pct": -3.25363728627609,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.6468635418692257,
+          "adverse_pct": 2.3589340593031194,
+          "favorable_pct": 0.47250850495261787
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -1.3044602637788172,
+          "adverse_pct": 2.49585527647862,
+          "favorable_pct": 0.47250850495261787
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -1.3457571462651252,
+          "adverse_pct": 2.49585527647862,
+          "favorable_pct": 0.47250850495261787
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 49341.239970035065,
+          "ema50": 49169.544089385265,
+          "ema50_slope_5bar_pct": 0.07128088452874604,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 48800.76561925454,
+          "ema50": 47782.76559726075,
+          "ema50_slope_5bar_pct": 0.720126573479063,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798329600000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 48631.085375643706,
+          "ema50": 55550.49090699064,
+          "ema50_slope_5bar_pct": -2.8656513524157656,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "DOWN",
+          "signed_pct": -0.0839236437085722,
+          "adverse_pct": 0.21946134432265785,
+          "favorable_pct": 0.39543682967766447
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": 1.1420118102716037,
+          "adverse_pct": 0.21946134432265785,
+          "favorable_pct": 2.06354625147831
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": -0.04145380948317179,
+          "adverse_pct": 0.6575712131741795,
+          "favorable_pct": 2.509174703422379
+        }
+      }
+    },
+    {
+      "symbol": "BTCUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 49675.58014472928,
+          "ema50": 49478.83270340286,
+          "ema50_slope_5bar_pct": 0.07911059286167532,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798405200000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 49210.10046112957,
+          "ema50": 48192.40082143102,
+          "ema50_slope_5bar_pct": 0.7344271816470904,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798358400000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 48753.46772082173,
+          "ema50": 55329.56944258692,
+          "ema50_slope_5bar_pct": -2.473326505090445,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": -1.7633306905734836,
+          "adverse_pct": 1.9822731800532623,
+          "favorable_pct": 0.49582240653778253
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": -1.8115102356122015,
+          "adverse_pct": 3.119066495903733,
+          "favorable_pct": 0.49582240653778253
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": -0.563924295094631,
+          "adverse_pct": 3.119066495903733,
+          "favorable_pct": 0.49582240653778253
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 1498.9998533176283,
+          "ema50": 1497.3415649382887,
+          "ema50_slope_5bar_pct": 0.5588630987014787,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797973200000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 1499.7245923550138,
+          "ema50": 1487.1855041186934,
+          "ema50_slope_5bar_pct": -0.016774734272273495,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 1510.8555584849785,
+          "ema50": 1704.0913719321745,
+          "ema50_slope_5bar_pct": -2.476445690513307,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": -0.3416431596101832,
+          "adverse_pct": 1.6525842490722642,
+          "favorable_pct": 0.12500736299911885
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": -0.43392608203363103,
+          "adverse_pct": 1.6525842490722642,
+          "favorable_pct": 0.2055094868153251
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": -0.19831010988866637,
+          "adverse_pct": 2.9805420476337052,
+          "favorable_pct": 0.7042299611888181
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 1514.7228995274545,
+          "ema50": 1509.286411109688,
+          "ema50_slope_5bar_pct": 0.16078879569381144,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798052400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 1507.6634308105251,
+          "ema50": 1493.618627332131,
+          "ema50_slope_5bar_pct": 0.35306979459601706,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 1509.8626481535052,
+          "ema50": 1696.1062666746902,
+          "ema50_slope_5bar_pct": -2.3836853893201115,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": 0.3934735848066806,
+          "adverse_pct": 0.2760872986726892,
+          "favorable_pct": 0.7646503331409482
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 2.863176118776556,
+          "adverse_pct": 0.2760872986726892,
+          "favorable_pct": 3.348460206704784
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 2.2926394208068634,
+          "adverse_pct": 0.2760872986726892,
+          "favorable_pct": 5.165652379203611
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 1552.7151325792765,
+          "ema50": 1537.7017033696245,
+          "ema50_slope_5bar_pct": 0.16319976004401937,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 1528.3470341062555,
+          "ema50": 1506.2963656814327,
+          "ema50_slope_5bar_pct": 0.7546998895804125,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 1516.2909673771865,
+          "ema50": 1691.4509079778547,
+          "ema50_slope_5bar_pct": -2.266010147479258,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.21284234280440906,
+          "adverse_pct": 0.19489178377268823,
+          "favorable_pct": 0.8032875166683828
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 3.0560826751461656,
+          "adverse_pct": 0.19489178377268823,
+          "favorable_pct": 4.161965329777417
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 1.7905682634116404,
+          "adverse_pct": 0.19489178377268823,
+          "favorable_pct": 4.161965329777417
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 1579.5413998247013,
+          "ema50": 1564.6490576756162,
+          "ema50_slope_5bar_pct": 0.25626802706208984,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798225200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 1552.5213000677036,
+          "ema50": 1522.3494137168998,
+          "ema50_slope_5bar_pct": 0.9141568899936559,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 1521.7299228652969,
+          "ema50": 1686.8225884669314,
+          "ema50_slope_5bar_pct": -2.0952672341245204,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.7294696335111492,
+          "adverse_pct": 2.3158265995704697,
+          "favorable_pct": 0.3545853618597272
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -0.9258267885147164,
+          "adverse_pct": 2.3158265995704697,
+          "favorable_pct": 0.3545853618597272
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -0.719877564130833,
+          "adverse_pct": 2.3158265995704697,
+          "favorable_pct": 0.3545853618597272
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 1575.4410367106386,
+          "ema50": 1570.299067083966,
+          "ema50_slope_5bar_pct": 0.09666704983619656,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 1562.0224938024814,
+          "ema50": 1533.1510812412255,
+          "ema50_slope_5bar_pct": 0.6067648227702893,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 1526.7651683069314,
+          "ema50": 1682.4227924564614,
+          "ema50_slope_5bar_pct": -1.8101024381046438,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": 0.029815902660601523,
+          "adverse_pct": 0.2074425568088123,
+          "favorable_pct": 0.4853013943692419
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": 0.9877310732456346,
+          "adverse_pct": 0.2074425568088123,
+          "favorable_pct": 1.7769009223898458
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": -0.04757856807541261,
+          "adverse_pct": 0.659121763071413,
+          "favorable_pct": 2.6295088623012886
+        }
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 1589.825654080786,
+          "ema50": 1582.7071284259603,
+          "ema50_slope_5bar_pct": 0.08127511617346261,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798405200000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 1575.4666217441686,
+          "ema50": 1545.6359043079685,
+          "ema50_slope_5bar_pct": 0.6972529715855158,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 1533.596104658777,
+          "ema50": 1679.1323194261424,
+          "ema50_slope_5bar_pct": -1.4650555868689907,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": -1.1373517222119878,
+          "adverse_pct": 1.5498955946661175,
+          "favorable_pct": 0.4703000145977132
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": -2.601565127983807,
+          "adverse_pct": 3.501545452814492,
+          "favorable_pct": 0.4703000145977132
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": -0.45697167410302386,
+          "adverse_pct": 3.501545452814492,
+          "favorable_pct": 0.4703000145977132
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 58.606883295242056,
+          "ema50": 58.34374170660754,
+          "ema50_slope_5bar_pct": 0.7391523424200575,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797973200000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 58.35323389376799,
+          "ema50": 58.1911630980761,
+          "ema50_slope_5bar_pct": -0.030778277956000633,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 60.383065585068564,
+          "ema50": 69.91875073151317,
+          "ema50_slope_5bar_pct": -3.5257411732267485,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": -1.334769655451007,
+          "adverse_pct": 2.3379508845163377,
+          "favorable_pct": 0.010099139889918618
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": -0.5739677837437562,
+          "adverse_pct": 2.3379508845163377,
+          "favorable_pct": 0.010099139889918618
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": -0.8264462809917328,
+          "adverse_pct": 2.570231101984488,
+          "favorable_pct": 0.7422867819090628
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 58.93538647157965,
+          "ema50": 58.7028414328269,
+          "ema50_slope_5bar_pct": 0.1543148610236189,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798063200000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 58.632032188187054,
+          "ema50": 58.35303134382597,
+          "ema50_slope_5bar_pct": 0.26782231415092284,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 60.200297434123215,
+          "ema50": 69.46958710131243,
+          "ema50_slope_5bar_pct": -3.298845393757366,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": 0.3190767141887152,
+          "adverse_pct": 0.24439918533604166,
+          "favorable_pct": 0.6109979633401208
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 2.91242362525459,
+          "adverse_pct": 0.24439918533604166,
+          "favorable_pct": 2.936184657162255
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 3.935845213849287,
+          "adverse_pct": 0.24439918533604166,
+          "favorable_pct": 5.631364562118124
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 60.35648324431344,
+          "ema50": 59.70549535181469,
+          "ema50_slope_5bar_pct": 0.3021456706893133,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 59.411439637692546,
+          "ema50": 58.76920905769685,
+          "ema50_slope_5bar_pct": 0.6648580914952795,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798099200000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 60.309792916595,
+          "ema50": 69.15120928967397,
+          "ema50_slope_5bar_pct": -3.131101200565134,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.11757213540390943,
+          "adverse_pct": 0.1502310619049929,
+          "favorable_pct": 0.6123548718953709
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 1.600287398553224,
+          "adverse_pct": 0.1502310619049929,
+          "favorable_pct": 2.3024543183265633
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "DOWN",
+          "signed_pct": -0.06695079932722559,
+          "adverse_pct": 1.1218341253122932,
+          "favorable_pct": 2.3024543183265633
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 61.24032572982402,
+          "ema50": 60.758509239962315,
+          "ema50_slope_5bar_pct": 0.1446112231422214,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798225200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 60.33166510027016,
+          "ema50": 59.34613951061995,
+          "ema50_slope_5bar_pct": 0.8005045216440854,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 60.37028882930721,
+          "ema50": 68.82942615166449,
+          "ema50_slope_5bar_pct": -2.9730317293778064,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -2.187979999346379,
+          "adverse_pct": 2.7435537109055885,
+          "favorable_pct": 0.5261609856531235
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -1.9804568776757514,
+          "adverse_pct": 2.7435537109055885,
+          "favorable_pct": 0.5261609856531235
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -2.4428902905323624,
+          "adverse_pct": 2.7435537109055885,
+          "favorable_pct": 0.5261609856531235
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 60.19246073513918,
+          "ema50": 60.36077757097728,
+          "ema50_slope_5bar_pct": -0.10694166072769962,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 60.18806849218105,
+          "ema50": 59.48729649258768,
+          "ema50_slope_5bar_pct": 0.1995551020494979,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 60.33511846461712,
+          "ema50": 68.48323944851775,
+          "ema50_slope_5bar_pct": -2.751534112425058,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": -0.28976768336599346,
+          "adverse_pct": 0.5644607473661134,
+          "favorable_pct": 0.5426862971710023
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -1.2662680267323312,
+          "adverse_pct": 1.701757030634976,
+          "favorable_pct": 0.5426862971710023
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "UP",
+          "signed_pct": -0.08709780078053342,
+          "adverse_pct": 2.7251561898061993,
+          "favorable_pct": 0.8877275848784838
+        }
+      }
+    },
+    {
+      "symbol": "SOLUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 60.357149963884886,
+          "ema50": 60.34023500993091,
+          "ema50_slope_5bar_pct": -0.016504895982205614,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798412400000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 60.27207325138784,
+          "ema50": 59.67472482348138,
+          "ema50_slope_5bar_pct": 0.29464961909297926,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798387200000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 60.373392896561334,
+          "ema50": 68.1794927215943,
+          "ema50_slope_5bar_pct": -2.487794337054283,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": -0.9087105681532925,
+          "adverse_pct": 1.516191113714338,
+          "favorable_pct": 0.5556020416701557
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": -1.5881516191113776,
+          "adverse_pct": 2.918584218893816,
+          "favorable_pct": 0.5556020416701557
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": -0.05522550414192029,
+          "adverse_pct": 2.918584218893816,
+          "favorable_pct": 0.7380135553510137
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.050815151403882354,
+          "ema50": 0.04974661607612004,
+          "ema50_slope_5bar_pct": 2.1017011378568817,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.04928210334963238,
+          "ema50": 0.04652979498245671,
+          "ema50_slope_5bar_pct": 1.7920903748037897,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797883200000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 0.0436090557339984,
+          "ema50": 0.04203191918576266,
+          "ema50_slope_5bar_pct": 3.1598662501089114,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": -3.4596762537938974,
+          "adverse_pct": 4.086573204220267,
+          "favorable_pct": 1.5193669605434446
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": -3.6114322879028826,
+          "adverse_pct": 5.835380835380832,
+          "favorable_pct": 3.2103627691862924
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": -1.6801560919208036,
+          "adverse_pct": 5.835380835380832,
+          "favorable_pct": 3.2103627691862924
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.05443648415726397,
+          "ema50": 0.052773143277053,
+          "ema50_slope_5bar_pct": 1.0874650696936605,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798070400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.05187168676724954,
+          "ema50": 0.04833797638460801,
+          "ema50_slope_5bar_pct": 3.2022831535461815,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 0.04469943137838387,
+          "ema50": 0.04254277731996752,
+          "ema50_slope_5bar_pct": 4.3131238067623645,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "DOWN",
+          "signed_pct": -0.16353680496857814,
+          "adverse_pct": 1.8724045422806923,
+          "favorable_pct": 1.6647679247363323
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 9.624784094667604,
+          "adverse_pct": 1.8724045422806923,
+          "favorable_pct": 11.859174598507959
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 20.45863805078829,
+          "adverse_pct": 1.8724045422806923,
+          "favorable_pct": 25.715703208261374
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.06218800076084872,
+          "ema50": 0.05808452026775595,
+          "ema50_slope_5bar_pct": 2.9066477580185435,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.0561826232903549,
+          "ema50": 0.05103212075613727,
+          "ema50_slope_5bar_pct": 5.1107101115492215,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 0.04657224743758842,
+          "ema50": 0.04339856592927422,
+          "ema50_slope_5bar_pct": 5.914595879841045,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.1144060040270789,
+          "adverse_pct": 2.0974434071633463,
+          "favorable_pct": 1.125755079626578
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "DOWN",
+          "signed_pct": -2.5825248642382115,
+          "adverse_pct": 4.759289767527008,
+          "favorable_pct": 1.754225395082054
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "DOWN",
+          "signed_pct": -4.164378546586123,
+          "adverse_pct": 8.095368844956996,
+          "favorable_pct": 1.754225395082054
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.0624921902735335,
+          "ema50": 0.061070386100526564,
+          "ema50_slope_5bar_pct": 0.4292666307386783,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798236000000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.059219418296161994,
+          "ema50": 0.05358936372351666,
+          "ema50_slope_5bar_pct": 3.8969858646800803,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798185600000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 0.04802136672924937,
+          "ema50": 0.04411976388080577,
+          "ema50_slope_5bar_pct": 6.632379218247442,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -2.0023557126030767,
+          "adverse_pct": 2.7854709833508573,
+          "favorable_pct": 1.5471301690382688
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -5.099799446089204,
+          "adverse_pct": 5.650526851940285,
+          "favorable_pct": 1.5471301690382688
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -2.6597268646738725,
+          "adverse_pct": 5.650526851940285,
+          "favorable_pct": 1.5471301690382688
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.060887319532232816,
+          "ema50": 0.060969300075694614,
+          "ema50_slope_5bar_pct": -0.09731275561892794,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.06005412897643025,
+          "ema50": 0.05519489522047274,
+          "ema50_slope_5bar_pct": 2.3169656660313898,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798272000000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 0.049215331802654354,
+          "ema50": 0.04476443799857241,
+          "ema50_slope_5bar_pct": 7.425567704450908,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": -0.3973509933774766,
+          "adverse_pct": 1.6548115444362743,
+          "favorable_pct": 1.692420897718916
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -1.604120676968357,
+          "adverse_pct": 10.58294497588097,
+          "favorable_pct": 1.692420897718916
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 6.017496525222798,
+          "adverse_pct": 10.58294497588097,
+          "favorable_pct": 6.519499632082426
+        }
+      }
+    },
+    {
+      "symbol": "STRKUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.06110484441803604,
+          "ema50": 0.06135894816835556,
+          "ema50_slope_5bar_pct": -0.5478874084314467,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.06071726311352211,
+          "ema50": 0.05657677775293923,
+          "ema50_slope_5bar_pct": 2.043198623842968,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798401600000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 0.050323014488117296,
+          "ema50": 0.04539512954760238,
+          "ema50_slope_5bar_pct": 8.000955899764573,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797609600000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 0.2923010004349691,
+          "adverse_pct": 1.2231404958677805,
+          "favorable_pct": 2.1452805567638067
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 3.8625489343192654,
+          "adverse_pct": 1.2231404958677805,
+          "favorable_pct": 4.560243584167023
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 4.923879947803389,
+          "adverse_pct": 1.2231404958677805,
+          "favorable_pct": 8.600260983036101
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.7572537476197831,
+          "ema50": 0.7584230037970286,
+          "ema50_slope_5bar_pct": 0.46931991926260075,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797973200000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.7618568680776301,
+          "ema50": 0.7680094579412728,
+          "ema50_slope_5bar_pct": -0.469033799955898,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797724800000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 0.7980175090725451,
+          "ema50": 0.9186183554711069,
+          "ema50_slope_5bar_pct": -3.530213982202246,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": 0.5064935064935105,
+          "adverse_pct": 0.3896103896103842,
+          "favorable_pct": 1.4935064935065023
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": 0.5064935064935105,
+          "adverse_pct": 0.7272727272727098,
+          "favorable_pct": 1.4935064935065023
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "UP",
+          "signed_pct": -0.363636363636366,
+          "adverse_pct": 0.9740259740259605,
+          "favorable_pct": 2.2337662337662323
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.7675414273907218,
+          "ema50": 0.7641869152362122,
+          "ema50_slope_5bar_pct": 0.23775468514573017,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798048800000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.7648965072351939,
+          "ema50": 0.7680790236938488,
+          "ema50_slope_5bar_pct": 0.038438436785237506,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 0.7945586986848835,
+          "ema50": 0.912465391784619,
+          "ema50_slope_5bar_pct": -3.4374507030296098,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": 1.0740165631469845,
+          "adverse_pct": 0.16821946169772728,
+          "favorable_pct": 1.410455486542439
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 1.9668737060041463,
+          "adverse_pct": 0.16821946169772728,
+          "favorable_pct": 2.7432712215320842
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 4.891304347826075,
+          "adverse_pct": 0.16821946169772728,
+          "favorable_pct": 6.858178053830222
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.7977763868502259,
+          "ema50": 0.7845380657309899,
+          "ema50_slope_5bar_pct": 0.5232977686441487,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.7803447260407714,
+          "ema50": 0.7744817569411977,
+          "ema50_slope_5bar_pct": 0.7786373911148337,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 0.7969531083340721,
+          "ema50": 0.9088280835913672,
+          "ema50_slope_5bar_pct": -3.229486896410172,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "DOWN",
+          "signed_pct": -0.061682704169740976,
+          "adverse_pct": 0.3454231433506094,
+          "favorable_pct": 0.9499136442141731
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 2.121885023439418,
+          "adverse_pct": 0.3454231433506094,
+          "favorable_pct": 2.714038983469047
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 0.7525289908709487,
+          "adverse_pct": 0.6661732050333047,
+          "favorable_pct": 2.714038983469047
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.8146973345697314,
+          "ema50": 0.8042825648971256,
+          "ema50_slope_5bar_pct": 0.32410380422769336,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798225200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.7969127415857521,
+          "ema50": 0.783557405854172,
+          "ema50_slope_5bar_pct": 0.9882276704709536,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798171200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 0.7982147170643221,
+          "ema50": 0.9049608260484393,
+          "ema50_slope_5bar_pct": -2.998700711244351,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.7754377372352081,
+          "adverse_pct": 2.301946859311854,
+          "favorable_pct": 0.391820742010518
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -1.6652381535447458,
+          "adverse_pct": 2.3509244520631856,
+          "favorable_pct": 0.391820742010518
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -1.983592506428311,
+          "adverse_pct": 2.3509244520631856,
+          "favorable_pct": 0.391820742010518
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.8058958521664122,
+          "ema50": 0.804889755504581,
+          "ema50_slope_5bar_pct": 0.0034783940030314042,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.8005213804225477,
+          "ema50": 0.7880996818088256,
+          "ema50_slope_5bar_pct": 0.47944136784590086,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798329600000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 0.7988990297250212,
+          "ema50": 0.9010569172509706,
+          "ema50_slope_5bar_pct": -2.6658771915088586,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": 0.1623985009369111,
+          "adverse_pct": 0.44971892567144955,
+          "favorable_pct": 0.6870705808869504
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": 0.587133041848853,
+          "adverse_pct": 0.44971892567144955,
+          "favorable_pct": 1.2117426608369897
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": -1.3991255465334196,
+          "adverse_pct": 1.9737663960025076,
+          "favorable_pct": 1.2117426608369897
+        }
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.8014483532085532,
+          "ema50": 0.8030717810189556,
+          "ema50_slope_5bar_pct": -0.15331303025473142,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.801230583676355,
+          "ema50": 0.7911744494942138,
+          "ema50_slope_5bar_pct": 0.31681397099971864,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798416000000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 0.7993657887989505,
+          "ema50": 0.897243418525967,
+          "ema50_slope_5bar_pct": -2.3271781515566414,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 1.2542759407069615,
+          "adverse_pct": 0.4307614341821919,
+          "favorable_pct": 1.5710122893703216
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 2.977321677435696,
+          "adverse_pct": 0.4307614341821919,
+          "favorable_pct": 3.4967692892436286
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 2.78727986823768,
+          "adverse_pct": 0.4307614341821919,
+          "favorable_pct": 4.320283795768409
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.5630023993081099,
+          "ema50": 0.5668656150134107,
+          "ema50_slope_5bar_pct": 0.26416504876203284,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797976800000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.5702398262271016,
+          "ema50": 0.5732945412790055,
+          "ema50_slope_5bar_pct": -0.5631284148810756,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797724800000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 0.5913328260760937,
+          "ema50": 0.6727544908174111,
+          "ema50_slope_5bar_pct": -3.0298032693133026,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": 1.336146272855121,
+          "adverse_pct": 0.017580872011246917,
+          "favorable_pct": 2.76019690576651
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": 0.5625879043600568,
+          "adverse_pct": 0.2637130801687926,
+          "favorable_pct": 2.76019690576651
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "UP",
+          "signed_pct": -0.17580872011251358,
+          "adverse_pct": 1.3361462728551432,
+          "favorable_pct": 3.0063291139240556
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.566366448678382,
+          "ema50": 0.5659865333807574,
+          "ema50_slope_5bar_pct": 0.1747902798252099,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798063200000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.5680203452216231,
+          "ema50": 0.5714766047672619,
+          "ema50_slope_5bar_pct": -0.20439142910692043,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 0.5884058902595087,
+          "ema50": 0.6683568753645092,
+          "ema50_slope_5bar_pct": -3.022007439153185,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "DOWN",
+          "signed_pct": -0.15795015795015965,
+          "adverse_pct": 0.2808002808002641,
+          "favorable_pct": 0.45630045630047356
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 1.7550017550017616,
+          "adverse_pct": 0.42120042120041834,
+          "favorable_pct": 2.281502281502279
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 1.9831519831519762,
+          "adverse_pct": 0.42120042120041834,
+          "favorable_pct": 4.29975429975431
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.5780875688336636,
+          "ema50": 0.5736303165719498,
+          "ema50_slope_5bar_pct": 0.16197192027018747,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.5730383427355735,
+          "ema50": 0.5730414145133531,
+          "ema50_slope_5bar_pct": 0.28485983113659685,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798099200000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 0.58867199594915,
+          "ema50": 0.6653318151136363,
+          "ema50_slope_5bar_pct": -2.9803069745035993,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "OPPOSED",
+        "joint": "OPPOSED",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.5850972293925505,
+          "adverse_pct": 0.017208742040952796,
+          "favorable_pct": 0.9981070383755064
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 2.7533987265530913,
+          "adverse_pct": 0.017208742040952796,
+          "favorable_pct": 4.14730683187059
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 1.2562381689898539,
+          "adverse_pct": 0.6023059714334811,
+          "favorable_pct": 4.14730683187059
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.5855791973623543,
+          "ema50": 0.5819258765369721,
+          "ema50_slope_5bar_pct": 0.08320103249572774,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.5794142094100247,
+          "ema50": 0.5760837652087962,
+          "ema50_slope_5bar_pct": 0.459022526794195,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 0.5880841868112389,
+          "ema50": 0.6620841852951485,
+          "ema50_slope_5bar_pct": -2.935738487257289,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.9374575118966786,
+          "adverse_pct": 2.668252889191036,
+          "favorable_pct": 0.52685248130524
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -3.3650577838205353,
+          "adverse_pct": 3.433038749150241,
+          "favorable_pct": 0.52685248130524
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -4.12984364377974,
+          "adverse_pct": 4.180829367777028,
+          "favorable_pct": 0.52685248130524
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.5730283725625971,
+          "ema50": 0.5764478182736513,
+          "ema50_slope_5bar_pct": -0.22583253519760094,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.5762855289817376,
+          "ema50": 0.5753638386852394,
+          "ema50_slope_5bar_pct": -0.14144881390508734,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 0.5863428356864238,
+          "ema50": 0.6584658766361201,
+          "ema50_slope_5bar_pct": -2.8209662749851816,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": -0.1063641198368881,
+          "adverse_pct": 0.39000177273533776,
+          "favorable_pct": 0.567275305796866
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -2.038645630207392,
+          "adverse_pct": 2.5172841694734993,
+          "favorable_pct": 0.567275305796866
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 0.12409147314306201,
+          "adverse_pct": 3.031377415351888,
+          "favorable_pct": 1.0104591384506367
+        }
+      }
+    },
+    {
+      "symbol": "SUIUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.5710241697018655,
+          "ema50": 0.5730173511375702,
+          "ema50_slope_5bar_pct": -0.18024015114143088,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.5738855599154883,
+          "ema50": 0.5744389669119723,
+          "ema50_slope_5bar_pct": -0.085298719747251,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798387200000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 0.5851006608591914,
+          "ema50": 0.6551268836574805,
+          "ema50_slope_5bar_pct": -2.6207892643937747,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 0.9762158324458703,
+          "adverse_pct": 0.6212282570109862,
+          "favorable_pct": 1.721689740859078
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 2.5381611643592428,
+          "adverse_pct": 0.6212282570109862,
+          "favorable_pct": 3.7451189208377755
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 2.0234291799786974,
+          "adverse_pct": 0.6212282570109862,
+          "favorable_pct": 3.833865814696502
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.048809760636156385,
+          "ema50": 0.04838602106370221,
+          "ema50_slope_5bar_pct": 1.0487166404819392,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797958800000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.04836470666880366,
+          "ema50": 0.04797157641715429,
+          "ema50_slope_5bar_pct": 0.21884327545904636,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 0.0493405288035305,
+          "ema50": 0.05652391886602601,
+          "ema50_slope_5bar_pct": -3.1027778613205603,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": -1.3354594379111018,
+          "adverse_pct": 2.1526808849910206,
+          "favorable_pct": 0.05979669124975828
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": -1.5746462029101016,
+          "adverse_pct": 2.1526808849910206,
+          "favorable_pct": 0.05979669124975828
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": -1.2955949770779296,
+          "adverse_pct": 4.046242774566466,
+          "favorable_pct": 0.05979669124975828
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.04928124272635169,
+          "ema50": 0.04897662053628938,
+          "ema50_slope_5bar_pct": 0.24844687950460465,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798052400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.048816691024659686,
+          "ema50": 0.048267967578270676,
+          "ema50_slope_5bar_pct": 0.5072205589444101,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 0.049277621298437844,
+          "ema50": 0.05621636620707764,
+          "ema50_slope_5bar_pct": -2.8796715700231346,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": 0.9693053311793154,
+          "adverse_pct": 0.20193861066236662,
+          "favorable_pct": 1.2722132471728598
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": 1.2722132471728598,
+          "adverse_pct": 0.20193861066236662,
+          "favorable_pct": 2.2819063004846596
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": 0.928917609046831,
+          "adverse_pct": 0.9894991922455687,
+          "favorable_pct": 4.079159935379639
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.04997777347415935,
+          "ema50": 0.04965491734078933,
+          "ema50_slope_5bar_pct": 0.02790121714701943,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.04939090998859048,
+          "ema50": 0.04865729276330609,
+          "ema50_slope_5bar_pct": 0.670053865516862,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 0.04942927641286954,
+          "ema50": 0.056006763018113824,
+          "ema50_slope_5bar_pct": -2.7415710455190756,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.06002400960385401,
+          "adverse_pct": 0.24009603841536054,
+          "favorable_pct": 0.8403361344537785
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 1.9207683073229287,
+          "adverse_pct": 0.24009603841536054,
+          "favorable_pct": 2.7611044417767294
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 0.400160064025612,
+          "adverse_pct": 0.8403361344537785,
+          "favorable_pct": 2.7611044417767294
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.05017489669792575,
+          "ema50": 0.05002294698774389,
+          "ema50_slope_5bar_pct": 0.006979777676252574,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798232400000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.0498025018518108,
+          "ema50": 0.04901064885261038,
+          "ema50_slope_5bar_pct": 0.6093149685156396,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 0.04948648818306525,
+          "ema50": 0.0557724333260045,
+          "ema50_slope_5bar_pct": -2.5923567657634816,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797782400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.8533280191311285,
+          "adverse_pct": 2.7102431247508996,
+          "favorable_pct": 0.4184934236747706
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -2.212036667995221,
+          "adverse_pct": 2.7102431247508996,
+          "favorable_pct": 0.4184934236747706
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -3.0888800318852216,
+          "adverse_pct": 3.228377839776808,
+          "favorable_pct": 0.4184934236747706
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.04924101477791483,
+          "ema50": 0.04952708027644003,
+          "ema50_slope_5bar_pct": -0.23853035530271294,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798318800000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.04951797423508302,
+          "ema50": 0.04904762595846042,
+          "ema50_slope_5bar_pct": 0.05075030473618014,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 0.04946777502276098,
+          "ema50": 0.055518268623374,
+          "ema50_slope_5bar_pct": -2.4035598356656807,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "DOWN",
+          "signed_pct": 0.43183220234424,
+          "adverse_pct": 0.1439440674480874,
+          "favorable_pct": 0.9253547193090683
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -0.22619782027555324,
+          "adverse_pct": 0.8431009664815914,
+          "favorable_pct": 0.9253547193090683
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 1.0898622249640222,
+          "adverse_pct": 1.3160600452395643,
+          "favorable_pct": 2.035780382479946
+        }
+      }
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.048634603667349216,
+          "ema50": 0.04895558093228307,
+          "ema50_slope_5bar_pct": -0.23792892777021457,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.04911397795992491,
+          "ema50": 0.048959732898243916,
+          "ema50_slope_5bar_pct": -0.13134170258126687,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 0.049387986925342395,
+          "ema50": 0.05524819925170215,
+          "ema50_slope_5bar_pct": -2.2574840713057487,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 1.2474012474012364,
+          "adverse_pct": 0.6029106029106224,
+          "favorable_pct": 1.7463617463617354
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 2.016632016632014,
+          "adverse_pct": 0.6029106029106224,
+          "favorable_pct": 2.993762993762983
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 1.9126819126819017,
+          "adverse_pct": 0.6029106029106224,
+          "favorable_pct": 2.993762993762983
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 5.709238918142802,
+          "ema50": 5.7629678852105455,
+          "ema50_slope_5bar_pct": 0.08307276066570335,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797976800000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 5.805887022838123,
+          "ema50": 5.83453371390667,
+          "ema50_slope_5bar_pct": -0.6199804243230633,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797724800000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 5.941190948022503,
+          "ema50": 6.667229659692296,
+          "ema50_slope_5bar_pct": -2.5374829365529927,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": 1.1801457827143258,
+          "adverse_pct": 0.08677542519959225,
+          "favorable_pct": 1.71815341895174
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": 1.0065949323151635,
+          "adverse_pct": 0.08677542519959225,
+          "favorable_pct": 1.8396390142311647
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "UP",
+          "signed_pct": -1.1280805275945882,
+          "adverse_pct": 1.9784796945505168,
+          "favorable_pct": 3.2974661575841613
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 5.735804462721437,
+          "ema50": 5.738708262284778,
+          "ema50_slope_5bar_pct": 0.22619239843599814,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798048800000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 5.770897339917874,
+          "ema50": 5.810810748614122,
+          "ema50_slope_5bar_pct": -0.2983969361089023,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 5.913458476784,
+          "ema50": 6.627342525110852,
+          "ema50_slope_5bar_pct": -2.646359449676583,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "DOWN",
+          "signed_pct": 0.27458383387678476,
+          "adverse_pct": 0.8580744808649454,
+          "favorable_pct": 0.34322979234596707
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": -2.248155139866137,
+          "adverse_pct": 2.745838338767803,
+          "favorable_pct": 0.3603912819632682
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": -1.9735713059893634,
+          "adverse_pct": 5.011154968251241,
+          "favorable_pct": 0.3603912819632682
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 5.927527363751951,
+          "ema50": 5.860492194128803,
+          "ema50_slope_5bar_pct": 0.27307408395287336,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 5.85128142816871,
+          "ema50": 5.8395506714326615,
+          "ema50_slope_5bar_pct": 0.48440686553221646,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 5.928652907567085,
+          "ema50": 6.6056067822328774,
+          "ema50_slope_5bar_pct": -2.5838259454232126,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.15146415348366027,
+          "adverse_pct": 0.28609895658028295,
+          "favorable_pct": 0.4375631100639543
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 1.1443958263210874,
+          "adverse_pct": 0.28609895658028295,
+          "favorable_pct": 2.288791652642219
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "DOWN",
+          "signed_pct": -0.4543924604510252,
+          "adverse_pct": 1.1275664759340276,
+          "favorable_pct": 2.288791652642219
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 5.932969694518114,
+          "ema50": 5.912814420481647,
+          "ema50_slope_5bar_pct": -0.024641590351337506,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798225200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 5.89515016829635,
+          "ema50": 5.863407159648508,
+          "ema50_slope_5bar_pct": 0.32417392008041723,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 5.926495487799252,
+          "ema50": 6.578173482834794,
+          "ema50_slope_5bar_pct": -2.533654627766224,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -2.5190194420963707,
+          "adverse_pct": 2.992392223161444,
+          "favorable_pct": 0.33812341504648735
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -3.4150464919695644,
+          "adverse_pct": 3.9391377852916243,
+          "favorable_pct": 0.33812341504648735
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -3.229078613693992,
+          "adverse_pct": 3.9391377852916243,
+          "favorable_pct": 0.33812341504648735
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 5.759217825947409,
+          "ema50": 5.81221688450025,
+          "ema50_slope_5bar_pct": -0.26838628246892426,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 5.829177580814697,
+          "ema50": 5.839187176954125,
+          "ema50_slope_5bar_pct": -0.3646575275632613,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798329600000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 5.9068292508662195,
+          "ema50": 6.544521245570097,
+          "ema50_slope_5bar_pct": -2.468328600122449,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "DOWN",
+          "signed_pct": 0.2795248078266921,
+          "adverse_pct": 0.5066387141858808,
+          "favorable_pct": 0.5415793151642312
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -0.8560447239692515,
+          "adverse_pct": 1.3102725366876289,
+          "favorable_pct": 0.5415793151642312
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 0.33193570929420657,
+          "adverse_pct": 1.991614255765195,
+          "favorable_pct": 1.187980433263458
+        }
+      }
+    },
+    {
+      "symbol": "AVAXUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 5.758895233886894,
+          "ema50": 5.7785939103676025,
+          "ema50_slope_5bar_pct": -0.11070733944562594,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 5.7976347224146965,
+          "ema50": 5.822087045205558,
+          "ema50_slope_5bar_pct": -0.20526887245470027,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798329600000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 5.89455979840302,
+          "ema50": 6.514463909732288,
+          "ema50_slope_5bar_pct": -2.291514513496684,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798387200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 1.5775635407537236,
+          "adverse_pct": 0.3330411919368892,
+          "favorable_pct": 1.980718667835235
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 2.4539877300613466,
+          "adverse_pct": 0.3330411919368892,
+          "favorable_pct": 3.575810692375103
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 1.9982471516213796,
+          "adverse_pct": 0.3330411919368892,
+          "favorable_pct": 3.575810692375103
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.1261937167374075,
+          "ema50": 0.12685653790217077,
+          "ema50_slope_5bar_pct": 0.35506791938042515,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797976800000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 0.12756677795920807,
+          "ema50": 0.12763396171745492,
+          "ema50_slope_5bar_pct": -0.42226416664408184,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797825600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 0.1305655412123102,
+          "ema50": 0.14835334966873345,
+          "ema50_slope_5bar_pct": -2.803829384285561,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": 1.1737089201877993,
+          "adverse_pct": 0.07824726134586513,
+          "favorable_pct": 2.5039123630672844
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": 0.7824726134585291,
+          "adverse_pct": 0.5477308294209671,
+          "favorable_pct": 2.5039123630672844
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": 0.6259780907668211,
+          "adverse_pct": 0.5477308294209671,
+          "favorable_pct": 3.2081377151799595
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.12650717321343263,
+          "ema50": 0.126628352962899,
+          "ema50_slope_5bar_pct": 0.06378748718711691,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798052400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 0.1270870548805928,
+          "ema50": 0.12738576714755043,
+          "ema50_slope_5bar_pct": -0.1289009536476149,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 0.13007358490639828,
+          "ema50": 0.14745331754520763,
+          "ema50_slope_5bar_pct": -2.813452727937027,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": -0.3937007874015741,
+          "adverse_pct": 0.7086614173228423,
+          "favorable_pct": 0.31496062992126816
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": -2.913385826771653,
+          "adverse_pct": 3.464566929133839,
+          "favorable_pct": 0.31496062992126816
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": -2.6771653543306906,
+          "adverse_pct": 5.826771653543306,
+          "favorable_pct": 0.31496062992126816
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.1297733427474821,
+          "ema50": 0.12864264938456701,
+          "ema50_slope_5bar_pct": 0.1569401527577785,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 0.1283949341810516,
+          "ema50": 0.12792340960825332,
+          "ema50_slope_5bar_pct": 0.4156159556451655,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 0.13032371967721473,
+          "ema50": 0.1468748375334205,
+          "ema50_slope_5bar_pct": -2.75437626747721,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "UP",
+          "signed_pct": 0.6134969325153561,
+          "adverse_pct": 0.15337423312882237,
+          "favorable_pct": 0.9969325153374342
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 1.5337423312883347,
+          "adverse_pct": 0.15337423312882237,
+          "favorable_pct": 2.9907975460122804
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "FLAT",
+          "signed_pct": 0.0,
+          "adverse_pct": 1.610429447852757,
+          "favorable_pct": 2.9907975460122804
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.13026675159840634,
+          "ema50": 0.12988969749470194,
+          "ema50_slope_5bar_pct": -0.06143596396125384,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 0.1294815434323546,
+          "ema50": 0.12855438281400858,
+          "ema50_slope_5bar_pct": 0.3924762563826567,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 0.13025479399366982,
+          "ema50": 0.1461974576663969,
+          "ema50_slope_5bar_pct": -2.7246767575716535,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -2.1472392638036797,
+          "adverse_pct": 3.2975460122699363,
+          "favorable_pct": 0.6134969325153561
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -2.8374233128834248,
+          "adverse_pct": 3.2975460122699363,
+          "favorable_pct": 0.6134969325153561
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -3.3742331288343475,
+          "adverse_pct": 3.604294478527592,
+          "favorable_pct": 0.6134969325153561
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.1275980524545219,
+          "ema50": 0.12842329872632635,
+          "ema50_slope_5bar_pct": -0.2171798030541905,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 0.12854095818802244,
+          "ema50": 0.1283140203370794,
+          "ema50_slope_5bar_pct": -0.17909221757946847,
+          "ema_direction": "UP",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798315200000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 0.12996386123236048,
+          "ema50": 0.1454525204307771,
+          "ema50_slope_5bar_pct": -2.608137326448412,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "UP",
+          "signed_pct": -0.15873015873015817,
+          "adverse_pct": 0.6349206349206327,
+          "favorable_pct": 0.4761904761904634
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -0.6349206349206327,
+          "adverse_pct": 1.6666666666666607,
+          "favorable_pct": 0.4761904761904634
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 1.746031746031751,
+          "adverse_pct": 1.6666666666666607,
+          "favorable_pct": 2.936507936507937
+        }
+      }
+    },
+    {
+      "symbol": "ADAUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.1259442637500531,
+          "ema50": 0.12696129202491865,
+          "ema50_slope_5bar_pct": -0.3597318273719563,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798408800000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 0.12744364615642428,
+          "ema50": 0.12786408430002036,
+          "ema50_slope_5bar_pct": -0.2921627766252377,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798416000000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 0.12962444587689537,
+          "ema50": 0.1447054584970931,
+          "ema50_slope_5bar_pct": -2.459218616974379,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "ALIGNED",
+        "joint": "ALIGNED",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 0.4846526655896577,
+          "adverse_pct": 0.40387722132471104,
+          "favorable_pct": 1.1308562197092087
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 0.7269789983844865,
+          "adverse_pct": 0.40387722132471104,
+          "favorable_pct": 1.9386106623586419
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 0.8077544426494221,
+          "adverse_pct": 0.40387722132471104,
+          "favorable_pct": 1.9386106623586419
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1797984000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 7.701756253801787,
+          "ema50": 7.705258397894963,
+          "ema50_slope_5bar_pct": 0.42701617178313445,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1797976800000
+        },
+        "4H": {
+          "reference_close_ms": 1797984000000,
+          "ema20": 7.70535485992836,
+          "ema50": 7.612523177432391,
+          "ema50_slope_5bar_pct": 0.06560778584157045,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1797969600000
+        },
+        "1D": {
+          "reference_close_ms": 1797955200000,
+          "ema20": 7.756242052524316,
+          "ema50": 8.713078431889404,
+          "ema50_slope_5bar_pct": -2.3239817543801222,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798002000000,
+          "move": "DOWN",
+          "signed_pct": 1.0306622004637833,
+          "adverse_pct": 0.10306622004638832,
+          "favorable_pct": 2.2159237309971602
+        },
+        "12": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798030800000,
+          "move": "DOWN",
+          "signed_pct": 0.46379799020870305,
+          "adverse_pct": 0.10306622004638832,
+          "favorable_pct": 2.2159237309971602
+        },
+        "24": {
+          "start_open_ms": 1797987600000,
+          "end_close_ms": 1798074000000,
+          "move": "DOWN",
+          "signed_pct": 0.6699304303014686,
+          "adverse_pct": 0.10306622004638832,
+          "favorable_pct": 3.00180365885081
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1798070400000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 7.680643148932904,
+          "ema50": 7.689370483931268,
+          "ema50_slope_5bar_pct": -0.004036987842093165,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1798070400000
+        },
+        "4H": {
+          "reference_close_ms": 1798070400000,
+          "ema20": 7.692752865865815,
+          "ema50": 7.626155300124806,
+          "ema50_slope_5bar_pct": 0.1598746000286866,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798027200000
+        },
+        "1D": {
+          "reference_close_ms": 1798041600000,
+          "ema20": 7.743361857046941,
+          "ema50": 8.67025610815397,
+          "ema50_slope_5bar_pct": -2.311335193815711,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "OPPOSED",
+        "1D_structure": "ALIGNED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798088400000,
+          "move": "UP",
+          "signed_pct": -0.37613488975356546,
+          "adverse_pct": 1.193255512321656,
+          "favorable_pct": 0.27237354085603016
+        },
+        "12": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798117200000,
+          "move": "UP",
+          "signed_pct": -2.42542153047991,
+          "adverse_pct": 2.9182879377431803,
+          "favorable_pct": 0.27237354085603016
+        },
+        "24": {
+          "start_open_ms": 1798074000000,
+          "end_close_ms": 1798160400000,
+          "move": "UP",
+          "signed_pct": -2.7367055771725157,
+          "adverse_pct": 5.07133592736706,
+          "favorable_pct": 0.27237354085603016
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1798156800000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 7.8554033323552,
+          "ema50": 7.794711586069281,
+          "ema50_slope_5bar_pct": 0.16789330930324642,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798156800000
+        },
+        "4H": {
+          "reference_close_ms": 1798156800000,
+          "ema20": 7.772004143899188,
+          "ema50": 7.67695451925908,
+          "ema50_slope_5bar_pct": 0.6074006105323937,
+          "ema_direction": "UP",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798084800000
+        },
+        "1D": {
+          "reference_close_ms": 1798128000000,
+          "ema20": 7.770851203995242,
+          "ema50": 8.645231309782952,
+          "ema50_slope_5bar_pct": -2.2003847812064437,
+          "ema_direction": "DOWN",
+          "structure_direction": "DOWN",
+          "last_confirmed_pivot_close_ms": 1797955200000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "ALIGNED",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798174800000,
+          "move": "DOWN",
+          "signed_pct": -0.2777427092538809,
+          "adverse_pct": 0.4292387324832836,
+          "favorable_pct": 0.68173210453224
+        },
+        "12": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798203600000,
+          "move": "UP",
+          "signed_pct": 0.7322307789420446,
+          "adverse_pct": 0.5807347557126641,
+          "favorable_pct": 1.994697639186982
+        },
+        "24": {
+          "start_open_ms": 1798160400000,
+          "end_close_ms": 1798246800000,
+          "move": "UP",
+          "signed_pct": 0.4923620754955227,
+          "adverse_pct": 1.7800782729453402,
+          "favorable_pct": 1.994697639186982
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1798243200000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 7.892711111173753,
+          "ema50": 7.862911849522277,
+          "ema50_slope_5bar_pct": 0.07118457148342916,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798232400000
+        },
+        "4H": {
+          "reference_close_ms": 1798243200000,
+          "ema20": 7.835161802541752,
+          "ema50": 7.727372939605258,
+          "ema50_slope_5bar_pct": 0.5371008285523171,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798243200000
+        },
+        "1D": {
+          "reference_close_ms": 1798214400000,
+          "ema20": 7.777722517901262,
+          "ema50": 8.613775775922159,
+          "ema50_slope_5bar_pct": -2.1439890644491255,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798214400000
+        }
+      },
+      "groups": {
+        "4H": "ALIGNED",
+        "1D": "OPPOSED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "NEUTRAL"
+      },
+      "base_direction": "UP",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798261200000,
+          "move": "DOWN",
+          "signed_pct": -1.972361809045231,
+          "adverse_pct": 2.600502512562808,
+          "favorable_pct": 0.3140703517587884
+        },
+        "12": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798290000000,
+          "move": "DOWN",
+          "signed_pct": -2.010050251256279,
+          "adverse_pct": 2.8391959798995003,
+          "favorable_pct": 0.3140703517587884
+        },
+        "24": {
+          "start_open_ms": 1798246800000,
+          "end_close_ms": 1798333200000,
+          "move": "DOWN",
+          "signed_pct": -2.2864321608040195,
+          "adverse_pct": 2.8391959798995003,
+          "favorable_pct": 0.3140703517587884
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1798329600000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 7.82522781477747,
+          "ema50": 7.837896987539684,
+          "ema50_slope_5bar_pct": -0.06098903813999135,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798322400000
+        },
+        "4H": {
+          "reference_close_ms": 1798329600000,
+          "ema20": 7.829054478584885,
+          "ema50": 7.747443382287402,
+          "ema50_slope_5bar_pct": 0.20556682194532439,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798329600000
+        },
+        "1D": {
+          "reference_close_ms": 1798300800000,
+          "ema20": 7.782034659054075,
+          "ema50": 8.582768410217996,
+          "ema50_slope_5bar_pct": -2.016334726233726,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798347600000,
+          "move": "DOWN",
+          "signed_pct": 0.14142453072768513,
+          "adverse_pct": 0.47570069426587924,
+          "favorable_pct": 0.34713293905886955
+        },
+        "12": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798376400000,
+          "move": "UP",
+          "signed_pct": -1.2471072255078486,
+          "adverse_pct": 1.7099511442530302,
+          "favorable_pct": 0.34713293905886955
+        },
+        "24": {
+          "start_open_ms": 1798333200000,
+          "end_close_ms": 1798419600000,
+          "move": "DOWN",
+          "signed_pct": 1.2085368989457335,
+          "adverse_pct": 2.275649267163793,
+          "favorable_pct": 1.9542298791462964
+        }
+      }
+    },
+    {
+      "symbol": "LINKUSDT",
+      "asof_ms": 1798416000000,
+      "frames": {
+        "1H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 7.826667161377252,
+          "ema50": 7.833233604652498,
+          "ema50_slope_5bar_pct": -0.11833376795392647,
+          "ema_direction": "DOWN",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798412400000
+        },
+        "4H": {
+          "reference_close_ms": 1798416000000,
+          "ema20": 7.830297715874673,
+          "ema50": 7.765717800940841,
+          "ema50_slope_5bar_pct": 0.22051947435413055,
+          "ema_direction": "UP",
+          "structure_direction": "MIXED",
+          "last_confirmed_pivot_close_ms": 1798358400000
+        },
+        "1D": {
+          "reference_close_ms": 1798387200000,
+          "ema20": 7.7915551677160595,
+          "ema50": 8.555291358638446,
+          "ema50_slope_5bar_pct": -1.8111906112277643,
+          "ema_direction": "DOWN",
+          "structure_direction": "UP",
+          "last_confirmed_pivot_close_ms": 1798300800000
+        }
+      },
+      "groups": {
+        "4H": "OPPOSED",
+        "1D": "ALIGNED",
+        "joint": "MIXED_OR_NEUTRAL",
+        "4H_structure": "NEUTRAL",
+        "1D_structure": "OPPOSED"
+      },
+      "base_direction": "DOWN",
+      "outcomes": {
+        "4": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798434000000,
+          "move": "DOWN",
+          "signed_pct": 1.0671525247267,
+          "adverse_pct": 0.5465903175429387,
+          "favorable_pct": 1.5096304008329064
+        },
+        "12": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798462800000,
+          "move": "DOWN",
+          "signed_pct": 3.0452889120249904,
+          "adverse_pct": 0.5465903175429387,
+          "favorable_pct": 3.3836543466944313
+        },
+        "24": {
+          "start_open_ms": 1798419600000,
+          "end_close_ms": 1798506000000,
+          "move": "DOWN",
+          "signed_pct": 2.3295158771473257,
+          "adverse_pct": 0.5465903175429387,
+          "favorable_pct": 3.748047891723061
+        }
+      }
+    }
+  ]
+}
