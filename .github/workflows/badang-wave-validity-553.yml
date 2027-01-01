@@ -1,0 +1,43 @@
+name: BADANG 5.53 wave validity replay
+on:
+  push:
+    paths:
+      - 'badang_wave_validity_553.py'
+      - 'test_wave_validity_553.py'
+      - 'verify_wave_validity_553.py'
+      - 'app.py'
+      - 'badang_dashboard.py'
+      - '.github/workflows/badang-wave-validity-553.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m unittest test_wave_validity_553 -v
+      - run: python verify_wave_validity_553.py research_data > replay553.json
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('replay553.json').read_text())
+          b=json.loads(Path('research_data/wave_validity_553_summary.json').read_text())
+          assert a==b
+          print(json.dumps(a,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: badang-wave-validity-553-replay
+          path: replay553.json
