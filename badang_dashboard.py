@@ -394,6 +394,47 @@ function technicalAlignment543(x){
  return '<section class="section"><h3>기술적 분석 · 같은 전환점으로 비교</h3>'+cards+'<small>각 시간봉별 확정봉 기준. 과거 전환점과 새로 관측된 극값을 구분하며, 기존 RSI·MACD 필터를 사용해요. 종합점수·진입 조건에는 반영하지 않아요.</small></section>';
 }
 
+function swingContextData555(x){
+ const r=x.swing_context_555||{},ts=['1H','4H','1D'],hour=3600000,steps={'1H':hour,'4H':4*hour,'1D':24*hour},known=['UP','DOWN'],pos=v=>Number.isFinite(v)&&v>0,dir=(a,b)=>a>b?'UP':a<b?'DOWN':'FLAT';
+ if(x.mode!=='swing'||r.mode!=='swing'||r.version!=='5.55'||!['AVAILABLE','PARTIAL'].includes(r.status)||r.symbol!==x.symbol||r.source_exchange!=='bitget'||r.as_of_ms!==x.analysis_as_of_ms||!Number.isSafeInteger(r.as_of_ms)||r.lookback!==260||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.performance_validated!==false||r.is_probability!==false)return null;
+ const rel=(a,b)=>!known.includes(a)||!known.includes(b)?([a,b].includes('UNAVAILABLE')?'UNAVAILABLE':'NEUTRAL'):(a===b?'ALIGNED':'OPPOSED');
+ const ds=[];
+ for(const tf of ts){
+  const f=r.frames?.[tf],step=steps[tf],off=tf==='1D'?16*hour:0,end=Math.floor((r.as_of_ms-off)/step)*step+off;
+  if(!f||f.timeframe!==tf||f.reference_close_ms!==end||!Number.isSafeInteger(f.closed_count)||f.closed_count<0)return null;
+  if(f.status==='AVAILABLE'){
+   const s=x.structure_427?.[tf];
+   if(f.reason!==null||f.closed_count<260||f.first_open_ms!==end-260*step||!pos(f.ema20)||!pos(f.ema50)||!pos(f.reference_price)||f.ema_direction!==dir(f.ema20,f.ema50)||s?.status!=='OK'||s.last_closed_time+step!==end||s.last_closed_price!==f.reference_price)return null;
+  }else if(f.status!=='UNAVAILABLE'||!['CANDLE_UNVERIFIED','PARENT_CHILD_UNVERIFIED','INSUFFICIENT_260_CLOSED_BARS'].includes(f.reason)||f.ema_direction!=='UNAVAILABLE'||f.ema20!==null||f.ema50!==null||f.reference_price!==null||f.first_open_ms!==null)return null;
+  ds.push(f.ema_direction);
+ }
+ const p=r.prior4_price,end=Math.floor(r.as_of_ms/hour)*hour,ref=x.analysis_reference_price;
+ if(!p||p.status!=='AVAILABLE'||p.bar_count!==4||p.first_open_ms!==end-4*hour||p.end_close_ms!==end||!pos(p.first_open_price)||!pos(p.last_close_price)||p.last_close_price!==ref||p.direction!==dir(p.last_close_price,p.first_open_price)||!Number.isFinite(p.change_pct)||Math.abs(p.change_pct-(p.last_close_price/p.first_open_price-1)*100)>1e-8)return null;
+ const state=ds.includes('UNAVAILABLE')?'UNAVAILABLE':ds.every(d=>d===ds[0])&&known.includes(ds[0])?'ALIGNED':known.every(d=>ds.includes(d))?'OPPOSED':'NEUTRAL';
+ const cand={LONG:'UP',SHORT:'DOWN'}[x.technical_side]||'UNAVAILABLE',conf=ts.filter((t,i)=>rel(cand,ds[i])==='OPPOSED');
+ if(rel(cand,p.direction)==='OPPOSED')conf.push('PRIOR4_PRICE');
+ if(r.status!==(ds.includes('UNAVAILABLE')?'PARTIAL':'AVAILABLE')||r.ema_alignment!==state||r.price_vs_1h_ema!==rel(ds[0],p.direction)||r.candidate_direction!==cand||!Array.isArray(r.candidate_conflicts)||r.candidate_conflicts.join('|')!==conf.join('|'))return null;
+ return r;
+}
+function swingContext555(x){
+ if(x.mode!=='swing')return '';
+ const r=swingContextData555(x),header='<div class="section" style="margin:8px 0;padding:10px;border:1px solid #38506d;border-radius:10px"><b>스윙 방향 교차 점검</b>';
+ if(!r)return header+'<p>확정봉 근거 확인 불가 · 방향 일치 여부를 단정하지 않아요.</p></div>';
+ const ts=['1H','4H','1D'],name={'1H':'1시간','4H':'4시간','1D':'일봉',PRIOR4_PRICE:'최근 4시간 가격'},label={UP:'상승',DOWN:'하락',FLAT:'보합',UNAVAILABLE:'자료 부족'},p=r.prior4_price;
+ const direction=ts.map(tf=>name[tf]+' EMA '+label[r.frames[tf].ema_direction]).join(' · ');
+ const pct=(p.change_pct>0?'+':'')+p.change_pct.toFixed(Math.abs(p.change_pct)<.01?4:2)+'%';
+ const notes=[];
+ if(r.ema_alignment==='OPPOSED')notes.push('시간봉 EMA 방향이 서로 달라요.');
+ else if(r.ema_alignment==='ALIGNED')notes.push('세 시간봉 EMA 방향 일치 (상승·하락 보장 아님).');
+ else if(r.ema_alignment==='UNAVAILABLE')notes.push('일부 시간봉 자료가 부족하거나 일치하지 않아 전체 방향을 확인할 수 없어요.');
+ else notes.push('EMA 방향이 중립 또는 혼조예요.');
+ if(r.price_vs_1h_ema==='OPPOSED')notes.push('최근 실제 가격 움직임과 1시간 EMA 방향이 반대예요.');
+ if(r.candidate_conflicts.length)notes.push('현재 기술적 후보와 반대인 근거: '+r.candidate_conflicts.map(t=>name[t]).join(', ')+'.');
+ const warning=r.ema_alignment==='OPPOSED'||r.price_vs_1h_ema==='OPPOSED'||r.candidate_conflicts.length;
+ const times=ts.map(t=>name[t]+' '+waveTime542(r.frames[t].reference_close_ms,t)+' 마감').join(' · ');
+ return header+'<p>'+direction+'</p><p>직전 4시간 실제 가격 <b>'+label[p.direction]+' ('+pct+')</b></p><p style="'+(warning?'color:#ffd28a':'')+'">'+notes.join(' ')+'</p><small>'+times+' (한국시간). EMA20/50은 정확히 260개 확정봉 기준이며, 최근 가격 방향은 과거 움직임이에요. 점수·진입 조건·승률 추정에 반영하지 않아요.</small></div>';
+}
+
 function waveValidityFrame553(x,tf){
  const r=x.wave_validity_553||{},f=r.frames?.[tf],s=x.structure_427?.[tf],hour=3600000,step={'4H':4*hour,'1D':24*hour}[tf],off=tf==='1D'?16*hour:0;
  if(!step||x.mode!=='swing'||r.version!=='5.53'||r.status!=='AVAILABLE'||r.symbol!==x.symbol||r.source_exchange!=='bitget'||r.mode!=='swing'||r.as_of_ms!==x.analysis_as_of_ms||!Number.isSafeInteger(r.as_of_ms)||r.used_in_score!==false||r.entry_gate_changed!==false||r.order_authorized!==false||r.performance_validated!==false||!f||f.status!=='AVAILABLE'||f.timeframe!==tf||f.reason!==null||s?.status!=='OK'||s.timeframe!==tf)return null;
@@ -1117,7 +1158,7 @@ function render(x){
   const trendSummary=frames.map(tf=>tf+' '+({UP:'상승',DOWN:'하락',NEUTRAL:'중립'}[x.timeframe_trends?.[tf]]||'미확인')).join(' · ');
   const scoreSummary='롱 '+fmt(x.long_score,0)+'점 / 숏 '+fmt(x.short_score,0)+'점';
   return `<article class="card"><div class="head"><span class="coin">${esc(x.symbol)} · ${x.mode==='swing'?'스윙':'단타'}</span><span class="badge ${ready?side:'WAIT'}">${side==='LONG'?'롱':side==='SHORT'?'숏':'방향 미확인'} 후보 ${Number.isFinite(opportunity525(x)?.score??combined524(x)?.score)?fmt(opportunity525(x)?.score??combined524(x)?.score,0)+'점':'미확인'}</span></div>
-  ${summaryAudit521(x)}
+  ${summaryAudit521(x)}${swingContext555(x)}
   <div class="metric">
   <p class="sub"><b>시간봉 추세:</b> ${esc(trendSummary)}</p><p class="sub"><b>기술적 근거:</b> ${esc(scoreSummary)} · RSI ${fmt(x.rsi,2)} · 거래량 비율 ${fmt(x.volume_ratio,2)}배</p><p class="sub muted">점수는 승률이 아니며 RSI·거래량만으로 반전이 확정되지 않습니다.</p>
   ${directOi(x)}<p class="sub flow">${esc(flowStatus(x))}</p>
