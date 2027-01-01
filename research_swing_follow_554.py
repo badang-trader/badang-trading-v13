@@ -80,8 +80,17 @@ def collect(d,fetcher,clock=frozen.now):
     frozen.validate(d);cut=clock();due=d['records'][0]['due_ms']
     # This artifact is only the first checkpoint; no later requests.
     if not due['4']<=cut<due['12']:raise ValueError('OUTSIDE_FIRST_CHECKPOINT')
-    f=frozen.follow(d,fetcher,clock)
-    if not due['4']<=f['cutoff_ms']<due['12']:raise ValueError('FOLLOW_CUTOFF_MOVED')
+    # Anchor the due set once, even if validation or requests straddle
+    # the next maturity. All observed timestamps still use the real clock.
+    first=True
+    def anchored_clock():
+        nonlocal first
+        if first:
+            first=False
+            return cut
+        return clock()
+    f=frozen.follow(d,fetcher,anchored_clock)
+    if f['cutoff_ms']!=cut:raise ValueError('FOLLOW_CUTOFF_MOVED')
     half={};errors={}
     with cf.ThreadPoolExecutor(max_workers=3) as ex:
         fs={ex.submit(half_hour,r,fetcher,clock):r['symbol'] for r in d['records']}

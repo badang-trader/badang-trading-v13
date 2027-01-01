@@ -6,6 +6,7 @@ on:
       - research_swing_follow_554.py
       - test_swing_follow_554.py
       - .github/workflows/badang-swing-follow-554.yml
+      - research_data/swing_follow_554_4h.json.gz
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,7 +30,15 @@ jobs:
       - name: Follow only closed four-hour window and verify against 30m
         run: |
           mkdir -p evidence554
-          python research_swing_follow_554.py --frozen research_data/swing_prospective_551_20270101T1000Z.json.gz --out evidence554/swing_follow_554_4h.json.gz
+          frozen=research_data/swing_prospective_551_20270101T1000Z.json.gz
+          archived=research_data/swing_follow_554_4h.json.gz
+          if [ -f "$archived" ]; then
+            # A completed observation is immutable. Replays are offline only.
+            python research_swing_follow_554.py --frozen "$frozen" --verify "$archived"
+            cp "$archived" evidence554/swing_follow_554_4h.json.gz
+          else
+            python research_swing_follow_554.py --frozen "$frozen" --out evidence554/swing_follow_554_4h.json.gz
+          fi
           sha256sum evidence554/swing_follow_554_4h.json.gz
       - uses: actions/upload-artifact@v4
         if: always()
