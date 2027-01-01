@@ -11,3 +11,7 @@ Follow from the exact committed freeze, before no deadline and without rewriting
 python research_swing_prospective_551.py --follow research_data/<frozen-file>.json.gz --out <new-follow-file>.json.gz
 ```
 Only due horizons are fetched. The follow artifact contains exact post-window OHLCV and separately counts missing/pending, no profit claims. Collect new nonoverlapping day/time cohorts and compare long/short market regimes before considering any score updates.
+
+## Exchange boundary repair
+
+First real run 53124723813 failed closed: 0/10 records; all 30 data prefixes lacked an exact closed candle with `endTime=boundary-1ms`. Retain the failed artifact separately. Use aligned exact boundary as the requested end (same as prior verified 5.50 capture). If the exchange returns the boundary candle inclusively, exclude that row from the verified closed prefix, reject any later row, and recalculate exact timestamp coverage. Pagination advances to the prior page's actual oldest aligned boundary; overlap equality is checked. Forward reads use the aligned outcome end and similarly discard the boundary row, after verifying due time. No protocol, feature grouping, or outcome threshold was modified; no future outcomes were retrieved. Regression test models both inclusive and exclusive boundary response, with stable overlapping values.

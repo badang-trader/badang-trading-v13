@@ -9,12 +9,12 @@ ASOF=1798797600000 # 2027-01-01 10:00 UTC
 def fetch(path,params):
     tf=params['granularity'];step=m.FRAME_MS[tf]
     off=16*m.HOUR if tf=='1D' else 0
-    end=(int(params['endTime'])-off)//step*step+off
+    end=(int(params['endTime'])-off)//step*step+off-step # Bitget floors then excludes the boundary
     bars=[]
     for i in range(200):
         t=end-i*step
         x=100+((t//step)%30)*.1
-        bars.append([t,x,x+1,x-1,x+.1,10+i%8])
+        bars.append([t,x,x+1,x-1,x+.1,10+(t//step)%8])
     return bars,m.digest(bars)
 
 class ProspectiveSwing(unittest.TestCase):
@@ -29,6 +29,15 @@ class ProspectiveSwing(unittest.TestCase):
             f=Path(p)/'f.json.gz';m.write_gz(f,self.d)
             self.assertEqual(m.validate(m.read_gz(f))['freeze_sha256'],self.d['freeze_sha256'])
             with self.assertRaises(FileExistsError):m.write_gz(f,self.d)
+    def test_inclusive_boundary_discard_and_exact_pagination(self):
+        def inclusive(path,params):
+            p=dict(params);tf=p['granularity'];step=m.FRAME_MS[tf]
+            p['endTime']=int(p['endTime'])+step
+            return fetch(path,p)
+        s=m.collect_prefix('BTCUSDT','4H',ASOF,inclusive)
+        self.assertEqual(len(s['bars']),m.HISTORY)
+        self.assertEqual(s['bars'][-1][0]+4*m.HOUR,m.boundary('4H',ASOF))
+        self.assertTrue(all(b[0]<m.boundary('4H',ASOF) for b in s['bars']))
     def test_closed_prefix_and_daily(self):
         for r in self.d['records']:
             for tf,v in r['frames'].items():

@@ -45,13 +45,14 @@ def close_trend(value,prior,mid):
     return 'UP' if value>mid and value>prior else 'DOWN' if value<mid and value<prior else 'MIXED'
 
 def collect_prefix(symbol,tf,asof,fetcher):
-    step=FRAME_MS[tf];slot=boundary(tf,asof);cursor=slot-1
+    step=FRAME_MS[tf];slot=boundary(tf,asof);cursor=slot
     needed=slot-HISTORY*step;index={};hashes=[]
     for _ in range(4):
         page,h=fetcher('/api/v2/mix/market/history-candles',dict(symbol=symbol,productType='USDT-FUTURES',granularity=tf,limit=200,endTime=cursor))
         part=_parse_page(page,tf,cursor)
         if not part:raise ValueError('EMPTY_HISTORY')
         for t,b in part.items():
+            if t==slot:continue  # inclusive boundary may contain a forming bar; never retain it
             if t+step>slot:raise ValueError('UNCONFIRMED_HISTORY_ROW')
             if t in index and index[t]!=b:raise ValueError('CONFLICTING_DUPLICATE')
             index[t]=b
@@ -59,7 +60,7 @@ def collect_prefix(symbol,tf,asof,fetcher):
         old=min(part)
         if old<=needed:break
         if old>=cursor:raise ValueError('PAGINATION_NOT_ADVANCING')
-        cursor=old-1
+        cursor=old
     bars=prefix(index,tf,asof)
     return {'bars':bars,'page_hashes':hashes,'bars_sha256':digest(bars)}
 
@@ -191,8 +192,8 @@ def follow_one(r,cut,fetcher,clock):
     if ready:
         end=r['due_ms'][str(max(ready))]
         try:
-            page,sha=fetcher('/api/v2/mix/market/history-candles',dict(symbol=r['symbol'],productType='USDT-FUTURES',granularity='1H',limit=200,endTime=end-1))
-            idx=_parse_page(page,'1H',end-1);observed=clock()
+            page,sha=fetcher('/api/v2/mix/market/history-candles',dict(symbol=r['symbol'],productType='USDT-FUTURES',granularity='1H',limit=200,endTime=end))
+            idx={t:b for t,b in _parse_page(page,'1H',end).items() if t<end};observed=clock()
             for h in ready:
                 due=r['due_ms'][str(h)]
                 try:out[str(h)]={**evaluate(r,[idx[t] for t in range(r['future_start_open_ms'],due,HOUR)],h,observed),'page_sha256':sha}
@@ -246,7 +247,9 @@ def main():
         print(json.dumps({k:d[k] for k in ('freeze_sha256','completed','failed','pending','summary')},allow_nan=False))
         if d['failed']:raise SystemExit('FOLLOW_DATA_FAILURE')
     else:
-        d=freeze(fetch);write_gz(a.out,d);validate(read_gz(a.out))
+        d=freeze(fetch);write_gz(a.out,d)
+        print(json.dumps({'source_errors':d['source_errors'],'missing':d['missing']},allow_nan=False),flush=True)
+        validate(read_gz(a.out))
         print(json.dumps({'freeze_sha256':d['freeze_sha256'],'asof_ms':d['asof_ms'],'finished_ms':d['finished_ms'],
                           'future_start_open_ms':d['future_start_open_ms'],'due_ms':d['records'][0]['due_ms'],
                           'records':len(d['records']),'sources':sum(len(v) for v in d['sources'].values()),
