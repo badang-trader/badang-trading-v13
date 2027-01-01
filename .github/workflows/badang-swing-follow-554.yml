@@ -1,0 +1,39 @@
+name: BADANG 5.54 first prospective swing follow
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - research_swing_follow_554.py
+      - test_swing_follow_554.py
+      - .github/workflows/badang-swing-follow-554.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  follow:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_swing_follow_554 test_swing_prospective_551 test_swing_pullback_552 test_swing_alignment_550
+      - name: Follow only closed four-hour window and verify against 30m
+        run: |
+          mkdir -p evidence554
+          python research_swing_follow_554.py --frozen research_data/swing_prospective_551_20270101T1000Z.json.gz --out evidence554/swing_follow_554_4h.json.gz
+          sha256sum evidence554/swing_follow_554_4h.json.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-554-four-hour-observation
+          path: evidence554/
+          if-no-files-found: error
