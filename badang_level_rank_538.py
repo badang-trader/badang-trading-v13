@@ -5,6 +5,7 @@ Separate same-frame reaction counts; never sum overlapping timeframe events.
 from badang_decision_427 import FRAME_MS,closed_bars,confirmed_turns
 from badang_level_strength_533 import FRAMES,_reactions,ORDER
 from badang_price_story_528 import obj,positive
+from badang_level_integrity_560 import exact_frame, latest_close
 
 LOOKBACK=160
 GROUPS=('paths','nearby_paths')
@@ -21,7 +22,9 @@ def _zone(side,z,ordinal,ref,series,turns,complete):
     last_break=max((broken for hits,broken in observations.values() if broken is not None),default=None)
     evidence={}
     for tf,(hits,broken) in observations.items():
-        hits=[t for t in hits if last_break is None or t>last_break]
+        # When the break happened inside a coarser reaction candle, the
+        # intrabar order is unknowable. Only wholly subsequent candles count.
+        hits=[t for t in hits if last_break is None or t-FRAME_MS[tf]>=last_break]
         evidence[tf]={'pivot_count':len(pivots[tf]),'reactions':len(hits),
                       'last_reaction_ms':hits[-1] if hits else None,
                       'last_break_ms':broken,'closed_bars':len(series[tf])}
@@ -59,16 +62,20 @@ def level_rank(item,frame_data,mode,asof):
          'groups':{},'reason':'UNVERIFIED_REFERENCE'}
     if mode not in FRAMES or type(asof) is not int or item.get('exchange')!='bitget' or item.get('analysis_as_of_ms')!=asof or r.get('status')!='AVAILABLE' or r.get('score_is_probability') is not False:return out
     frames=FRAMES[mode];base=frames[0];end=r.get('reference_close_ms');ref=r.get('reference_price')
-    if r.get('history_timeframe')!=base or not positive(ref) or type(end) is not int or not 0<=asof-end<=FRAME_MS[base]+300000:return out
-    series={};turns={}
+    if r.get('history_timeframe')!=base or not positive(ref) or type(end) is not int or end!=latest_close(base,asof):return out
+    series={};turns={};frame_issues={}
     for tf in frames:
-        rec=obj(frame_data.get(tf))
-        if rec.get('exchange')!='bitget':continue
-        bars,_=closed_bars(rec.get('candles'),tf,asof)
-        if not bars:continue
+        bars,reason=exact_frame(frame_data.get(tf),tf,asof)
+        if not bars:
+            frame_issues[tf]=reason;continue
         step=FRAME_MS[tf];bars=[b for b in bars if b[0]+step<=end][-LOOKBACK:]
-        if len(bars)<64 or not 0<=end-bars[-1][0]-step<=step+120000:continue
+        if len(bars)<64 or bars[-1][0]+step!=latest_close(tf,end):
+            frame_issues[tf]='REFERENCE_FRAME_UNVERIFIED';continue
         series[tf]=bars;turns[tf]=confirmed_turns(bars,window=3)
+    out['frame_issues_560']=frame_issues
+    # A price ladder that declares a now-excluded source frame is not safe to rank.
+    if isinstance(r.get('valid_frames'),list) and any(tf not in series for tf in r['valid_frames']):
+        return dict(out,reason='PRICE_LADDER_SOURCE_UNVERIFIED')
     if base not in series or series[base][-1][0]+FRAME_MS[base]!=end or series[base][-1][4]!=ref:return dict(out,reason='REFERENCE_CANDLE_MISMATCH')
     complete=len(series)==len(frames)
     groups={}
@@ -93,4 +100,5 @@ def level_rank(item,frame_data,mode,asof):
     if not any(v['zones'] for g in groups.values() for v in g.values()):return dict(out,reason='NO_EXISTING_ZONES')
     return dict(out,status='AVAILABLE',reason=None,reference_frame=base,reference_price=ref,
                 reference_close_ms=end,verified_frames=list(series),required_frames=list(frames),
-                complete_coverage=complete,groups=groups)
+                complete_coverage=complete,groups=groups,
+                verified_close_ms_560={tf:bars[-1][0]+FRAME_MS[tf] for tf,bars in series.items()})

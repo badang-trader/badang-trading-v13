@@ -1,26 +1,25 @@
 """Conditional reversal zones, not probabilities or order signals."""
 from badang_analysis_v13 import ema, rsi
 from badang_decision_427 import FRAME_MS, closed_bars, confirmed_turns, _f
+from badang_level_integrity_560 import exact_frame
 
 CONFIRMATION_VERSION = '514-confirmation-2'
 
 def reversal_path(item, frame_data, mode, now_ms):
     price = _f(item.get('analysis_reference_price'))
     frames = ('5m','15m','30m','1H') if mode == 'scalp' else ('1H','4H','1D')
-    valid = {}
+    valid = {}; frame_issues = {}
     for tf in frames:
-        rec = frame_data.get(tf) or {}
-        if str(rec.get('exchange','')).lower() != 'bitget':
-            continue
-        bars, _ = closed_bars(rec.get('candles'), tf, now_ms)
-        if bars:
-            valid[tf] = bars
+        bars, reason = exact_frame(frame_data.get(tf),tf,now_ms)
+        if bars: valid[tf] = bars
+        else: frame_issues[tf] = reason
     out = {'status':'UNAVAILABLE','reference_price':price,'probability_status':'NOT_BACKTEST_VALIDATED',
            'probability':None,'valid_frames':list(valid),'required_frames':list(frames),'paths':[],
-           'history':[], 'score_is_probability':False}
-    if not valid:
-        return out
-    base = next(iter(valid))
+           'history':[], 'score_is_probability':False, 'frame_issues_560':frame_issues}
+    # Do not substitute a higher-timeframe price as the primary reference.
+    base = frames[0]
+    if base not in valid:
+        return dict(out,reason='PRIMARY_CONFIRMED_CANDLE_UNVERIFIED')
     bars = valid[base]
     if len(bars) < 15:
         out['reason'] = 'INSUFFICIENT_ATR_HISTORY'
