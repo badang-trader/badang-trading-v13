@@ -1,0 +1,2490 @@
+{
+  "version": "5.49",
+  "scope": "posthoc descriptive path review of already completed 5.45 directions; no scores or trading performance",
+  "freeze_sha256": "75dde4c604be533124f13c7303625d07931953c8e77f655a8f402cf699ec4ec4",
+  "analysis": {
+    "groups": {
+      "scalp/EMA_20_50": {
+        "n": 9,
+        "direction_match": 9,
+        "flat": 0,
+        "median_signed_pct": 0.5201560468140443,
+        "median_adverse_pct": 0.46753940689286666,
+        "median_favorable_pct": 0.8163265306122449,
+        "positive_after_assumed_cost": {
+          "0.0": 9,
+          "0.22": 9,
+          "0.44": 6
+        },
+        "adverse_touched": {
+          "0.5": 4,
+          "1.0": 0
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 4,
+          "1.0": 0
+        },
+        "abstain": 1,
+        "distinct_time_windows": 1
+      },
+      "scalp/LATEST_PIVOT_DIVERGENCE_DOWN": {
+        "n": 0,
+        "abstain": 10,
+        "distinct_time_windows": 0
+      },
+      "scalp/LATEST_PIVOT_DIVERGENCE_UP": {
+        "n": 5,
+        "direction_match": 0,
+        "flat": 0,
+        "median_signed_pct": -0.5201560468140443,
+        "median_adverse_pct": 0.6285218899003034,
+        "median_favorable_pct": 0.46753940689286666,
+        "positive_after_assumed_cost": {
+          "0.0": 0,
+          "0.22": 0,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 4,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 5,
+        "distinct_time_windows": 1
+      },
+      "scalp/MACD_HISTOGRAM": {
+        "n": 3,
+        "direction_match": 0,
+        "flat": 0,
+        "median_signed_pct": -0.5201560468140443,
+        "median_adverse_pct": 0.6285218899003034,
+        "median_favorable_pct": 0.5851755526657998,
+        "positive_after_assumed_cost": {
+          "0.0": 0,
+          "0.22": 0,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 3,
+          "1.0": 0
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 7,
+        "distinct_time_windows": 1
+      },
+      "scalp/PRICE_4_BARS": {
+        "n": 10,
+        "direction_match": 6,
+        "flat": 0,
+        "median_signed_pct": 0.44505716063961487,
+        "median_adverse_pct": 0.5378257867711778,
+        "median_favorable_pct": 0.7377994790405139,
+        "positive_after_assumed_cost": {
+          "0.0": 6,
+          "0.22": 6,
+          "0.44": 5
+        },
+        "adverse_touched": {
+          "0.5": 7,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 3,
+          "1.0": 0
+        },
+        "abstain": 0,
+        "distinct_time_windows": 1
+      },
+      "scalp/PRICE_VS_EMA_200": {
+        "n": 10,
+        "direction_match": 10,
+        "flat": 0,
+        "median_signed_pct": 0.6037429177138565,
+        "median_adverse_pct": 0.48581547495853994,
+        "median_favorable_pct": 0.8533749680137365,
+        "positive_after_assumed_cost": {
+          "0.0": 10,
+          "0.22": 10,
+          "0.44": 7
+        },
+        "adverse_touched": {
+          "0.5": 5,
+          "1.0": 0
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 5,
+          "1.0": 0
+        },
+        "abstain": 0,
+        "distinct_time_windows": 1
+      },
+      "scalp/RSI_14": {
+        "n": 1,
+        "direction_match": 1,
+        "flat": 0,
+        "median_signed_pct": 0.8619965385714046,
+        "median_adverse_pct": 0.5040915430242132,
+        "median_favorable_pct": 1.1308453615176517,
+        "positive_after_assumed_cost": {
+          "0.0": 1,
+          "0.22": 1,
+          "0.44": 1
+        },
+        "adverse_touched": {
+          "0.5": 1,
+          "1.0": 0
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 1,
+          "1.0": 0
+        },
+        "abstain": 9,
+        "distinct_time_windows": 1
+      },
+      "swing/EMA_20_50": {
+        "n": 9,
+        "direction_match": 2,
+        "flat": 0,
+        "median_signed_pct": -0.36183328866255693,
+        "median_adverse_pct": 0.5095476706392199,
+        "median_favorable_pct": 0.70761105092091,
+        "positive_after_assumed_cost": {
+          "0.0": 2,
+          "0.22": 1,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 5,
+          "1.0": 0
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 1,
+        "distinct_time_windows": 1
+      },
+      "swing/LATEST_PIVOT_DIVERGENCE_DOWN": {
+        "n": 0,
+        "abstain": 10,
+        "distinct_time_windows": 0
+      },
+      "swing/LATEST_PIVOT_DIVERGENCE_UP": {
+        "n": 0,
+        "abstain": 10,
+        "distinct_time_windows": 0
+      },
+      "swing/MACD_HISTOGRAM": {
+        "n": 9,
+        "direction_match": 2,
+        "flat": 0,
+        "median_signed_pct": -0.4207518738135776,
+        "median_adverse_pct": 0.5226480836236934,
+        "median_favorable_pct": 0.8146270818247646,
+        "positive_after_assumed_cost": {
+          "0.0": 2,
+          "0.22": 1,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 6,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 1,
+        "distinct_time_windows": 1
+      },
+      "swing/PRICE_4_BARS": {
+        "n": 10,
+        "direction_match": 2,
+        "flat": 0,
+        "median_signed_pct": -0.39129258123806726,
+        "median_adverse_pct": 0.5160978771314566,
+        "median_favorable_pct": 0.7611190663728373,
+        "positive_after_assumed_cost": {
+          "0.0": 2,
+          "0.22": 1,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 6,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 0,
+        "distinct_time_windows": 1
+      },
+      "swing/PRICE_VS_EMA_200": {
+        "n": 10,
+        "direction_match": 2,
+        "flat": 0,
+        "median_signed_pct": -0.39129258123806726,
+        "median_adverse_pct": 0.5160978771314566,
+        "median_favorable_pct": 0.7611190663728373,
+        "positive_after_assumed_cost": {
+          "0.0": 2,
+          "0.22": 1,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 6,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 0,
+        "distinct_time_windows": 1
+      },
+      "swing/RSI_14": {
+        "n": 9,
+        "direction_match": 2,
+        "flat": 0,
+        "median_signed_pct": -0.4207518738135776,
+        "median_adverse_pct": 0.5095476706392199,
+        "median_favorable_pct": 0.8146270818247646,
+        "positive_after_assumed_cost": {
+          "0.0": 2,
+          "0.22": 1,
+          "0.44": 0
+        },
+        "adverse_touched": {
+          "0.5": 5,
+          "1.0": 1
+        },
+        "correct_but_adverse_touched": {
+          "0.5": 0,
+          "1.0": 0
+        },
+        "abstain": 1,
+        "distinct_time_windows": 1
+      }
+    },
+    "details": [
+      {
+        "symbol": "ADAUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "UP",
+        "record_sha256": "1af39d9a138c7f2bae21366a5afb6175a33f47cf5a421992a95400bdb61abf1d",
+        "gross_signed_pct": -0.32653061224489793,
+        "adverse_excursion_pct": 0.8163265306122449,
+        "favorable_excursion_pct": 0.8979591836734694,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.32653061224489793,
+          "0.22": -0.546530612244898,
+          "0.44": -0.7665306122448979
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "1af39d9a138c7f2bae21366a5afb6175a33f47cf5a421992a95400bdb61abf1d",
+        "gross_signed_pct": 0.32653061224489793,
+        "adverse_excursion_pct": 0.8979591836734694,
+        "favorable_excursion_pct": 0.8163265306122449,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.32653061224489793,
+          "0.22": 0.10653061224489796,
+          "0.44": -0.11346938775510204
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "1af39d9a138c7f2bae21366a5afb6175a33f47cf5a421992a95400bdb61abf1d",
+        "gross_signed_pct": 0.32653061224489793,
+        "adverse_excursion_pct": 0.8979591836734694,
+        "favorable_excursion_pct": 0.8163265306122449,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.32653061224489793,
+          "0.22": 0.10653061224489796,
+          "0.44": -0.11346938775510204
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "875dec50ced579342699c2b21ec6613e8f1e2a7c0e1077b41473c890a1f63c8a",
+        "gross_signed_pct": -0.5733005733005733,
+        "adverse_excursion_pct": 0.6552006552006552,
+        "favorable_excursion_pct": 0.9828009828009828,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5733005733005733,
+          "0.22": -0.7933005733005734,
+          "0.44": -1.0133005733005733
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "875dec50ced579342699c2b21ec6613e8f1e2a7c0e1077b41473c890a1f63c8a",
+        "gross_signed_pct": -0.5733005733005733,
+        "adverse_excursion_pct": 0.6552006552006552,
+        "favorable_excursion_pct": 0.9828009828009828,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5733005733005733,
+          "0.22": -0.7933005733005734,
+          "0.44": -1.0133005733005733
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "875dec50ced579342699c2b21ec6613e8f1e2a7c0e1077b41473c890a1f63c8a",
+        "gross_signed_pct": -0.5733005733005733,
+        "adverse_excursion_pct": 0.6552006552006552,
+        "favorable_excursion_pct": 0.9828009828009828,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5733005733005733,
+          "0.22": -0.7933005733005734,
+          "0.44": -1.0133005733005733
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "875dec50ced579342699c2b21ec6613e8f1e2a7c0e1077b41473c890a1f63c8a",
+        "gross_signed_pct": -0.5733005733005733,
+        "adverse_excursion_pct": 0.6552006552006552,
+        "favorable_excursion_pct": 0.9828009828009828,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5733005733005733,
+          "0.22": -0.7933005733005734,
+          "0.44": -1.0133005733005733
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ADAUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "875dec50ced579342699c2b21ec6613e8f1e2a7c0e1077b41473c890a1f63c8a",
+        "gross_signed_pct": -0.5733005733005733,
+        "adverse_excursion_pct": 0.6552006552006552,
+        "favorable_excursion_pct": 0.9828009828009828,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5733005733005733,
+          "0.22": -0.7933005733005734,
+          "0.44": -1.0133005733005733
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "a7aa2a48a0951565e6217305e4618c7ed43a6f4db55755d10cf022a2f315a491",
+        "gross_signed_pct": 0.5052327679538073,
+        "adverse_excursion_pct": 0.5413208228076507,
+        "favorable_excursion_pct": 0.5413208228076507,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.5052327679538073,
+          "0.22": 0.2852327679538073,
+          "0.44": 0.0652327679538073
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "a7aa2a48a0951565e6217305e4618c7ed43a6f4db55755d10cf022a2f315a491",
+        "gross_signed_pct": 0.5052327679538073,
+        "adverse_excursion_pct": 0.5413208228076507,
+        "favorable_excursion_pct": 0.5413208228076507,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.5052327679538073,
+          "0.22": 0.2852327679538073,
+          "0.44": 0.0652327679538073
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "a7aa2a48a0951565e6217305e4618c7ed43a6f4db55755d10cf022a2f315a491",
+        "gross_signed_pct": 0.5052327679538073,
+        "adverse_excursion_pct": 0.5413208228076507,
+        "favorable_excursion_pct": 0.5413208228076507,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.5052327679538073,
+          "0.22": 0.2852327679538073,
+          "0.44": 0.0652327679538073
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "a31f35265d6ce885d8bf4d8bec3245e4bd6f59d7ade03d23af5f5f00aefc16c8",
+        "gross_signed_pct": 0.05430847212165098,
+        "adverse_excursion_pct": 0.10861694424330195,
+        "favorable_excursion_pct": 0.8146270818247646,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.05430847212165098,
+          "0.22": -0.165691527878349,
+          "0.44": -0.38569152787834904
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "a31f35265d6ce885d8bf4d8bec3245e4bd6f59d7ade03d23af5f5f00aefc16c8",
+        "gross_signed_pct": 0.05430847212165098,
+        "adverse_excursion_pct": 0.10861694424330195,
+        "favorable_excursion_pct": 0.8146270818247646,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.05430847212165098,
+          "0.22": -0.165691527878349,
+          "0.44": -0.38569152787834904
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "a31f35265d6ce885d8bf4d8bec3245e4bd6f59d7ade03d23af5f5f00aefc16c8",
+        "gross_signed_pct": 0.05430847212165098,
+        "adverse_excursion_pct": 0.10861694424330195,
+        "favorable_excursion_pct": 0.8146270818247646,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.05430847212165098,
+          "0.22": -0.165691527878349,
+          "0.44": -0.38569152787834904
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "a31f35265d6ce885d8bf4d8bec3245e4bd6f59d7ade03d23af5f5f00aefc16c8",
+        "gross_signed_pct": 0.05430847212165098,
+        "adverse_excursion_pct": 0.10861694424330195,
+        "favorable_excursion_pct": 0.8146270818247646,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.05430847212165098,
+          "0.22": -0.165691527878349,
+          "0.44": -0.38569152787834904
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "a31f35265d6ce885d8bf4d8bec3245e4bd6f59d7ade03d23af5f5f00aefc16c8",
+        "gross_signed_pct": 0.05430847212165098,
+        "adverse_excursion_pct": 0.10861694424330195,
+        "favorable_excursion_pct": 0.8146270818247646,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.05430847212165098,
+          "0.22": -0.165691527878349,
+          "0.44": -0.38569152787834904
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "d6fbfc57dec34d324b5ea98fe58621662681483a9f014ea2bd02563d50d52205",
+        "gross_signed_pct": 0.38488155332542234,
+        "adverse_excursion_pct": 0.4407849754877002,
+        "favorable_excursion_pct": 0.47943938635083655,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.38488155332542234,
+          "0.22": 0.16488155332542234,
+          "0.44": -0.05511844667457766
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "d6fbfc57dec34d324b5ea98fe58621662681483a9f014ea2bd02563d50d52205",
+        "gross_signed_pct": 0.38488155332542234,
+        "adverse_excursion_pct": 0.4407849754877002,
+        "favorable_excursion_pct": 0.47943938635083655,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.38488155332542234,
+          "0.22": 0.16488155332542234,
+          "0.44": -0.05511844667457766
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "d6fbfc57dec34d324b5ea98fe58621662681483a9f014ea2bd02563d50d52205",
+        "gross_signed_pct": 0.38488155332542234,
+        "adverse_excursion_pct": 0.4407849754877002,
+        "favorable_excursion_pct": 0.47943938635083655,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.38488155332542234,
+          "0.22": 0.16488155332542234,
+          "0.44": -0.05511844667457766
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "scalp",
+        "key": "LATEST_PIVOT_DIVERGENCE_UP",
+        "side": "UP",
+        "record_sha256": "d6fbfc57dec34d324b5ea98fe58621662681483a9f014ea2bd02563d50d52205",
+        "gross_signed_pct": -0.38488155332542234,
+        "adverse_excursion_pct": 0.47943938635083655,
+        "favorable_excursion_pct": 0.4407849754877002,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.38488155332542234,
+          "0.22": -0.6048815533254224,
+          "0.44": -0.8248815533254223
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "e44d6882de594f0e9915f876292edcb08f6d5a828fe1985cde8a6c160aabd314",
+        "gross_signed_pct": -0.15488190254930614,
+        "adverse_excursion_pct": 0.22128960001332318,
+        "favorable_excursion_pct": 0.6740693554498028,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.15488190254930614,
+          "0.22": -0.37488190254930615,
+          "0.44": -0.5948819025493062
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "e44d6882de594f0e9915f876292edcb08f6d5a828fe1985cde8a6c160aabd314",
+        "gross_signed_pct": -0.15488190254930614,
+        "adverse_excursion_pct": 0.22128960001332318,
+        "favorable_excursion_pct": 0.6740693554498028,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.15488190254930614,
+          "0.22": -0.37488190254930615,
+          "0.44": -0.5948819025493062
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "e44d6882de594f0e9915f876292edcb08f6d5a828fe1985cde8a6c160aabd314",
+        "gross_signed_pct": -0.15488190254930614,
+        "adverse_excursion_pct": 0.22128960001332318,
+        "favorable_excursion_pct": 0.6740693554498028,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.15488190254930614,
+          "0.22": -0.37488190254930615,
+          "0.44": -0.5948819025493062
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "BTCUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "e44d6882de594f0e9915f876292edcb08f6d5a828fe1985cde8a6c160aabd314",
+        "gross_signed_pct": -0.15488190254930614,
+        "adverse_excursion_pct": 0.22128960001332318,
+        "favorable_excursion_pct": 0.6740693554498028,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.15488190254930614,
+          "0.22": -0.37488190254930615,
+          "0.44": -0.5948819025493062
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "UP",
+        "record_sha256": "f2d19e060f05ce61ca2cd4cce1525dd5b451ddca6a62819a1b9c962299af5863",
+        "gross_signed_pct": -0.5201560468140443,
+        "adverse_excursion_pct": 0.6285218899003034,
+        "favorable_excursion_pct": 0.5851755526657998,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5201560468140443,
+          "0.22": -0.7401560468140442,
+          "0.44": -0.9601560468140442
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "f2d19e060f05ce61ca2cd4cce1525dd5b451ddca6a62819a1b9c962299af5863",
+        "gross_signed_pct": 0.5201560468140443,
+        "adverse_excursion_pct": 0.5851755526657998,
+        "favorable_excursion_pct": 0.6285218899003034,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.5201560468140443,
+          "0.22": 0.30015604681404423,
+          "0.44": 0.08015604681404422
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "key": "MACD_HISTOGRAM",
+        "side": "UP",
+        "record_sha256": "f2d19e060f05ce61ca2cd4cce1525dd5b451ddca6a62819a1b9c962299af5863",
+        "gross_signed_pct": -0.5201560468140443,
+        "adverse_excursion_pct": 0.6285218899003034,
+        "favorable_excursion_pct": 0.5851755526657998,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5201560468140443,
+          "0.22": -0.7401560468140442,
+          "0.44": -0.9601560468140442
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "f2d19e060f05ce61ca2cd4cce1525dd5b451ddca6a62819a1b9c962299af5863",
+        "gross_signed_pct": 0.5201560468140443,
+        "adverse_excursion_pct": 0.5851755526657998,
+        "favorable_excursion_pct": 0.6285218899003034,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.5201560468140443,
+          "0.22": 0.30015604681404423,
+          "0.44": 0.08015604681404422
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "scalp",
+        "key": "LATEST_PIVOT_DIVERGENCE_UP",
+        "side": "UP",
+        "record_sha256": "f2d19e060f05ce61ca2cd4cce1525dd5b451ddca6a62819a1b9c962299af5863",
+        "gross_signed_pct": -0.5201560468140443,
+        "adverse_excursion_pct": 0.6285218899003034,
+        "favorable_excursion_pct": 0.5851755526657998,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.5201560468140443,
+          "0.22": -0.7401560468140442,
+          "0.44": -0.9601560468140442
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "382fd8caf75aea6123a02220de673e7136b03da66e2c20ac5bf21b4b4c5aac2d",
+        "gross_signed_pct": -0.6311207834602829,
+        "adverse_excursion_pct": 0.7399347116430903,
+        "favorable_excursion_pct": 0.6311207834602829,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6311207834602829,
+          "0.22": -0.851120783460283,
+          "0.44": -1.071120783460283
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "382fd8caf75aea6123a02220de673e7136b03da66e2c20ac5bf21b4b4c5aac2d",
+        "gross_signed_pct": -0.6311207834602829,
+        "adverse_excursion_pct": 0.7399347116430903,
+        "favorable_excursion_pct": 0.6311207834602829,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6311207834602829,
+          "0.22": -0.851120783460283,
+          "0.44": -1.071120783460283
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "382fd8caf75aea6123a02220de673e7136b03da66e2c20ac5bf21b4b4c5aac2d",
+        "gross_signed_pct": -0.6311207834602829,
+        "adverse_excursion_pct": 0.7399347116430903,
+        "favorable_excursion_pct": 0.6311207834602829,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6311207834602829,
+          "0.22": -0.851120783460283,
+          "0.44": -1.071120783460283
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "382fd8caf75aea6123a02220de673e7136b03da66e2c20ac5bf21b4b4c5aac2d",
+        "gross_signed_pct": -0.6311207834602829,
+        "adverse_excursion_pct": 0.7399347116430903,
+        "favorable_excursion_pct": 0.6311207834602829,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6311207834602829,
+          "0.22": -0.851120783460283,
+          "0.44": -1.071120783460283
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "382fd8caf75aea6123a02220de673e7136b03da66e2c20ac5bf21b4b4c5aac2d",
+        "gross_signed_pct": -0.6311207834602829,
+        "adverse_excursion_pct": 0.7399347116430903,
+        "favorable_excursion_pct": 0.6311207834602829,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6311207834602829,
+          "0.22": -0.851120783460283,
+          "0.44": -1.071120783460283
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "866af5099ea3b891103950ac90b4ad69276e6a9f9e9a91375f0f2a41fd0c7850",
+        "gross_signed_pct": 0.6873297886136688,
+        "adverse_excursion_pct": 0.4597328491765011,
+        "favorable_excursion_pct": 0.9408637012060692,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.6873297886136688,
+          "0.22": 0.4673297886136688,
+          "0.44": 0.24732978861366878
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "866af5099ea3b891103950ac90b4ad69276e6a9f9e9a91375f0f2a41fd0c7850",
+        "gross_signed_pct": 0.6873297886136688,
+        "adverse_excursion_pct": 0.4597328491765011,
+        "favorable_excursion_pct": 0.9408637012060692,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.6873297886136688,
+          "0.22": 0.4673297886136688,
+          "0.44": 0.24732978861366878
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "866af5099ea3b891103950ac90b4ad69276e6a9f9e9a91375f0f2a41fd0c7850",
+        "gross_signed_pct": 0.6873297886136688,
+        "adverse_excursion_pct": 0.4597328491765011,
+        "favorable_excursion_pct": 0.9408637012060692,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.6873297886136688,
+          "0.22": 0.4673297886136688,
+          "0.44": 0.24732978861366878
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "scalp",
+        "key": "LATEST_PIVOT_DIVERGENCE_UP",
+        "side": "UP",
+        "record_sha256": "866af5099ea3b891103950ac90b4ad69276e6a9f9e9a91375f0f2a41fd0c7850",
+        "gross_signed_pct": -0.6873297886136688,
+        "adverse_excursion_pct": 0.9408637012060692,
+        "favorable_excursion_pct": 0.4597328491765011,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.6873297886136688,
+          "0.22": -0.9073297886136688,
+          "0.44": -1.1273297886136688
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "6a73c93dce9a03021f63557cd4c971d4a11ceee1372b4cf19c39d3b4a2bb114c",
+        "gross_signed_pct": -0.4207518738135776,
+        "adverse_excursion_pct": 0.5512175711201133,
+        "favorable_excursion_pct": 0.6262353470713713,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.4207518738135776,
+          "0.22": -0.6407518738135776,
+          "0.44": -0.8607518738135775
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "6a73c93dce9a03021f63557cd4c971d4a11ceee1372b4cf19c39d3b4a2bb114c",
+        "gross_signed_pct": -0.4207518738135776,
+        "adverse_excursion_pct": 0.5512175711201133,
+        "favorable_excursion_pct": 0.6262353470713713,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.4207518738135776,
+          "0.22": -0.6407518738135776,
+          "0.44": -0.8607518738135775
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "6a73c93dce9a03021f63557cd4c971d4a11ceee1372b4cf19c39d3b4a2bb114c",
+        "gross_signed_pct": -0.4207518738135776,
+        "adverse_excursion_pct": 0.5512175711201133,
+        "favorable_excursion_pct": 0.6262353470713713,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.4207518738135776,
+          "0.22": -0.6407518738135776,
+          "0.44": -0.8607518738135775
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "6a73c93dce9a03021f63557cd4c971d4a11ceee1372b4cf19c39d3b4a2bb114c",
+        "gross_signed_pct": -0.4207518738135776,
+        "adverse_excursion_pct": 0.5512175711201133,
+        "favorable_excursion_pct": 0.6262353470713713,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.4207518738135776,
+          "0.22": -0.6407518738135776,
+          "0.44": -0.8607518738135775
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "ETHUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "6a73c93dce9a03021f63557cd4c971d4a11ceee1372b4cf19c39d3b4a2bb114c",
+        "gross_signed_pct": -0.4207518738135776,
+        "adverse_excursion_pct": 0.5512175711201133,
+        "favorable_excursion_pct": 0.6262353470713713,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.4207518738135776,
+          "0.22": -0.6407518738135776,
+          "0.44": -0.8607518738135775
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "277ef322821953c33f46b2855453023e6747626a80e1b31fee9e1a772945a89d",
+        "gross_signed_pct": 1.252164646330092,
+        "adverse_excursion_pct": 0.39962701478619955,
+        "favorable_excursion_pct": 1.2788064473158385,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 1.252164646330092,
+          "0.22": 1.032164646330092,
+          "0.44": 0.8121646463300919
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "277ef322821953c33f46b2855453023e6747626a80e1b31fee9e1a772945a89d",
+        "gross_signed_pct": 1.252164646330092,
+        "adverse_excursion_pct": 0.39962701478619955,
+        "favorable_excursion_pct": 1.2788064473158385,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 1.252164646330092,
+          "0.22": 1.032164646330092,
+          "0.44": 0.8121646463300919
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "277ef322821953c33f46b2855453023e6747626a80e1b31fee9e1a772945a89d",
+        "gross_signed_pct": 1.252164646330092,
+        "adverse_excursion_pct": 0.39962701478619955,
+        "favorable_excursion_pct": 1.2788064473158385,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 1.252164646330092,
+          "0.22": 1.032164646330092,
+          "0.44": 0.8121646463300919
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "8cf64cfa414c4882269869851867b44b5a38edda1ac89720120fa27d61ad7cda",
+        "gross_signed_pct": 0.34960333467796156,
+        "adverse_excursion_pct": 0.0,
+        "favorable_excursion_pct": 1.3446282102998521,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.34960333467796156,
+          "0.22": 0.12960333467796153,
+          "0.44": -0.09039666532203845
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "8cf64cfa414c4882269869851867b44b5a38edda1ac89720120fa27d61ad7cda",
+        "gross_signed_pct": 0.34960333467796156,
+        "adverse_excursion_pct": 0.0,
+        "favorable_excursion_pct": 1.3446282102998521,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.34960333467796156,
+          "0.22": 0.12960333467796153,
+          "0.44": -0.09039666532203845
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "8cf64cfa414c4882269869851867b44b5a38edda1ac89720120fa27d61ad7cda",
+        "gross_signed_pct": 0.34960333467796156,
+        "adverse_excursion_pct": 0.0,
+        "favorable_excursion_pct": 1.3446282102998521,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.34960333467796156,
+          "0.22": 0.12960333467796153,
+          "0.44": -0.09039666532203845
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "8cf64cfa414c4882269869851867b44b5a38edda1ac89720120fa27d61ad7cda",
+        "gross_signed_pct": 0.34960333467796156,
+        "adverse_excursion_pct": 0.0,
+        "favorable_excursion_pct": 1.3446282102998521,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.34960333467796156,
+          "0.22": 0.12960333467796153,
+          "0.44": -0.09039666532203845
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "LINKUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "8cf64cfa414c4882269869851867b44b5a38edda1ac89720120fa27d61ad7cda",
+        "gross_signed_pct": 0.34960333467796156,
+        "adverse_excursion_pct": 0.0,
+        "favorable_excursion_pct": 1.3446282102998521,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.34960333467796156,
+          "0.22": 0.12960333467796153,
+          "0.44": -0.09039666532203845
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "70b69cde42aa4a1ba97c80b2a8401de57f36cbf608de2d1690e06c2bd2c7180a",
+        "gross_signed_pct": 0.8619965385714046,
+        "adverse_excursion_pct": 0.5040915430242132,
+        "favorable_excursion_pct": 1.1308453615176517,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.8619965385714046,
+          "0.22": 0.6419965385714046,
+          "0.44": 0.42199653857140457
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "scalp",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "70b69cde42aa4a1ba97c80b2a8401de57f36cbf608de2d1690e06c2bd2c7180a",
+        "gross_signed_pct": 0.8619965385714046,
+        "adverse_excursion_pct": 0.5040915430242132,
+        "favorable_excursion_pct": 1.1308453615176517,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.8619965385714046,
+          "0.22": 0.6419965385714046,
+          "0.44": 0.42199653857140457
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "70b69cde42aa4a1ba97c80b2a8401de57f36cbf608de2d1690e06c2bd2c7180a",
+        "gross_signed_pct": 0.8619965385714046,
+        "adverse_excursion_pct": 0.5040915430242132,
+        "favorable_excursion_pct": 1.1308453615176517,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.8619965385714046,
+          "0.22": 0.6419965385714046,
+          "0.44": 0.42199653857140457
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "scalp",
+        "key": "LATEST_PIVOT_DIVERGENCE_UP",
+        "side": "UP",
+        "record_sha256": "70b69cde42aa4a1ba97c80b2a8401de57f36cbf608de2d1690e06c2bd2c7180a",
+        "gross_signed_pct": -0.8619965385714046,
+        "adverse_excursion_pct": 1.1308453615176517,
+        "favorable_excursion_pct": 0.5040915430242132,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.8619965385714046,
+          "0.22": -1.0819965385714045,
+          "0.44": -1.3019965385714045
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "90637f8867df576eab62b3def3ad00a6ca51be85b657864e6190321f61614a07",
+        "gross_signed_pct": -0.46553358613217766,
+        "adverse_excursion_pct": 0.5095476706392199,
+        "favorable_excursion_pct": 0.70761105092091,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.46553358613217766,
+          "0.22": -0.6855335861321776,
+          "0.44": -0.9055335861321777
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "90637f8867df576eab62b3def3ad00a6ca51be85b657864e6190321f61614a07",
+        "gross_signed_pct": -0.46553358613217766,
+        "adverse_excursion_pct": 0.5095476706392199,
+        "favorable_excursion_pct": 0.70761105092091,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.46553358613217766,
+          "0.22": -0.6855335861321776,
+          "0.44": -0.9055335861321777
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "90637f8867df576eab62b3def3ad00a6ca51be85b657864e6190321f61614a07",
+        "gross_signed_pct": -0.46553358613217766,
+        "adverse_excursion_pct": 0.5095476706392199,
+        "favorable_excursion_pct": 0.70761105092091,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.46553358613217766,
+          "0.22": -0.6855335861321776,
+          "0.44": -0.9055335861321777
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "90637f8867df576eab62b3def3ad00a6ca51be85b657864e6190321f61614a07",
+        "gross_signed_pct": -0.46553358613217766,
+        "adverse_excursion_pct": 0.5095476706392199,
+        "favorable_excursion_pct": 0.70761105092091,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.46553358613217766,
+          "0.22": -0.6855335861321776,
+          "0.44": -0.9055335861321777
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SOLUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "90637f8867df576eab62b3def3ad00a6ca51be85b657864e6190321f61614a07",
+        "gross_signed_pct": -0.46553358613217766,
+        "adverse_excursion_pct": 0.5095476706392199,
+        "favorable_excursion_pct": 0.70761105092091,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.46553358613217766,
+          "0.22": -0.6855335861321776,
+          "0.44": -0.9055335861321777
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "01226dc17af59c3ad77d45c0b4e71f87f85f59044c8ee3afb800fb3ca8cc369a",
+        "gross_signed_pct": -3.8486493870163576,
+        "adverse_excursion_pct": 4.605060956869173,
+        "favorable_excursion_pct": 0.44052863436123346,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -3.8486493870163576,
+          "0.22": -4.068649387016357,
+          "0.44": -4.288649387016358
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "UP",
+        "record_sha256": "01226dc17af59c3ad77d45c0b4e71f87f85f59044c8ee3afb800fb3ca8cc369a",
+        "gross_signed_pct": 3.8486493870163576,
+        "adverse_excursion_pct": 0.44052863436123346,
+        "favorable_excursion_pct": 4.605060956869173,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 3.8486493870163576,
+          "0.22": 3.6286493870163574,
+          "0.44": 3.4086493870163577
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "UP",
+        "record_sha256": "01226dc17af59c3ad77d45c0b4e71f87f85f59044c8ee3afb800fb3ca8cc369a",
+        "gross_signed_pct": 3.8486493870163576,
+        "adverse_excursion_pct": 0.44052863436123346,
+        "favorable_excursion_pct": 4.605060956869173,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 3.8486493870163576,
+          "0.22": 3.6286493870163574,
+          "0.44": 3.4086493870163577
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "UP",
+        "record_sha256": "42af6ea76d3a7c7d8de4d60e496ab1c5e71cc5f0181e598219af4128e0a92a85",
+        "gross_signed_pct": -4.196441894782219,
+        "adverse_excursion_pct": 4.571153814268897,
+        "favorable_excursion_pct": 1.8022648516903488,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -4.196441894782219,
+          "0.22": -4.41644189478222,
+          "0.44": -4.6364418947822195
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "UP",
+        "record_sha256": "42af6ea76d3a7c7d8de4d60e496ab1c5e71cc5f0181e598219af4128e0a92a85",
+        "gross_signed_pct": -4.196441894782219,
+        "adverse_excursion_pct": 4.571153814268897,
+        "favorable_excursion_pct": 1.8022648516903488,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -4.196441894782219,
+          "0.22": -4.41644189478222,
+          "0.44": -4.6364418947822195
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "UP",
+        "record_sha256": "42af6ea76d3a7c7d8de4d60e496ab1c5e71cc5f0181e598219af4128e0a92a85",
+        "gross_signed_pct": -4.196441894782219,
+        "adverse_excursion_pct": 4.571153814268897,
+        "favorable_excursion_pct": 1.8022648516903488,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -4.196441894782219,
+          "0.22": -4.41644189478222,
+          "0.44": -4.6364418947822195
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "STRKUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "UP",
+        "record_sha256": "42af6ea76d3a7c7d8de4d60e496ab1c5e71cc5f0181e598219af4128e0a92a85",
+        "gross_signed_pct": -4.196441894782219,
+        "adverse_excursion_pct": 4.571153814268897,
+        "favorable_excursion_pct": 1.8022648516903488,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -4.196441894782219,
+          "0.22": -4.41644189478222,
+          "0.44": -4.6364418947822195
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": true
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "f9d03bf12e0fb261fcb10cb14b8804a0378573265fb4d0a94eadf57ac1ca55e4",
+        "gross_signed_pct": 0.7995638742504089,
+        "adverse_excursion_pct": 0.9812829365800473,
+        "favorable_excursion_pct": 0.890423405415228,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.7995638742504089,
+          "0.22": 0.5795638742504089,
+          "0.44": 0.35956387425040887
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "f9d03bf12e0fb261fcb10cb14b8804a0378573265fb4d0a94eadf57ac1ca55e4",
+        "gross_signed_pct": 0.7995638742504089,
+        "adverse_excursion_pct": 0.9812829365800473,
+        "favorable_excursion_pct": 0.890423405415228,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.7995638742504089,
+          "0.22": 0.5795638742504089,
+          "0.44": 0.35956387425040887
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "scalp",
+        "key": "MACD_HISTOGRAM",
+        "side": "UP",
+        "record_sha256": "f9d03bf12e0fb261fcb10cb14b8804a0378573265fb4d0a94eadf57ac1ca55e4",
+        "gross_signed_pct": -0.7995638742504089,
+        "adverse_excursion_pct": 0.890423405415228,
+        "favorable_excursion_pct": 0.9812829365800473,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.7995638742504089,
+          "0.22": -1.019563874250409,
+          "0.44": -1.239563874250409
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "f9d03bf12e0fb261fcb10cb14b8804a0378573265fb4d0a94eadf57ac1ca55e4",
+        "gross_signed_pct": 0.7995638742504089,
+        "adverse_excursion_pct": 0.9812829365800473,
+        "favorable_excursion_pct": 0.890423405415228,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.7995638742504089,
+          "0.22": 0.5795638742504089,
+          "0.44": 0.35956387425040887
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": true
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "48e0eb32eb97914ae50eac5f0ff6ff84e58b996328d9c9fcbc4e69bf421bef43",
+        "gross_signed_pct": -0.018221574344023325,
+        "adverse_excursion_pct": 0.12755102040816327,
+        "favorable_excursion_pct": 1.0750728862973762,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.018221574344023325,
+          "0.22": -0.23822157434402333,
+          "0.44": -0.45822157434402333
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "48e0eb32eb97914ae50eac5f0ff6ff84e58b996328d9c9fcbc4e69bf421bef43",
+        "gross_signed_pct": -0.018221574344023325,
+        "adverse_excursion_pct": 0.12755102040816327,
+        "favorable_excursion_pct": 1.0750728862973762,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.018221574344023325,
+          "0.22": -0.23822157434402333,
+          "0.44": -0.45822157434402333
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "swing",
+        "key": "RSI_14",
+        "side": "DOWN",
+        "record_sha256": "48e0eb32eb97914ae50eac5f0ff6ff84e58b996328d9c9fcbc4e69bf421bef43",
+        "gross_signed_pct": -0.018221574344023325,
+        "adverse_excursion_pct": 0.12755102040816327,
+        "favorable_excursion_pct": 1.0750728862973762,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.018221574344023325,
+          "0.22": -0.23822157434402333,
+          "0.44": -0.45822157434402333
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "48e0eb32eb97914ae50eac5f0ff6ff84e58b996328d9c9fcbc4e69bf421bef43",
+        "gross_signed_pct": -0.018221574344023325,
+        "adverse_excursion_pct": 0.12755102040816327,
+        "favorable_excursion_pct": 1.0750728862973762,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.018221574344023325,
+          "0.22": -0.23822157434402333,
+          "0.44": -0.45822157434402333
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "SUIUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "48e0eb32eb97914ae50eac5f0ff6ff84e58b996328d9c9fcbc4e69bf421bef43",
+        "gross_signed_pct": -0.018221574344023325,
+        "adverse_excursion_pct": 0.12755102040816327,
+        "favorable_excursion_pct": 1.0750728862973762,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.018221574344023325,
+          "0.22": -0.23822157434402333,
+          "0.44": -0.45822157434402333
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "key": "PRICE_4_BARS",
+        "side": "UP",
+        "record_sha256": "6193b89788a3d2e8a2e2161357d5bf8b6fbdde92b34be46ce4137236b55cd124",
+        "gross_signed_pct": -0.3606732567459257,
+        "adverse_excursion_pct": 0.5343307507347048,
+        "favorable_excursion_pct": 0.46753940689286666,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.3606732567459257,
+          "0.22": -0.5806732567459257,
+          "0.44": -0.8006732567459257
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "6193b89788a3d2e8a2e2161357d5bf8b6fbdde92b34be46ce4137236b55cd124",
+        "gross_signed_pct": 0.3606732567459257,
+        "adverse_excursion_pct": 0.46753940689286666,
+        "favorable_excursion_pct": 0.5343307507347048,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.3606732567459257,
+          "0.22": 0.14067325674592573,
+          "0.44": -0.07932674325407427
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "key": "MACD_HISTOGRAM",
+        "side": "UP",
+        "record_sha256": "6193b89788a3d2e8a2e2161357d5bf8b6fbdde92b34be46ce4137236b55cd124",
+        "gross_signed_pct": -0.3606732567459257,
+        "adverse_excursion_pct": 0.5343307507347048,
+        "favorable_excursion_pct": 0.46753940689286666,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.3606732567459257,
+          "0.22": -0.5806732567459257,
+          "0.44": -0.8006732567459257
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "6193b89788a3d2e8a2e2161357d5bf8b6fbdde92b34be46ce4137236b55cd124",
+        "gross_signed_pct": 0.3606732567459257,
+        "adverse_excursion_pct": 0.46753940689286666,
+        "favorable_excursion_pct": 0.5343307507347048,
+        "gross_direction_match": true,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": 0.3606732567459257,
+          "0.22": 0.14067325674592573,
+          "0.44": -0.07932674325407427
+        },
+        "cost_adjusted_positive": {
+          "0.0": true,
+          "0.22": true,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": false,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "scalp",
+        "key": "LATEST_PIVOT_DIVERGENCE_UP",
+        "side": "UP",
+        "record_sha256": "6193b89788a3d2e8a2e2161357d5bf8b6fbdde92b34be46ce4137236b55cd124",
+        "gross_signed_pct": -0.3606732567459257,
+        "adverse_excursion_pct": 0.5343307507347048,
+        "favorable_excursion_pct": 0.46753940689286666,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.3606732567459257,
+          "0.22": -0.5806732567459257,
+          "0.44": -0.8006732567459257
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "swing",
+        "key": "PRICE_4_BARS",
+        "side": "DOWN",
+        "record_sha256": "1bd9c98d90d273db6af494338931e96a84b7f441f5163d65cd6308108f18e9aa",
+        "gross_signed_pct": -0.36183328866255693,
+        "adverse_excursion_pct": 0.5226480836236934,
+        "favorable_excursion_pct": 0.34843205574912894,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.36183328866255693,
+          "0.22": -0.5818332886625569,
+          "0.44": -0.801833288662557
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "swing",
+        "key": "EMA_20_50",
+        "side": "DOWN",
+        "record_sha256": "1bd9c98d90d273db6af494338931e96a84b7f441f5163d65cd6308108f18e9aa",
+        "gross_signed_pct": -0.36183328866255693,
+        "adverse_excursion_pct": 0.5226480836236934,
+        "favorable_excursion_pct": 0.34843205574912894,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.36183328866255693,
+          "0.22": -0.5818332886625569,
+          "0.44": -0.801833288662557
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "swing",
+        "key": "MACD_HISTOGRAM",
+        "side": "DOWN",
+        "record_sha256": "1bd9c98d90d273db6af494338931e96a84b7f441f5163d65cd6308108f18e9aa",
+        "gross_signed_pct": -0.36183328866255693,
+        "adverse_excursion_pct": 0.5226480836236934,
+        "favorable_excursion_pct": 0.34843205574912894,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.36183328866255693,
+          "0.22": -0.5818332886625569,
+          "0.44": -0.801833288662557
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      },
+      {
+        "symbol": "XRPUSDT",
+        "mode": "swing",
+        "key": "PRICE_VS_EMA_200",
+        "side": "DOWN",
+        "record_sha256": "1bd9c98d90d273db6af494338931e96a84b7f441f5163d65cd6308108f18e9aa",
+        "gross_signed_pct": -0.36183328866255693,
+        "adverse_excursion_pct": 0.5226480836236934,
+        "favorable_excursion_pct": 0.34843205574912894,
+        "gross_direction_match": false,
+        "gross_flat": false,
+        "cost_adjusted_signed_pct": {
+          "0.0": -0.36183328866255693,
+          "0.22": -0.5818332886625569,
+          "0.44": -0.801833288662557
+        },
+        "cost_adjusted_positive": {
+          "0.0": false,
+          "0.22": false,
+          "0.44": false
+        },
+        "adverse_touched": {
+          "0.5": true,
+          "1.0": false
+        }
+      }
+    ]
+  },
+  "no_score_change": true
+}

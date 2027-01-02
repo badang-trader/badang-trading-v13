@@ -1,0 +1,858 @@
+{
+  "study": "BADANG 5.34 frozen band forward observation",
+  "start_ms": 1798243200000,
+  "end_ms": 1798416000000,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "STRKUSDT",
+    "XRPUSDT",
+    "SUIUSDT"
+  ],
+  "plan": {
+    "scalp": [
+      18,
+      12
+    ],
+    "swing": [
+      12,
+      8
+    ]
+  },
+  "follow_bars": 3,
+  "history_prefix_max_closed_bars": 200,
+  "summary": {
+    "best/ALL/BASIC": {
+      "UNTOUCHED": 20,
+      "BREAK_CLOSE": 9,
+      "HELD_AT_3": 2
+    },
+    "best/ALL/STRONG": {
+      "UNTOUCHED": 157,
+      "HELD_AT_3": 44,
+      "BREAK_CLOSE": 46,
+      "INSIDE_AT_3": 5
+    },
+    "best/ALL/WATCH": {
+      "UNTOUCHED": 110,
+      "INSIDE_AT_3": 2,
+      "BREAK_CLOSE": 19,
+      "HELD_AT_3": 7
+    },
+    "best/scalp/BASIC": {
+      "UNTOUCHED": 19,
+      "BREAK_CLOSE": 9,
+      "HELD_AT_3": 2
+    },
+    "best/scalp/STRONG": {
+      "UNTOUCHED": 146,
+      "HELD_AT_3": 39,
+      "BREAK_CLOSE": 43,
+      "INSIDE_AT_3": 5
+    },
+    "best/scalp/WATCH": {
+      "UNTOUCHED": 84,
+      "INSIDE_AT_3": 2,
+      "BREAK_CLOSE": 18,
+      "HELD_AT_3": 6
+    },
+    "best/swing/BASIC": {
+      "UNTOUCHED": 1
+    },
+    "best/swing/STRONG": {
+      "UNTOUCHED": 11,
+      "HELD_AT_3": 5,
+      "BREAK_CLOSE": 3
+    },
+    "best/swing/WATCH": {
+      "UNTOUCHED": 26,
+      "BREAK_CLOSE": 1,
+      "HELD_AT_3": 1
+    },
+    "nearest/ALL/BASIC": {
+      "BREAK_CLOSE": 34,
+      "UNTOUCHED": 36,
+      "HELD_AT_3": 18,
+      "INSIDE_AT_3": 3
+    },
+    "nearest/ALL/LIMITED": {
+      "BREAK_CLOSE": 34,
+      "UNTOUCHED": 34,
+      "HELD_AT_3": 29,
+      "INSIDE_AT_3": 2
+    },
+    "nearest/ALL/RECHECK": {
+      "UNTOUCHED": 23,
+      "BREAK_CLOSE": 10,
+      "HELD_AT_3": 7
+    },
+    "nearest/ALL/STRONG": {
+      "UNTOUCHED": 55,
+      "HELD_AT_3": 36,
+      "BREAK_CLOSE": 36,
+      "INSIDE_AT_3": 6
+    },
+    "nearest/ALL/WATCH": {
+      "UNTOUCHED": 35,
+      "INSIDE_AT_3": 1,
+      "HELD_AT_3": 18,
+      "BREAK_CLOSE": 15
+    },
+    "nearest/scalp/BASIC": {
+      "BREAK_CLOSE": 29,
+      "UNTOUCHED": 28,
+      "HELD_AT_3": 17,
+      "INSIDE_AT_3": 3
+    },
+    "nearest/scalp/LIMITED": {
+      "BREAK_CLOSE": 31,
+      "UNTOUCHED": 32,
+      "HELD_AT_3": 26,
+      "INSIDE_AT_3": 2
+    },
+    "nearest/scalp/RECHECK": {
+      "UNTOUCHED": 22,
+      "BREAK_CLOSE": 8,
+      "HELD_AT_3": 7
+    },
+    "nearest/scalp/STRONG": {
+      "UNTOUCHED": 51,
+      "HELD_AT_3": 32,
+      "BREAK_CLOSE": 33,
+      "INSIDE_AT_3": 6
+    },
+    "nearest/scalp/WATCH": {
+      "UNTOUCHED": 28,
+      "INSIDE_AT_3": 1,
+      "HELD_AT_3": 17,
+      "BREAK_CLOSE": 11
+    },
+    "nearest/swing/BASIC": {
+      "BREAK_CLOSE": 5,
+      "UNTOUCHED": 8,
+      "HELD_AT_3": 1
+    },
+    "nearest/swing/LIMITED": {
+      "HELD_AT_3": 3,
+      "BREAK_CLOSE": 3,
+      "UNTOUCHED": 2
+    },
+    "nearest/swing/RECHECK": {
+      "UNTOUCHED": 1,
+      "BREAK_CLOSE": 2
+    },
+    "nearest/swing/STRONG": {
+      "HELD_AT_3": 4,
+      "BREAK_CLOSE": 3,
+      "UNTOUCHED": 4
+    },
+    "nearest/swing/WATCH": {
+      "UNTOUCHED": 7,
+      "BREAK_CLOSE": 4,
+      "HELD_AT_3": 1
+    }
+  },
+  "missing": {
+    "BEST_MISSING": 11
+  },
+  "sources": {
+    "BTCUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "efe89ed8e8758bd9fa291cdbdea5595161b811dac84eac845ceac44f02b054b7",
+        "28c2712ecd0185615971414b9958e68b21f5dea6645019ddbfdf6df097c90ac9",
+        "db12acaeb81af99ed19ae5913b3080222fc63379f669f59e2478b4c1680af98b",
+        "5510b4654fc822a0c200c0cf28df5dbd7b7bf6f6486400ce41abac3e9c4392d8"
+      ],
+      "errors": []
+    },
+    "BTCUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "0db04176d8281de9a5bfba79d396879cecdd6e4a4b8844199b1506986df2116c",
+        "46b39b0abf828de6010378182787c897d94df5fd4e5cd79d7028d1f4ac88e68d",
+        "bf0e3dc124e42f5c74da2099a859f264a0fa8e9da397cb42233b22979f1f8f18"
+      ],
+      "errors": []
+    },
+    "BTCUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "77df542f00104b52ec3df67c170f39d1d2de5f49ae1a3f9aeb0be6e6121549cf",
+        "8117207de4db987b67a8bc4f8d9196a5cb6770c4e3f38cce4d7cb86daf73e99f"
+      ],
+      "errors": []
+    },
+    "BTCUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "87fe3eaa5b35fb8efe3cc27dceef3239656665f92a98a3398a085189b4cb028f",
+        "abdc2219214a16b1854d77072fef009fe901b02921252675c45b7188ecc008fe"
+      ],
+      "errors": []
+    },
+    "BTCUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "d462a7d63a72e89e6f25ff8cf249d8eb65c0909535904d808eb8010a1dfacb1e",
+        "00458fc2eba1a12831ddd1332009f71491a9baf233cd321b9ce9ec1d1b95cda4"
+      ],
+      "errors": []
+    },
+    "BTCUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "e395031ba83b308c626fcd4d852510101e18052ea0ee242279ba6d3cdb0f365d",
+        "2355d88b513697cc916cccce284d6c6334633b1fb45d85f884930541119e9823"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "c691142633e356cf759c4bfa17423e031710c806a6c652fe45e94fb5c0fe7c46",
+        "6b24c53538d0ea3d159c362f47a0f7de812d4ef3fe82a28e6f3dbe14c7792693",
+        "5a68b86ce0b3d77e31a435b404331ecc236ff44a761e9a13240798b86fc47a5c",
+        "9c22f9a056d2ae58360b3b45c2d466d999c9c4e5b33d8f6f56a0ce722a24d828"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "f60841283ff83f5bfed5f88b810517251ad230000cdbe89322a73d414cba8e63",
+        "09c97d00602b1f1b291c3f1af87c37c9b1c23a5757eaa60d90609bf8eebaa3c7",
+        "fa5818207ff05079e7b6b2b989a13663b0cfff963009b6b394d96431d03b2a58"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "107b19e40cdeea87c484782b7cce4c22cfdf6c1cd4c3b9512b754ab2b5317dcc",
+        "641008dfb8fe9cfb6929c90121e5e4cc879bbcf7f9244d7dbad3b669b2de9afc"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "c6cb845fe4de310b49ec27435ca9a6137053929c44cf276fa9e160dfc68cfab6",
+        "469faa45c2676d78b0e5384eab5bba9e646b1531d031f0777808251e3bfa6eae"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "d0d4e1bc6d8bba09694bd29dc04fde2cfe449d024e35b2307035b459976ba8e1",
+        "a20095b11ec636a0ae81433adf772193d7856d552f4086600a1a172ff39e27e7"
+      ],
+      "errors": []
+    },
+    "ETHUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "adac6b85bc25bb506f6570e880d712ec11d9a400395f270db58225479a937f3f",
+        "b8ac5ed97dc9c843c8c2c5631dffa5441cebe5e53b26ddd856437c10cce13510"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "aa85d2edd590c92e9faa4c707804dbdc5fffb33017747425d08f21f626f62354",
+        "d7bb92480950ffdb7a06dfe55025f2eff9f60907c936f95ca276098947cd200a",
+        "b94b0ff192957bbe2e2baeb7f96b6cdef78ef4f2313af77c2cdc74948920a88b",
+        "ee6f11d49b52e0dac98850c68d20e83d601265c53931892eab54eec49045cc96"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "fd6892060829e39a2ac57a84b478ed5f618a08b76e1f4b311f1e4642bc4563c1",
+        "5384e492d363451f60d14afdfe9b7adc2e51a7a54054d3d10d3a973d8631b130",
+        "c97f30efb1288965b4d99469fa05d02833d17dce1c307acd823c01418ca40037"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "0cfbc9068dd856fe95e8b16d39931362890cb6aa6eb3ce6b663a6b213eedcec9",
+        "0144905371e727ff7eb19146c8e5729c19c58fe0d74ce948b022871b03573e4e"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "770db0326cf846deeae514a59282710390709cff6040be489e7561d239fa24af",
+        "4dcdf8640f9feee4b4bc320dda05c059e95a125ad28c11ee2b517176270c6cf1"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "4deb9c3b533e4c4a4fdcd80dcd2401f76f45afcd2acd73b22f2ae05a7408e241",
+        "5316773834f8bff2c1be62c05b00bc7368c9501d33572f1457ed9d1f3d9ade68"
+      ],
+      "errors": []
+    },
+    "SOLUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "3035ed9a62a8dd8ee65fd0ff22381057f12e136fc432b2a9f2cf17e06ad2cfc6",
+        "ac858d672dc35c814371cf0e4bee98532e73a76e8eae44345a9e308a26919157"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "ed23fa23e59266b743e1d9d1e7cb3027b64b2d598b45144823558b59d5d02aa3",
+        "d7b36041b1f97d84aa4c3da0b1ad27f8391b566a32b9d22d5d7b5d8dc704699f",
+        "a9d8ce9030d91aea179a76442a12e02d5cf1b9526318fcac556cc3c0b18ee43d",
+        "386cad0fe6046b06f6881924acd05ea2a85dd21e77d4c0b11ad840d25a725663"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "cb07b9a41d71ba094ab2a3bdf55632e3062704372abb0b70c1bfdd80d35c58ec",
+        "0d62f2c99015c56b61d6c606d198dbd5dc0e6873fc5179dbe3da75570a8ef6a3",
+        "bea656e6f178b553e55ab5e657b70ae86114276f5bbbb0c8b33576b6f1ba6169"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "ca33bb9153b19ef95999f820cfbe85ca7f50693247edbe000baa3fb67b339f54",
+        "e0febd86215e1cd6e9e937490ac7eb902585b574894869cd9ec6cb05421a7cab"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "21bd30d3ef0a4bf060e110666b6b7c3dc458cbf1f486de87f26c0a9609950b86",
+        "aec1db1ab32a01f2a46306ab47257628dbbb63adfd5dddc9b2648cad4f1667e1"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "11eb6fd7f8ae61973a947f5470b89156a2dcffa9223f56dba108715dd67d3cab",
+        "678455a4f75668c07054c2ddf26700cac2d2c330f37895df6000b94177c8a600"
+      ],
+      "errors": []
+    },
+    "STRKUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "b498b1b6f93283c4ac81d99bd6ed074c6fec57ffe96ed7e54f29a4db24ae3e85",
+        "b2ec901cb853686dd185a8d4eb9a978567ad8d4477e4405c44a0636893dee546"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "f2fcea48222f3c5b81e463788dccd888d9fbdc497eaaf13384f6ce8fb908882b",
+        "f6b7e374277593c448367144b9756f115e1b5f98eb975657bf77c2204a8eda38",
+        "61bfc7577becb1b906ed42f244a99764f62b05f8723d7c671760f594d44a5f68",
+        "3ce3b06668d58593209a5f2cd70f39ade865c86d28854f8a23314a7f51628824"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "6d46467302c8257b68ce9d6467fad2ea2491bdc83b57507f9ed09bfec6e32aaa",
+        "9aba5f1e3841fb98e220034f5f8bde75599087f60a56494c251902ab0d9ced7d",
+        "e673e8d816710d0dc0beaa4c9001210bbd8cce99955b30f2b23c40dcfc965654"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "2665eac104a00c2f5f97ffaf934eb53356cf49cb13b2ba1c52bcccd4b6c83132",
+        "302f2e71c20d207cf57b6f7ef9a2e506baa738d38099f77b0b6cff4d24c2d46f"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "5492dd1622a009d88454bf58bb2326ff06cef3e78f1b6ecfdad486d836d364d4",
+        "d576749ae0373ba2462b17c50b6eb477ed31012859db6b96a4783c1d5e3622cd"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "72b152f11d363fe7cacf8d4b1aae908935a61fc3b6ca63ccba67362b6a79dbe1",
+        "30f9ba31e7c5c3f1c61efd37faf8a3499d1b8efabad16b3052877ff469618d2a"
+      ],
+      "errors": []
+    },
+    "XRPUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "234f3c2fa46a8f1eed05bf3ec0c7f5458edbe9a318650492982c194e594ee308",
+        "023d18fb8205c54e12d3aae9fdc753e3efc89ed9a655d8b75dbb3108483755cc"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_5m": {
+      "count": 800,
+      "page_sha256": [
+        "17023b8bfefce559e881e8105009bb507c421505048b40cacef6b6b11e8fbb16",
+        "83ac1d9a2f4949782d63a55ae54c603ae79f8bfd6e2ef31a966377ff241ad4a9",
+        "854145437dd824f800763f2edaecf8e23e8fd7b78a1691718904911fae6e91ae",
+        "70575b1d14063956e6a25db8d4233da5267512e798ad26f9e35ab0e2807ecc01"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_15m": {
+      "count": 600,
+      "page_sha256": [
+        "f27ceee0697c09ce42b785acf7e4081c6dda9ee7ab0f30c8b37caf508b3a5171",
+        "a32c712b653173ba6087ed87a05c52d5a416aa2141bc30aee4fdc4ad2f2c4ea7",
+        "2b4a9c1a21d70f6f1b07419be976595415984745b36b5df1b6430a86e9ba9702"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_30m": {
+      "count": 400,
+      "page_sha256": [
+        "b2adeaf2f2fa2405b419f0b29f5f94d3ffaad4dd20017e23fbf146333f26dd07",
+        "e7486dde0218cce5ab038533c5045611189fb986700094522f9a6ae564d554e4"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_1H": {
+      "count": 400,
+      "page_sha256": [
+        "082c48da41c800ea5f853e8864ff69b0fbb9522bf378e8790135eae4f2d7fcd8",
+        "79b5ef81ce32acf4ed3877fdfc5232b396ee71771e4812baa79ab94f5f604b69"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_4H": {
+      "count": 400,
+      "page_sha256": [
+        "537bc52809f0637c6b0807f101a9e545cbd09bf69e81e6a990b909b644c9a8d3",
+        "02bd2bc540421ff92526883e1a79ab003e0f082915038f28a35a0b7048108a5a"
+      ],
+      "errors": []
+    },
+    "SUIUSDT_1D": {
+      "count": 180,
+      "page_sha256": [
+        "6fca0179daef88bd6c5653dc1419fa59c52b2687528ceb996a37cf1119365992",
+        "64c988ba0f6546f154770c4e56853d386241e738638b9fd59754b349bdf21c77"
+      ],
+      "errors": []
+    }
+  },
+  "fetch_failures": {},
+  "score_changed": false,
+  "not_a_strategy_backtest": true,
+  "no_training_or_threshold_tuning": true,
+  "cross_market_and_mode_dependence_possible": true,
+  "near_and_best_can_overlap": true,
+  "sample_period_not_claimed_independent_of_previous_research": true,
+  "snapshots": 216,
+  "record_count": 853,
+  "source_rows_total": 16680,
+  "by_symbol_mode_selection_grade": {
+    "BTCUSDT/scalp/nearest/BASIC": {
+      "BREAK_CLOSE": 6,
+      "UNTOUCHED": 6,
+      "HELD_AT_3": 4,
+      "INSIDE_AT_3": 1
+    },
+    "BTCUSDT/scalp/best/STRONG": {
+      "UNTOUCHED": 25,
+      "HELD_AT_3": 4,
+      "BREAK_CLOSE": 6
+    },
+    "BTCUSDT/scalp/nearest/WATCH": {
+      "UNTOUCHED": 5,
+      "INSIDE_AT_3": 1,
+      "HELD_AT_3": 4,
+      "BREAK_CLOSE": 2
+    },
+    "BTCUSDT/scalp/best/WATCH": {
+      "UNTOUCHED": 17,
+      "INSIDE_AT_3": 1,
+      "BREAK_CLOSE": 4,
+      "HELD_AT_3": 1
+    },
+    "BTCUSDT/scalp/nearest/LIMITED": {
+      "BREAK_CLOSE": 3,
+      "UNTOUCHED": 6,
+      "HELD_AT_3": 3
+    },
+    "BTCUSDT/scalp/nearest/STRONG": {
+      "UNTOUCHED": 10,
+      "HELD_AT_3": 4,
+      "BREAK_CLOSE": 4,
+      "INSIDE_AT_3": 1
+    },
+    "BTCUSDT/scalp/nearest/RECHECK": {
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 1
+    },
+    "BTCUSDT/scalp/best/BASIC": {
+      "UNTOUCHED": 2
+    },
+    "BTCUSDT/swing/nearest/BASIC": {
+      "BREAK_CLOSE": 1,
+      "UNTOUCHED": 2,
+      "HELD_AT_3": 1
+    },
+    "BTCUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 7
+    },
+    "BTCUSDT/swing/nearest/WATCH": {
+      "UNTOUCHED": 3
+    },
+    "BTCUSDT/swing/nearest/LIMITED": {
+      "HELD_AT_3": 1
+    },
+    "BTCUSDT/swing/best/STRONG": {
+      "UNTOUCHED": 1
+    },
+    "ETHUSDT/scalp/nearest/BASIC": {
+      "BREAK_CLOSE": 6,
+      "UNTOUCHED": 6,
+      "HELD_AT_3": 1,
+      "INSIDE_AT_3": 1
+    },
+    "ETHUSDT/scalp/best/STRONG": {
+      "UNTOUCHED": 31,
+      "HELD_AT_3": 7,
+      "BREAK_CLOSE": 5
+    },
+    "ETHUSDT/scalp/best/BASIC": {
+      "UNTOUCHED": 5,
+      "BREAK_CLOSE": 1
+    },
+    "ETHUSDT/scalp/nearest/STRONG": {
+      "BREAK_CLOSE": 4,
+      "HELD_AT_3": 7,
+      "UNTOUCHED": 13
+    },
+    "ETHUSDT/scalp/nearest/WATCH": {
+      "HELD_AT_3": 6,
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 1
+    },
+    "ETHUSDT/scalp/best/WATCH": {
+      "BREAK_CLOSE": 4,
+      "UNTOUCHED": 7,
+      "HELD_AT_3": 2
+    },
+    "ETHUSDT/scalp/nearest/RECHECK": {
+      "UNTOUCHED": 1,
+      "HELD_AT_3": 1
+    },
+    "ETHUSDT/scalp/nearest/LIMITED": {
+      "UNTOUCHED": 2,
+      "HELD_AT_3": 5,
+      "BREAK_CLOSE": 7
+    },
+    "ETHUSDT/swing/nearest/BASIC": {
+      "BREAK_CLOSE": 1,
+      "UNTOUCHED": 1
+    },
+    "ETHUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 5
+    },
+    "ETHUSDT/swing/nearest/WATCH": {
+      "UNTOUCHED": 2
+    },
+    "ETHUSDT/swing/nearest/STRONG": {
+      "HELD_AT_3": 1,
+      "BREAK_CLOSE": 2
+    },
+    "ETHUSDT/swing/best/STRONG": {
+      "HELD_AT_3": 1,
+      "BREAK_CLOSE": 2
+    },
+    "ETHUSDT/swing/nearest/LIMITED": {
+      "BREAK_CLOSE": 1
+    },
+    "SOLUSDT/scalp/nearest/BASIC": {
+      "BREAK_CLOSE": 3,
+      "UNTOUCHED": 7,
+      "HELD_AT_3": 4
+    },
+    "SOLUSDT/scalp/best/STRONG": {
+      "HELD_AT_3": 9,
+      "UNTOUCHED": 21,
+      "BREAK_CLOSE": 5
+    },
+    "SOLUSDT/scalp/nearest/WATCH": {
+      "UNTOUCHED": 7,
+      "HELD_AT_3": 2,
+      "BREAK_CLOSE": 1
+    },
+    "SOLUSDT/scalp/best/WATCH": {
+      "UNTOUCHED": 14,
+      "INSIDE_AT_3": 1,
+      "BREAK_CLOSE": 3,
+      "HELD_AT_3": 1
+    },
+    "SOLUSDT/scalp/nearest/LIMITED": {
+      "UNTOUCHED": 5,
+      "HELD_AT_3": 4,
+      "BREAK_CLOSE": 8,
+      "INSIDE_AT_3": 1
+    },
+    "SOLUSDT/scalp/nearest/STRONG": {
+      "UNTOUCHED": 5,
+      "HELD_AT_3": 6,
+      "BREAK_CLOSE": 4,
+      "INSIDE_AT_3": 1
+    },
+    "SOLUSDT/scalp/best/BASIC": {
+      "UNTOUCHED": 7,
+      "BREAK_CLOSE": 3
+    },
+    "SOLUSDT/scalp/nearest/RECHECK": {
+      "UNTOUCHED": 4,
+      "HELD_AT_3": 1,
+      "BREAK_CLOSE": 1
+    },
+    "SOLUSDT/swing/nearest/BASIC": {
+      "BREAK_CLOSE": 1,
+      "UNTOUCHED": 2
+    },
+    "SOLUSDT/swing/best/STRONG": {
+      "UNTOUCHED": 3,
+      "HELD_AT_3": 1
+    },
+    "SOLUSDT/swing/nearest/RECHECK": {
+      "UNTOUCHED": 1
+    },
+    "SOLUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 1
+    },
+    "SOLUSDT/swing/nearest/STRONG": {
+      "UNTOUCHED": 1
+    },
+    "SOLUSDT/swing/nearest/WATCH": {
+      "BREAK_CLOSE": 2
+    },
+    "SOLUSDT/swing/nearest/LIMITED": {
+      "BREAK_CLOSE": 1
+    },
+    "STRKUSDT/scalp/nearest/WATCH": {
+      "UNTOUCHED": 7,
+      "HELD_AT_3": 3,
+      "BREAK_CLOSE": 2
+    },
+    "STRKUSDT/scalp/best/WATCH": {
+      "UNTOUCHED": 23,
+      "BREAK_CLOSE": 2
+    },
+    "STRKUSDT/scalp/nearest/STRONG": {
+      "HELD_AT_3": 6,
+      "UNTOUCHED": 4,
+      "BREAK_CLOSE": 7,
+      "INSIDE_AT_3": 1
+    },
+    "STRKUSDT/scalp/best/STRONG": {
+      "HELD_AT_3": 11,
+      "UNTOUCHED": 13,
+      "BREAK_CLOSE": 9,
+      "INSIDE_AT_3": 1
+    },
+    "STRKUSDT/scalp/nearest/LIMITED": {
+      "BREAK_CLOSE": 8,
+      "UNTOUCHED": 4,
+      "HELD_AT_3": 1
+    },
+    "STRKUSDT/scalp/nearest/RECHECK": {
+      "UNTOUCHED": 6,
+      "BREAK_CLOSE": 2,
+      "HELD_AT_3": 2
+    },
+    "STRKUSDT/scalp/nearest/BASIC": {
+      "INSIDE_AT_3": 1,
+      "BREAK_CLOSE": 4,
+      "HELD_AT_3": 3,
+      "UNTOUCHED": 3
+    },
+    "STRKUSDT/scalp/best/BASIC": {
+      "HELD_AT_3": 1,
+      "UNTOUCHED": 2,
+      "BREAK_CLOSE": 1
+    },
+    "STRKUSDT/swing/nearest/BASIC": {
+      "UNTOUCHED": 1
+    },
+    "STRKUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 4
+    },
+    "STRKUSDT/swing/nearest/LIMITED": {
+      "HELD_AT_3": 2,
+      "UNTOUCHED": 1
+    },
+    "STRKUSDT/swing/best/BASIC": {
+      "UNTOUCHED": 1
+    },
+    "STRKUSDT/swing/nearest/STRONG": {
+      "HELD_AT_3": 1,
+      "UNTOUCHED": 2
+    },
+    "STRKUSDT/swing/best/STRONG": {
+      "HELD_AT_3": 1,
+      "UNTOUCHED": 2
+    },
+    "STRKUSDT/swing/nearest/WATCH": {
+      "BREAK_CLOSE": 1
+    },
+    "XRPUSDT/scalp/nearest/BASIC": {
+      "BREAK_CLOSE": 3,
+      "HELD_AT_3": 4,
+      "UNTOUCHED": 1
+    },
+    "XRPUSDT/scalp/best/BASIC": {
+      "BREAK_CLOSE": 2,
+      "HELD_AT_3": 1
+    },
+    "XRPUSDT/scalp/nearest/STRONG": {
+      "HELD_AT_3": 6,
+      "BREAK_CLOSE": 9,
+      "UNTOUCHED": 9,
+      "INSIDE_AT_3": 2
+    },
+    "XRPUSDT/scalp/best/STRONG": {
+      "UNTOUCHED": 30,
+      "BREAK_CLOSE": 10,
+      "INSIDE_AT_3": 2,
+      "HELD_AT_3": 7
+    },
+    "XRPUSDT/scalp/best/WATCH": {
+      "BREAK_CLOSE": 2,
+      "UNTOUCHED": 7
+    },
+    "XRPUSDT/scalp/nearest/LIMITED": {
+      "UNTOUCHED": 5,
+      "HELD_AT_3": 6,
+      "BREAK_CLOSE": 3,
+      "INSIDE_AT_3": 1
+    },
+    "XRPUSDT/scalp/nearest/WATCH": {
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 3
+    },
+    "XRPUSDT/scalp/nearest/RECHECK": {
+      "UNTOUCHED": 8,
+      "HELD_AT_3": 1
+    },
+    "XRPUSDT/swing/nearest/BASIC": {
+      "BREAK_CLOSE": 1,
+      "UNTOUCHED": 2
+    },
+    "XRPUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 5,
+      "HELD_AT_3": 1
+    },
+    "XRPUSDT/swing/nearest/STRONG": {
+      "UNTOUCHED": 1
+    },
+    "XRPUSDT/swing/best/STRONG": {
+      "UNTOUCHED": 1,
+      "HELD_AT_3": 1
+    },
+    "XRPUSDT/swing/nearest/WATCH": {
+      "UNTOUCHED": 1,
+      "BREAK_CLOSE": 1,
+      "HELD_AT_3": 1
+    },
+    "XRPUSDT/swing/nearest/RECHECK": {
+      "BREAK_CLOSE": 1
+    },
+    "SUIUSDT/scalp/nearest/BASIC": {
+      "BREAK_CLOSE": 7,
+      "HELD_AT_3": 1,
+      "UNTOUCHED": 5
+    },
+    "SUIUSDT/scalp/best/WATCH": {
+      "UNTOUCHED": 16,
+      "HELD_AT_3": 2,
+      "BREAK_CLOSE": 3
+    },
+    "SUIUSDT/scalp/nearest/WATCH": {
+      "HELD_AT_3": 2,
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 2
+    },
+    "SUIUSDT/scalp/best/STRONG": {
+      "UNTOUCHED": 26,
+      "BREAK_CLOSE": 8,
+      "INSIDE_AT_3": 2,
+      "HELD_AT_3": 1
+    },
+    "SUIUSDT/scalp/nearest/STRONG": {
+      "BREAK_CLOSE": 5,
+      "UNTOUCHED": 10,
+      "INSIDE_AT_3": 1,
+      "HELD_AT_3": 3
+    },
+    "SUIUSDT/scalp/nearest/RECHECK": {
+      "BREAK_CLOSE": 4,
+      "HELD_AT_3": 2
+    },
+    "SUIUSDT/scalp/nearest/LIMITED": {
+      "UNTOUCHED": 10,
+      "HELD_AT_3": 7,
+      "BREAK_CLOSE": 2
+    },
+    "SUIUSDT/scalp/best/BASIC": {
+      "UNTOUCHED": 3,
+      "BREAK_CLOSE": 2
+    },
+    "SUIUSDT/swing/nearest/BASIC": {
+      "BREAK_CLOSE": 1
+    },
+    "SUIUSDT/swing/best/STRONG": {
+      "UNTOUCHED": 4,
+      "HELD_AT_3": 1,
+      "BREAK_CLOSE": 1
+    },
+    "SUIUSDT/swing/nearest/WATCH": {
+      "UNTOUCHED": 1
+    },
+    "SUIUSDT/swing/best/WATCH": {
+      "UNTOUCHED": 2
+    },
+    "SUIUSDT/swing/nearest/STRONG": {
+      "HELD_AT_3": 2,
+      "BREAK_CLOSE": 1
+    },
+    "SUIUSDT/swing/nearest/LIMITED": {
+      "UNTOUCHED": 1,
+      "BREAK_CLOSE": 1
+    },
+    "SUIUSDT/swing/nearest/RECHECK": {
+      "BREAK_CLOSE": 1
+    }
+  },
+  "interpretation": "Evidence strength is not established as predictive of subsequent hold. Nearest STRONG actual touch: 78, held 36, broke 36, inside 6; 55 untouched. No changes to grades or scores. Observations across markets and nearest/best are dependent.",
+  "source_engine_commit": "dc77aeef5449a1d59c04be4d46eebabeea5db63b"
+}

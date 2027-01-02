@@ -1,0 +1,18 @@
+{
+  "diagnostic_counts": {
+    "CANDIDATE_CONFLICT": 115,
+    "EMA_ALIGNED": 128,
+    "EMA_OPPOSED": 52,
+    "NO_CANDIDATE_CONFLICT": 65,
+    "PRICE_ALIGNED": 89,
+    "PRICE_NEUTRAL": 1,
+    "PRICE_OPPOSED": 90
+  },
+  "frame_evidence_matches": {
+    "1D": 180,
+    "1H": 180,
+    "4H": 180
+  },
+  "observations": 180,
+  "source": "5.52 archived Bitget 10 symbols, 3 periods; not new prospective performance"
+}

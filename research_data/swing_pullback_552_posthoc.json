@@ -1,0 +1,475 @@
+{
+  "scope": "post-hoc, descriptive only, not independent, no recommendation or score change",
+  "prior4_price": "last closed hour close vs first open of 4 preceding closed hourly bars",
+  "source_records_sha256": "d691038c914c92a32105efa86e5c5ab2ac611e30d8e26ed68561b2f12d6e998c",
+  "result": {
+    "4": {
+      "n": 92,
+      "movements": {
+        "DOWN": 58,
+        "UP": 34
+      },
+      "comparators": {
+        "EMA": {
+          "n": 92,
+          "match": 63,
+          "accuracy": 0.6847826086956522,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.6306122448979592
+        },
+        "PULLBACK": {
+          "n": 92,
+          "match": 49,
+          "accuracy": 0.532608695652174,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5875
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "match": 29,
+          "accuracy": 0.31521739130434784,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.3693877551020408
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "match": 47,
+          "accuracy": 0.5108695652173914,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.45637755102040817
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "match": 45,
+          "accuracy": 0.4891304347826087,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5436224489795919
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "match": 34,
+          "accuracy": 0.3695652173913043,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.4790816326530612
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "match": 58,
+          "accuracy": 0.6304347826086957,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5209183673469387
+        }
+      },
+      "pullback_minus_comparator": {
+        "EMA": {
+          "n": 92,
+          "difference_pp": -15.217391304347828,
+          "equal_day_difference_pp": -4.311224489795918,
+          "positive_days": 5,
+          "negative_days": 5,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            -21.428571428571427,
+            -4.878048780487805
+          ],
+          "leave_one_symbol_range_pp": [
+            -20.98765432098765,
+            -9.63855421686747
+          ]
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "difference_pp": 21.73913043478261,
+          "equal_day_difference_pp": 21.81122448979592,
+          "positive_days": 8,
+          "negative_days": 2,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            15.294117647058824,
+            27.380952380952383
+          ],
+          "leave_one_symbol_range_pp": [
+            18.29268292682927,
+            23.809523809523807
+          ]
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "difference_pp": 2.1739130434782608,
+          "equal_day_difference_pp": 13.112244897959183,
+          "positive_days": 8,
+          "negative_days": 5,
+          "tied_days": 1,
+          "leave_one_day_range_pp": [
+            -5.88235294117647,
+            13.414634146341465
+          ],
+          "leave_one_symbol_range_pp": [
+            -3.7037037037037033,
+            6.024096385542169
+          ]
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "difference_pp": 4.3478260869565215,
+          "equal_day_difference_pp": 4.387755102040816,
+          "positive_days": 4,
+          "negative_days": 3,
+          "tied_days": 7,
+          "leave_one_day_range_pp": [
+            -1.1764705882352942,
+            10.975609756097562
+          ],
+          "leave_one_symbol_range_pp": [
+            1.2195121951219512,
+            7.228915662650602
+          ]
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "difference_pp": 16.304347826086957,
+          "equal_day_difference_pp": 10.841836734693878,
+          "positive_days": 6,
+          "negative_days": 3,
+          "tied_days": 5,
+          "leave_one_day_range_pp": [
+            9.411764705882353,
+            21.951219512195124
+          ],
+          "leave_one_symbol_range_pp": [
+            12.345679012345679,
+            19.51219512195122
+          ]
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "difference_pp": -9.782608695652174,
+          "equal_day_difference_pp": 6.658163265306122,
+          "positive_days": 6,
+          "negative_days": 5,
+          "tied_days": 3,
+          "leave_one_day_range_pp": [
+            -17.647058823529413,
+            1.2195121951219512
+          ],
+          "leave_one_symbol_range_pp": [
+            -14.634146341463413,
+            -3.614457831325301
+          ]
+        }
+      }
+    },
+    "12": {
+      "n": 92,
+      "movements": {
+        "UP": 46,
+        "DOWN": 46
+      },
+      "comparators": {
+        "EMA": {
+          "n": 92,
+          "match": 41,
+          "accuracy": 0.44565217391304346,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.463265306122449
+        },
+        "PULLBACK": {
+          "n": 92,
+          "match": 57,
+          "accuracy": 0.6195652173913043,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.6701530612244898
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "match": 51,
+          "accuracy": 0.5543478260869565,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.536734693877551
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "match": 43,
+          "accuracy": 0.4673913043478261,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.41301020408163264
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "match": 49,
+          "accuracy": 0.532608695652174,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5869897959183673
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "match": 46,
+          "accuracy": 0.5,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5892857142857143
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "match": 46,
+          "accuracy": 0.5,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.4107142857142857
+        }
+      },
+      "pullback_minus_comparator": {
+        "EMA": {
+          "n": 92,
+          "difference_pp": 17.391304347826086,
+          "equal_day_difference_pp": 20.68877551020408,
+          "positive_days": 8,
+          "negative_days": 2,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            9.523809523809524,
+            25.609756097560975
+          ],
+          "leave_one_symbol_range_pp": [
+            13.580246913580247,
+            21.25
+          ]
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "difference_pp": 6.521739130434782,
+          "equal_day_difference_pp": 13.341836734693876,
+          "positive_days": 8,
+          "negative_days": 3,
+          "tied_days": 3,
+          "leave_one_day_range_pp": [
+            1.1764705882352942,
+            18.29268292682927
+          ],
+          "leave_one_symbol_range_pp": [
+            1.2195121951219512,
+            9.523809523809524
+          ]
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "difference_pp": 15.217391304347828,
+          "equal_day_difference_pp": 25.71428571428571,
+          "positive_days": 10,
+          "negative_days": 4,
+          "tied_days": 0,
+          "leave_one_day_range_pp": [
+            9.75609756097561,
+            24.390243902439025
+          ],
+          "leave_one_symbol_range_pp": [
+            8.641975308641975,
+            20.238095238095237
+          ]
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "difference_pp": 8.695652173913043,
+          "equal_day_difference_pp": 8.316326530612244,
+          "positive_days": 4,
+          "negative_days": 4,
+          "tied_days": 6,
+          "leave_one_day_range_pp": [
+            1.1904761904761905,
+            15.853658536585366
+          ],
+          "leave_one_symbol_range_pp": [
+            5.952380952380952,
+            10.0
+          ]
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "difference_pp": 11.956521739130435,
+          "equal_day_difference_pp": 8.08673469387755,
+          "positive_days": 7,
+          "negative_days": 3,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            7.0588235294117645,
+            24.390243902439025
+          ],
+          "leave_one_symbol_range_pp": [
+            7.4074074074074066,
+            14.634146341463413
+          ]
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "difference_pp": 11.956521739130435,
+          "equal_day_difference_pp": 25.94387755102041,
+          "positive_days": 9,
+          "negative_days": 3,
+          "tied_days": 2,
+          "leave_one_day_range_pp": [
+            3.571428571428571,
+            21.428571428571427
+          ],
+          "leave_one_symbol_range_pp": [
+            7.317073170731707,
+            15.476190476190476
+          ]
+        }
+      }
+    },
+    "24": {
+      "n": 92,
+      "movements": {
+        "UP": 53,
+        "DOWN": 39
+      },
+      "comparators": {
+        "EMA": {
+          "n": 92,
+          "match": 22,
+          "accuracy": 0.2391304347826087,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.23418367346938776
+        },
+        "PULLBACK": {
+          "n": 92,
+          "match": 52,
+          "accuracy": 0.5652173913043478,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5410714285714285
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "match": 70,
+          "accuracy": 0.7608695652173914,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.7658163265306123
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "match": 56,
+          "accuracy": 0.6086956521739131,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.5931122448979592
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "match": 36,
+          "accuracy": 0.391304347826087,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.40688775510204084
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "match": 53,
+          "accuracy": 0.5760869565217391,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.576530612244898
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "match": 39,
+          "accuracy": 0.42391304347826086,
+          "time_clusters": 14,
+          "equal_day_accuracy": 0.423469387755102
+        }
+      },
+      "pullback_minus_comparator": {
+        "EMA": {
+          "n": 92,
+          "difference_pp": 32.608695652173914,
+          "equal_day_difference_pp": 30.68877551020408,
+          "positive_days": 9,
+          "negative_days": 1,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            25.609756097560975,
+            40.476190476190474
+          ],
+          "leave_one_symbol_range_pp": [
+            30.864197530864196,
+            33.75
+          ]
+        },
+        "OPPOSITE_EMA": {
+          "n": 92,
+          "difference_pp": -19.565217391304348,
+          "equal_day_difference_pp": -22.474489795918366,
+          "positive_days": 4,
+          "negative_days": 7,
+          "tied_days": 3,
+          "leave_one_day_range_pp": [
+            -26.190476190476193,
+            -13.095238095238097
+          ],
+          "leave_one_symbol_range_pp": [
+            -23.170731707317074,
+            -15.853658536585366
+          ]
+        },
+        "PRIOR4_PRICE": {
+          "n": 92,
+          "difference_pp": -4.3478260869565215,
+          "equal_day_difference_pp": -5.204081632653061,
+          "positive_days": 7,
+          "negative_days": 7,
+          "tied_days": 0,
+          "leave_one_day_range_pp": [
+            -14.634146341463413,
+            1.2195121951219512
+          ],
+          "leave_one_symbol_range_pp": [
+            -8.641975308641975,
+            -1.1904761904761905
+          ]
+        },
+        "OPPOSITE_PRIOR4": {
+          "n": 92,
+          "difference_pp": 17.391304347826086,
+          "equal_day_difference_pp": 13.418367346938776,
+          "positive_days": 5,
+          "negative_days": 3,
+          "tied_days": 6,
+          "leave_one_day_range_pp": [
+            10.714285714285714,
+            21.951219512195124
+          ],
+          "leave_one_symbol_range_pp": [
+            15.476190476190476,
+            20.73170731707317
+          ]
+        },
+        "ALWAYS_UP": {
+          "n": 92,
+          "difference_pp": -1.0869565217391304,
+          "equal_day_difference_pp": -3.545918367346939,
+          "positive_days": 5,
+          "negative_days": 5,
+          "tied_days": 4,
+          "leave_one_day_range_pp": [
+            -12.195121951219512,
+            4.878048780487805
+          ],
+          "leave_one_symbol_range_pp": [
+            -3.614457831325301,
+            2.4390243902439024
+          ]
+        },
+        "ALWAYS_DOWN": {
+          "n": 92,
+          "difference_pp": 14.130434782608695,
+          "equal_day_difference_pp": 11.760204081632654,
+          "positive_days": 7,
+          "negative_days": 5,
+          "tied_days": 2,
+          "leave_one_day_range_pp": [
+            5.952380952380952,
+            23.809523809523807
+          ],
+          "leave_one_symbol_range_pp": [
+            12.048192771084338,
+            15.66265060240964
+          ]
+        }
+      }
+    }
+  }
+}

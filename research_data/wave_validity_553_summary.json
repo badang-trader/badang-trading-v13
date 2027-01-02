@@ -1,0 +1,206 @@
+{
+  "windows": 720,
+  "parent_checks": 1440,
+  "frame_status": {
+    "1D/AVAILABLE": 720,
+    "4H/AVAILABLE": 720
+  },
+  "candidate_states": {
+    "1D/IMPULSE/ACTIVE_HYPOTHESIS": 264,
+    "1D/IMPULSE/BROKEN_ORIGIN": 4,
+    "1D/PULLBACK/ACTIVE_HYPOTHESIS": 338,
+    "1D/PULLBACK/BROKEN_ORIGIN": 4,
+    "1D/PULLBACK/EXTENDED_PAST_END": 38,
+    "4H/IMPULSE/ACTIVE_HYPOTHESIS": 215,
+    "4H/IMPULSE/BROKEN_ORIGIN": 7,
+    "4H/IMPULSE/NO_NEWER_CLOSED_1H": 74,
+    "4H/PULLBACK/ACTIVE_HYPOTHESIS": 226,
+    "4H/PULLBACK/BROKEN_ORIGIN": 3,
+    "4H/PULLBACK/EXTENDED_PAST_END": 14,
+    "4H/PULLBACK/NO_NEWER_CLOSED_1H": 81
+  },
+  "prior_pullback_candidates_compared": 176,
+  "examples": [
+    {
+      "period": "A",
+      "symbol": "BTCUSDT",
+      "as_of_ms": 1793761200000,
+      "frame": "4H",
+      "kind": "IMPULSE",
+      "wave": 3,
+      "direction": "UP",
+      "known_at_ms": 1793736000000,
+      "state": "BROKEN_ORIGIN",
+      "trigger_level": 76372.4,
+      "structural_level": 76253.0,
+      "wave_end": null,
+      "first_trigger_touch": {
+        "close_ms": 1793761200000,
+        "observed_price": 76128.1,
+        "level": 76372.4
+      },
+      "first_structural_touch": {
+        "close_ms": 1793761200000,
+        "observed_price": 76128.1,
+        "level": 76253.0
+      },
+      "first_end_extension": null,
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "BTCUSDT",
+      "as_of_ms": 1793761200000,
+      "frame": "4H",
+      "kind": "PULLBACK",
+      "wave": 2,
+      "direction": "DOWN",
+      "known_at_ms": 1793736000000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 78819.5,
+      "structural_level": 78819.5,
+      "wave_end": 76372.4,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793761200000,
+        "observed_price": 76128.1,
+        "level": 76372.4
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "BTCUSDT",
+      "as_of_ms": 1793761200000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 2,
+      "direction": "DOWN",
+      "known_at_ms": 1793721600000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 81934.4,
+      "structural_level": 81934.4,
+      "wave_end": 76253.0,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793761200000,
+        "observed_price": 76128.1,
+        "level": 76253.0
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "BTCUSDT",
+      "as_of_ms": 1793761200000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 4,
+      "direction": "DOWN",
+      "known_at_ms": 1793721600000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 79170.3,
+      "structural_level": 79170.3,
+      "wave_end": 76253.0,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793761200000,
+        "observed_price": 76128.1,
+        "level": 76253.0
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "SOLUSDT",
+      "as_of_ms": 1793664000000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 2,
+      "direction": "DOWN",
+      "known_at_ms": 1793635200000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 103.817,
+      "structural_level": 103.817,
+      "wave_end": 92.253,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793642400000,
+        "observed_price": 91.507,
+        "level": 92.253
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "SOLUSDT",
+      "as_of_ms": 1793664000000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 4,
+      "direction": "DOWN",
+      "known_at_ms": 1793635200000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 98.552,
+      "structural_level": 98.552,
+      "wave_end": 92.253,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793642400000,
+        "observed_price": 91.507,
+        "level": 92.253
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "SOLUSDT",
+      "as_of_ms": 1793667600000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 2,
+      "direction": "DOWN",
+      "known_at_ms": 1793635200000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 103.817,
+      "structural_level": 103.817,
+      "wave_end": 92.253,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793642400000,
+        "observed_price": 91.507,
+        "level": 92.253
+      },
+      "same_candle_both": false
+    },
+    {
+      "period": "A",
+      "symbol": "SOLUSDT",
+      "as_of_ms": 1793667600000,
+      "frame": "1D",
+      "kind": "PULLBACK",
+      "wave": 4,
+      "direction": "DOWN",
+      "known_at_ms": 1793635200000,
+      "state": "EXTENDED_PAST_END",
+      "trigger_level": 98.552,
+      "structural_level": 98.552,
+      "wave_end": 92.253,
+      "first_trigger_touch": null,
+      "first_structural_touch": null,
+      "first_end_extension": {
+        "close_ms": 1793642400000,
+        "observed_price": 91.507,
+        "level": 92.253
+      },
+      "same_candle_both": false
+    }
+  ],
+  "note": "Archived 5.52 sources; staggered hours overlap, not independent forecasts."
+}

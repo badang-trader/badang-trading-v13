@@ -1,0 +1,35 @@
+name: BADANG 5.52 fixed swing pullback study
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - research_swing_pullback_552.py
+      - test_swing_pullback_552.py
+      - .github/workflows/badang-swing-pullback-552.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_swing_alignment_550.py test_swing_prospective_551.py test_swing_pullback_552.py
+      - name: Fixed period pullback and MTF evidence
+        run: |
+          python research_swing_pullback_552.py --out-dir evidence552
+          sha256sum evidence552/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-552-fixed-pullback
+          path: evidence552/
+          if-no-files-found: error

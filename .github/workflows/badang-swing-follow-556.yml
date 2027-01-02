@@ -1,0 +1,84 @@
+name: BADANG 5.56 chained swing follow
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - research_swing_follow_556.py
+      - test_swing_follow_556.py
+      - .github/workflows/badang-swing-follow-556.yml
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Matured checkpoint (KST 08:00 / 20:00 on Jan 2, 2027)'
+        required: true
+        type: choice
+        options: ['12', '24']
+      twelve_sha256:
+        description: 'For 24h: committed 12h archive SHA256'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  offline:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_swing_follow_556 test_swing_follow_554 test_swing_prospective_551 test_swing_pullback_552 test_swing_alignment_550
+      - name: Reverify immutable actual 4h archive offline
+        run: python research_swing_follow_554.py --frozen research_data/swing_prospective_551_20270101T1000Z.json.gz --verify research_data/swing_follow_554_4h.json.gz
+  mature-follow:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'badang-514-validation-ui-bridge'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+      STAGE: ${{ inputs.stage }}
+      TWELVE_SHA: ${{ inputs.twelve_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Explicit stage only, archived outcomes replayed without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$STAGE" == 12 || "$STAGE" == 24 ]]
+          mkdir -p evidence556
+          args=(--frozen research_data/swing_prospective_551_20270101T1000Z.json.gz --four research_data/swing_follow_554_4h.json.gz --stage "$STAGE")
+          if [[ "$STAGE" == 24 ]]; then
+            [[ "$TWELVE_SHA" =~ ^[0-9a-f]{64}$ ]]
+            args+=(--twelve research_data/swing_follow_556_12h.json.gz --twelve-sha256 "$TWELVE_SHA")
+          fi
+          archive="research_data/swing_follow_556_${STAGE}h.json.gz"
+          out="evidence556/swing_follow_556_${STAGE}h.json.gz"
+          if [[ -f "$archive" ]]; then
+            python research_swing_follow_556.py "${args[@]}" --verify "$archive"
+            cp "$archive" "$out"
+          else
+            python research_swing_follow_556.py "${args[@]}" --out "$out"
+          fi
+          sha256sum "$out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-556-${{ inputs.stage }}h-observation
+          path: evidence556/
+          if-no-files-found: error
