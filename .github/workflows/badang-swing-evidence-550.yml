@@ -1,0 +1,48 @@
+name: BADANG 5.50 swing and frozen-score evidence
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - research_swing_alignment_550.py
+      - test_swing_alignment_550.py
+      - .github/workflows/badang-swing-evidence-550.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swing-evidence:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_swing_alignment_550.py test_badang_forward_integrity_548.py test_badang_path_risk_549.py
+      - name: Recover pre-frozen 5.48 completed observations, then apply unchanged 5.49 risk protocol
+        run: |
+          mkdir -p evidence550
+          python research_score_prospective_548.py --follow research_data/score_prospective_548.json --out evidence550/score_prospective_548_follow_final.json
+          python research_path_risk_549.py --score-follow evidence550/score_prospective_548_follow_final.json --out evidence550/score_path_risk_549_final.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('evidence550/score_path_risk_549_final.json').read_text())
+          print(json.dumps({k:d[k] for k in ('ready','completed','pending','missing','groups','paired_by_mode')},indent=2))
+          assert d['ready']==d['completed']==20 and d['pending']==0 and not d['missing']
+          PY
+      - name: Fixed historical swing MTF comparison
+        if: success() || failure()
+        run: |
+          mkdir -p evidence550
+          python research_swing_alignment_550.py --out evidence550/swing_alignment_550.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-550-readonly-evidence
+          path: evidence550/
+          if-no-files-found: error

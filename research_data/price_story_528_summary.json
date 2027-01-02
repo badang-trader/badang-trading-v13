@@ -1,0 +1,2934 @@
+{
+  "meta": {
+    "start": 1798329600000,
+    "cutoff": 1798372217980,
+    "pairs": [
+      [
+        "BTCUSDT",
+        "15m"
+      ],
+      [
+        "BTCUSDT",
+        "1H"
+      ],
+      [
+        "ETHUSDT",
+        "15m"
+      ],
+      [
+        "ETHUSDT",
+        "1H"
+      ],
+      [
+        "XRPUSDT",
+        "15m"
+      ],
+      [
+        "XRPUSDT",
+        "1H"
+      ],
+      [
+        "SOLUSDT",
+        "15m"
+      ],
+      [
+        "SOLUSDT",
+        "1H"
+      ],
+      [
+        "DOGEUSDT",
+        "15m"
+      ],
+      [
+        "DOGEUSDT",
+        "1H"
+      ],
+      [
+        "ADAUSDT",
+        "15m"
+      ],
+      [
+        "ADAUSDT",
+        "1H"
+      ]
+    ]
+  },
+  "summary": {
+    "15m": {
+      "candidate_breakouts": 45,
+      "selected": 23,
+      "horizons": {
+        "1": {
+          "complete": 22,
+          "pending": 1,
+          "outside": 18,
+          "inside": 2,
+          "opposite": 2,
+          "any_opposite_close": 2,
+          "all_closes_outside": 18
+        },
+        "3": {
+          "complete": 22,
+          "pending": 1,
+          "outside": 14,
+          "inside": 4,
+          "opposite": 4,
+          "any_opposite_close": 5,
+          "all_closes_outside": 11
+        },
+        "6": {
+          "complete": 20,
+          "pending": 3,
+          "outside": 13,
+          "inside": 1,
+          "opposite": 6,
+          "any_opposite_close": 7,
+          "all_closes_outside": 9
+        }
+      },
+      "first_to_third": {
+        "HELD": {
+          "observed": 18,
+          "complete": 18,
+          "pending": 0,
+          "outside": 13,
+          "inside": 3,
+          "opposite": 2
+        },
+        "RETURNED": {
+          "observed": 4,
+          "complete": 4,
+          "pending": 0,
+          "outside": 1,
+          "inside": 1,
+          "opposite": 2
+        },
+        "EARLY_PENDING": {
+          "observed": 1,
+          "complete": 0,
+          "pending": 1,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      },
+      "third_to_sixth": {
+        "HELD": {
+          "observed": 11,
+          "complete": 11,
+          "pending": 0,
+          "outside": 9,
+          "inside": 1,
+          "opposite": 1
+        },
+        "RETURNED": {
+          "observed": 11,
+          "complete": 9,
+          "pending": 2,
+          "outside": 4,
+          "inside": 0,
+          "opposite": 5
+        },
+        "EARLY_PENDING": {
+          "observed": 1,
+          "complete": 0,
+          "pending": 1,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      }
+    },
+    "1H": {
+      "candidate_breakouts": 10,
+      "selected": 9,
+      "horizons": {
+        "1": {
+          "complete": 9,
+          "pending": 0,
+          "outside": 6,
+          "inside": 2,
+          "opposite": 1,
+          "any_opposite_close": 1,
+          "all_closes_outside": 6
+        },
+        "3": {
+          "complete": 6,
+          "pending": 3,
+          "outside": 4,
+          "inside": 1,
+          "opposite": 1,
+          "any_opposite_close": 1,
+          "all_closes_outside": 4
+        },
+        "6": {
+          "complete": 4,
+          "pending": 5,
+          "outside": 1,
+          "inside": 1,
+          "opposite": 2,
+          "any_opposite_close": 2,
+          "all_closes_outside": 1
+        }
+      },
+      "first_to_third": {
+        "HELD": {
+          "observed": 6,
+          "complete": 4,
+          "pending": 2,
+          "outside": 4,
+          "inside": 0,
+          "opposite": 0
+        },
+        "RETURNED": {
+          "observed": 3,
+          "complete": 2,
+          "pending": 1,
+          "outside": 0,
+          "inside": 1,
+          "opposite": 1
+        },
+        "EARLY_PENDING": {
+          "observed": 0,
+          "complete": 0,
+          "pending": 0,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      },
+      "third_to_sixth": {
+        "HELD": {
+          "observed": 4,
+          "complete": 2,
+          "pending": 2,
+          "outside": 1,
+          "inside": 0,
+          "opposite": 1
+        },
+        "RETURNED": {
+          "observed": 2,
+          "complete": 2,
+          "pending": 0,
+          "outside": 0,
+          "inside": 1,
+          "opposite": 1
+        },
+        "EARLY_PENDING": {
+          "observed": 3,
+          "complete": 0,
+          "pending": 3,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      }
+    },
+    "ALL": {
+      "candidate_breakouts": 55,
+      "selected": 32,
+      "horizons": {
+        "1": {
+          "complete": 31,
+          "pending": 1,
+          "outside": 24,
+          "inside": 4,
+          "opposite": 3,
+          "any_opposite_close": 3,
+          "all_closes_outside": 24
+        },
+        "3": {
+          "complete": 28,
+          "pending": 4,
+          "outside": 18,
+          "inside": 5,
+          "opposite": 5,
+          "any_opposite_close": 6,
+          "all_closes_outside": 15
+        },
+        "6": {
+          "complete": 24,
+          "pending": 8,
+          "outside": 14,
+          "inside": 2,
+          "opposite": 8,
+          "any_opposite_close": 9,
+          "all_closes_outside": 10
+        }
+      },
+      "first_to_third": {
+        "HELD": {
+          "observed": 24,
+          "complete": 22,
+          "pending": 2,
+          "outside": 17,
+          "inside": 3,
+          "opposite": 2
+        },
+        "RETURNED": {
+          "observed": 7,
+          "complete": 6,
+          "pending": 1,
+          "outside": 1,
+          "inside": 2,
+          "opposite": 3
+        },
+        "EARLY_PENDING": {
+          "observed": 1,
+          "complete": 0,
+          "pending": 1,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      },
+      "third_to_sixth": {
+        "HELD": {
+          "observed": 15,
+          "complete": 13,
+          "pending": 2,
+          "outside": 10,
+          "inside": 1,
+          "opposite": 2
+        },
+        "RETURNED": {
+          "observed": 13,
+          "complete": 11,
+          "pending": 2,
+          "outside": 4,
+          "inside": 1,
+          "opposite": 6
+        },
+        "EARLY_PENDING": {
+          "observed": 4,
+          "complete": 0,
+          "pending": 4,
+          "outside": 0,
+          "inside": 0,
+          "opposite": 0
+        }
+      }
+    }
+  },
+  "parts": [
+    {
+      "candidate_breakouts": 6,
+      "ambiguous_skipped": 1,
+      "overlap_skipped": 1,
+      "selected": 4,
+      "events": [
+        {
+          "event_open_ms": 1798332300000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 49280.0,
+            "lower": 49257.89535714286,
+            "upper": 49302.10464285714,
+            "pivot_open_ms": 1798315200000,
+            "known_at_ms": 1798318800000,
+            "frozen_at_ms": 1798332300000,
+            "reference_close": 49348.0,
+            "prior_mean_tr14": 147.36428571428664
+          },
+          "event_close": 49211.4,
+          "volume_ratio": 0.62017,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798334100000,
+                "close": 49189.9,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.04369,
+                "max_favorable_pct": 0.14346,
+                "max_adverse_pct": 0.05304,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798335900000,
+                "close": 49265.1,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.10912,
+                "max_favorable_pct": 0.14346,
+                "max_adverse_pct": 0.23775,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798338600000,
+                "close": 49164.0,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.09632,
+                "max_favorable_pct": 0.18573,
+                "max_adverse_pct": 0.39544,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 49211.4,
+            "event_close_ms": 1798333200000
+          }
+        },
+        {
+          "event_open_ms": 1798344900000,
+          "event_close_ms": 1798345800000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 49280.0,
+            "lower": 49261.702142857146,
+            "upper": 49298.297857142854,
+            "pivot_open_ms": 1798315200000,
+            "known_at_ms": 1798318800000,
+            "frozen_at_ms": 1798344900000,
+            "reference_close": 49336.7,
+            "prior_mean_tr14": 121.98571428571397
+          },
+          "event_close": 49225.7,
+          "volume_ratio": 0.73384,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798346700000,
+                "close": 49221.6,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.00833,
+                "max_favorable_pct": 0.10685,
+                "max_adverse_pct": 0.11417,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798348500000,
+                "close": 49190.6,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.0713,
+                "max_favorable_pct": 0.14342,
+                "max_adverse_pct": 0.11417,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798351200000,
+                "close": 49224.0,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.00345,
+                "max_favorable_pct": 0.14342,
+                "max_adverse_pct": 0.1162,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 49225.7,
+            "event_close_ms": 1798345800000
+          }
+        },
+        {
+          "event_open_ms": 1798353000000,
+          "event_close_ms": 1798353900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 49282.9,
+            "lower": 49270.361071428575,
+            "upper": 49295.43892857143,
+            "pivot_open_ms": 1798349400000,
+            "known_at_ms": 1798353000000,
+            "frozen_at_ms": 1798353000000,
+            "reference_close": 49225.8,
+            "prior_mean_tr14": 83.59285714285683
+          },
+          "event_close": 49316.8,
+          "volume_ratio": 1.52174,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798354800000,
+                "close": 49305.8,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.0223,
+                "max_favorable_pct": 0.03873,
+                "max_adverse_pct": 0.07016,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798356600000,
+                "close": 49515.0,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.40189,
+                "max_favorable_pct": 0.60831,
+                "max_adverse_pct": 0.07016,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798359300000,
+                "close": 49632.1,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.63934,
+                "max_favorable_pct": 0.68638,
+                "max_adverse_pct": 0.07016,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 49316.8,
+            "event_close_ms": 1798353900000
+          }
+        },
+        {
+          "event_open_ms": 1798359300000,
+          "event_close_ms": 1798360200000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 49716.4,
+            "lower": 49700.209642857146,
+            "upper": 49732.59035714286,
+            "pivot_open_ms": 1798309800000,
+            "known_at_ms": 1798313400000,
+            "frozen_at_ms": 1798359300000,
+            "reference_close": 49632.1,
+            "prior_mean_tr14": 107.9357142857147
+          },
+          "event_close": 49750.0,
+          "volume_ratio": 5.41198,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798361100000,
+                "close": 49782.5,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.06533,
+                "max_favorable_pct": 0.11156,
+                "max_adverse_pct": 0.20101,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798362900000,
+                "close": 49828.7,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.15819,
+                "max_favorable_pct": 0.19497,
+                "max_adverse_pct": 0.20101,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798365600000,
+                "close": 49653.8,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.19337,
+                "max_favorable_pct": 0.36382,
+                "max_adverse_pct": 0.20784,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 6,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 49750.0,
+            "event_close_ms": 1798360200000
+          }
+        }
+      ],
+      "symbol": "BTCUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 2,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 1,
+      "selected": 1,
+      "events": [
+        {
+          "event_open_ms": 1798354800000,
+          "event_close_ms": 1798358400000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 49450.0,
+            "lower": 49414.5625,
+            "upper": 49485.4375,
+            "pivot_open_ms": 1798329600000,
+            "known_at_ms": 1798344000000,
+            "frozen_at_ms": 1798354800000,
+            "reference_close": 49305.8,
+            "prior_mean_tr14": 236.2500000000005
+          },
+          "event_close": 49584.5,
+          "volume_ratio": 2.13681,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798362000000,
+                "close": 49740.5,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.31461,
+                "max_favorable_pct": 0.57578,
+                "max_adverse_pct": 0.14662,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798369200000,
+                "close": 49761.2,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.35636,
+                "max_favorable_pct": 0.69881,
+                "max_adverse_pct": 0.14662,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 3,
+                "due_close_ms": 1798380000000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 49584.5,
+            "event_close_ms": 1798358400000
+          }
+        }
+      ],
+      "symbol": "BTCUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 7,
+      "ambiguous_skipped": 1,
+      "overlap_skipped": 4,
+      "selected": 2,
+      "events": [
+        {
+          "event_open_ms": 1798334100000,
+          "event_close_ms": 1798335000000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 1578.22,
+            "lower": 1577.5909642857143,
+            "upper": 1578.8490357142857,
+            "pivot_open_ms": 1798282800000,
+            "known_at_ms": 1798286400000,
+            "frozen_at_ms": 1798334100000,
+            "reference_close": 1576.07,
+            "prior_mean_tr14": 4.193571428571431
+          },
+          "event_close": 1580.17,
+          "volume_ratio": 1.08904,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798335900000,
+                "close": 1579.33,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.05316,
+                "max_favorable_pct": 0.05253,
+                "max_adverse_pct": 0.09872,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798337700000,
+                "close": 1577.96,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.13986,
+                "max_favorable_pct": 0.24175,
+                "max_adverse_pct": 0.22086,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798340400000,
+                "close": 1575.6,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.28921,
+                "max_favorable_pct": 0.24175,
+                "max_adverse_pct": 0.41198,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 4,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 1580.17,
+            "event_close_ms": 1798335000000
+          }
+        },
+        {
+          "event_open_ms": 1798353000000,
+          "event_close_ms": 1798353900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 1579.81,
+            "lower": 1579.4244999999999,
+            "upper": 1580.1955,
+            "pivot_open_ms": 1798349400000,
+            "known_at_ms": 1798353000000,
+            "frozen_at_ms": 1798353000000,
+            "reference_close": 1577.02,
+            "prior_mean_tr14": 2.5700000000000176
+          },
+          "event_close": 1580.91,
+          "volume_ratio": 0.98708,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798354800000,
+                "close": 1581.58,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.04238,
+                "max_favorable_pct": 0.10564,
+                "max_adverse_pct": 0.03416,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798356600000,
+                "close": 1585.6,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.29666,
+                "max_favorable_pct": 0.53007,
+                "max_adverse_pct": 0.03416,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798359300000,
+                "close": 1592.35,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.72363,
+                "max_favorable_pct": 1.1253,
+                "max_adverse_pct": 0.03416,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 1580.91,
+            "event_close_ms": 1798353900000
+          }
+        }
+      ],
+      "symbol": "ETHUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 1,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 0,
+      "selected": 1,
+      "events": [
+        {
+          "event_open_ms": 1798354800000,
+          "event_close_ms": 1798358400000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 1583.99,
+            "lower": 1582.8242857142857,
+            "upper": 1585.1557142857143,
+            "pivot_open_ms": 1798336800000,
+            "known_at_ms": 1798351200000,
+            "frozen_at_ms": 1798354800000,
+            "reference_close": 1581.58,
+            "prior_mean_tr14": 7.771428571428552
+          },
+          "event_close": 1590.09,
+          "volume_ratio": 3.04411,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798362000000,
+                "close": 1598.38,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.52135,
+                "max_favorable_pct": 0.71128,
+                "max_adverse_pct": 0.12452,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798369200000,
+                "close": 1591.6,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.09496,
+                "max_favorable_pct": 0.75782,
+                "max_adverse_pct": 0.12452,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 3,
+                "due_close_ms": 1798380000000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 1590.09,
+            "event_close_ms": 1798358400000
+          }
+        }
+      ],
+      "symbol": "ETHUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 10,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 6,
+      "selected": 4,
+      "events": [
+        {
+          "event_open_ms": 1798332300000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.8021,
+            "lower": 0.801725,
+            "upper": 0.802475,
+            "pivot_open_ms": 1798306200000,
+            "known_at_ms": 1798309800000,
+            "frozen_at_ms": 1798332300000,
+            "reference_close": 0.803,
+            "prior_mean_tr14": 0.00250000000000001
+          },
+          "event_close": 0.8005,
+          "volume_ratio": 0.78499,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798334100000,
+                "close": 0.7999,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.07495,
+                "max_favorable_pct": 0.1624,
+                "max_adverse_pct": 0.03748,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798335900000,
+                "close": 0.8015,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.12492,
+                "max_favorable_pct": 0.1624,
+                "max_adverse_pct": 0.22486,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798338600000,
+                "close": 0.7987,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.22486,
+                "max_favorable_pct": 0.38726,
+                "max_adverse_pct": 0.49969,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.8005,
+            "event_close_ms": 1798333200000
+          }
+        },
+        {
+          "event_open_ms": 1798344000000,
+          "event_close_ms": 1798344900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.8045,
+            "lower": 0.8041496428571429,
+            "upper": 0.8048503571428571,
+            "pivot_open_ms": 1798336800000,
+            "known_at_ms": 1798340400000,
+            "frozen_at_ms": 1798344000000,
+            "reference_close": 0.8028,
+            "prior_mean_tr14": 0.0023357142857142743
+          },
+          "event_close": 0.8049,
+          "volume_ratio": 3.61636,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798345800000,
+                "close": 0.8023,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.32302,
+                "max_favorable_pct": 0.0,
+                "max_adverse_pct": 0.37272,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798347600000,
+                "close": 0.8018,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.38514,
+                "max_favorable_pct": 0.0,
+                "max_adverse_pct": 0.50938,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798350300000,
+                "close": 0.8022,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.33545,
+                "max_favorable_pct": 0.0,
+                "max_adverse_pct": 0.50938,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.8049,
+            "event_close_ms": 1798344900000
+          }
+        },
+        {
+          "event_open_ms": 1798351200000,
+          "event_close_ms": 1798352100000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.8021,
+            "lower": 0.8018139285714286,
+            "upper": 0.8023860714285714,
+            "pivot_open_ms": 1798306200000,
+            "known_at_ms": 1798309800000,
+            "frozen_at_ms": 1798351200000,
+            "reference_close": 0.8026,
+            "prior_mean_tr14": 0.0019071428571428612
+          },
+          "event_close": 0.8012,
+          "volume_ratio": 0.82449,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798353000000,
+                "close": 0.8014,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.02496,
+                "max_favorable_pct": 0.02496,
+                "max_adverse_pct": 0.11233,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798354800000,
+                "close": 0.8028,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.1997,
+                "max_favorable_pct": 0.02496,
+                "max_adverse_pct": 0.31203,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 2,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798357500000,
+                "close": 0.8077,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.81128,
+                "max_favorable_pct": 0.02496,
+                "max_adverse_pct": 0.94858,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 2,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.8012,
+            "event_close_ms": 1798352100000
+          }
+        },
+        {
+          "event_open_ms": 1798366500000,
+          "event_close_ms": 1798367400000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.8057,
+            "lower": 0.8053260714285714,
+            "upper": 0.8060739285714286,
+            "pivot_open_ms": 1798322400000,
+            "known_at_ms": 1798326000000,
+            "frozen_at_ms": 1798366500000,
+            "reference_close": 0.8051,
+            "prior_mean_tr14": 0.002492857142857138
+          },
+          "event_close": 0.8066,
+          "volume_ratio": 0.53871,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798368300000,
+                "close": 0.8062,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.04959,
+                "max_favorable_pct": 0.12398,
+                "max_adverse_pct": 0.14877,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798370100000,
+                "close": 0.8063,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.03719,
+                "max_favorable_pct": 0.19836,
+                "max_adverse_pct": 0.21076,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 2,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 5,
+                "due_close_ms": 1798372800000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.8066,
+            "event_close_ms": 1798367400000
+          }
+        }
+      ],
+      "symbol": "XRPUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 1,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 0,
+      "selected": 1,
+      "events": [
+        {
+          "event_open_ms": 1798329600000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.8021,
+            "lower": 0.8013928571428571,
+            "upper": 0.8028071428571429,
+            "pivot_open_ms": 1798304400000,
+            "known_at_ms": 1798318800000,
+            "frozen_at_ms": 1798329600000,
+            "reference_close": 0.8044,
+            "prior_mean_tr14": 0.004714285714285711
+          },
+          "event_close": 0.8005,
+          "volume_ratio": 0.50497,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798336800000,
+                "close": 0.8023,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.22486,
+                "max_favorable_pct": 0.1624,
+                "max_adverse_pct": 0.3123,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798344000000,
+                "close": 0.8028,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.28732,
+                "max_favorable_pct": 0.44972,
+                "max_adverse_pct": 0.49969,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798354800000,
+                "close": 0.8028,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.28732,
+                "max_favorable_pct": 0.44972,
+                "max_adverse_pct": 0.68707,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.8005,
+            "event_close_ms": 1798333200000
+          }
+        }
+      ],
+      "symbol": "XRPUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 7,
+      "ambiguous_skipped": 1,
+      "overlap_skipped": 2,
+      "selected": 4,
+      "events": [
+        {
+          "event_open_ms": 1798332300000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 59.874,
+            "lower": 59.84552142857143,
+            "upper": 59.902478571428574,
+            "pivot_open_ms": 1798301700000,
+            "known_at_ms": 1798305300000,
+            "frozen_at_ms": 1798332300000,
+            "reference_close": 59.923,
+            "prior_mean_tr14": 0.18985714285714397
+          },
+          "event_close": 59.703,
+          "volume_ratio": 2.31384,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798334100000,
+                "close": 59.672,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.05192,
+                "max_favorable_pct": 0.13567,
+                "max_adverse_pct": 0.0804,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798335900000,
+                "close": 59.799,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.1608,
+                "max_favorable_pct": 0.13567,
+                "max_adverse_pct": 0.29647,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798338600000,
+                "close": 59.513,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.31824,
+                "max_favorable_pct": 0.54269,
+                "max_adverse_pct": 0.47736,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 59.703,
+            "event_close_ms": 1798333200000
+          }
+        },
+        {
+          "event_open_ms": 1798344900000,
+          "event_close_ms": 1798345800000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 59.874,
+            "lower": 59.84445,
+            "upper": 59.90355,
+            "pivot_open_ms": 1798301700000,
+            "known_at_ms": 1798305300000,
+            "frozen_at_ms": 1798344900000,
+            "reference_close": 59.948,
+            "prior_mean_tr14": 0.19699999999999968
+          },
+          "event_close": 59.827,
+          "volume_ratio": 0.27828,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798346700000,
+                "close": 59.872,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.07522,
+                "max_favorable_pct": 0.04513,
+                "max_adverse_pct": 0.17049,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798348500000,
+                "close": 59.868,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.06853,
+                "max_favorable_pct": 0.11199,
+                "max_adverse_pct": 0.21395,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798351200000,
+                "close": 59.929,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.17049,
+                "max_favorable_pct": 0.11199,
+                "max_adverse_pct": 0.33931,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 4,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 59.827,
+            "event_close_ms": 1798345800000
+          }
+        },
+        {
+          "event_open_ms": 1798353000000,
+          "event_close_ms": 1798353900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 59.988,
+            "lower": 59.96652857142857,
+            "upper": 60.00947142857143,
+            "pivot_open_ms": 1798336800000,
+            "known_at_ms": 1798340400000,
+            "frozen_at_ms": 1798353000000,
+            "reference_close": 59.849,
+            "prior_mean_tr14": 0.143142857142857
+          },
+          "event_close": 60.051,
+          "volume_ratio": 1.41548,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798354800000,
+                "close": 60.041,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.01665,
+                "max_favorable_pct": 0.04663,
+                "max_adverse_pct": 0.06828,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798356600000,
+                "close": 60.184,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.22148,
+                "max_favorable_pct": 0.41132,
+                "max_adverse_pct": 0.06828,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798359300000,
+                "close": 60.27,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.36469,
+                "max_favorable_pct": 0.60782,
+                "max_adverse_pct": 0.06828,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 60.051,
+            "event_close_ms": 1798353900000
+          }
+        },
+        {
+          "event_open_ms": 1798359300000,
+          "event_close_ms": 1798360200000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 60.308,
+            "lower": 60.284417857142856,
+            "upper": 60.331582142857144,
+            "pivot_open_ms": 1798317000000,
+            "known_at_ms": 1798320600000,
+            "frozen_at_ms": 1798359300000,
+            "reference_close": 60.27,
+            "prior_mean_tr14": 0.15721428571428575
+          },
+          "event_close": 60.512,
+          "volume_ratio": 3.67394,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798361100000,
+                "close": 60.519,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.01157,
+                "max_favorable_pct": 0.07437,
+                "max_adverse_pct": 0.20327,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798362900000,
+                "close": 60.489,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.03801,
+                "max_favorable_pct": 0.07437,
+                "max_adverse_pct": 0.20327,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798365600000,
+                "close": 60.285,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.37513,
+                "max_favorable_pct": 0.14873,
+                "max_adverse_pct": 0.38505,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 5
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 60.512,
+            "event_close_ms": 1798360200000
+          }
+        }
+      ],
+      "symbol": "SOLUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 2,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 0,
+      "selected": 2,
+      "events": [
+        {
+          "event_open_ms": 1798329600000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 59.874,
+            "lower": 59.821853571428576,
+            "upper": 59.92614642857143,
+            "pivot_open_ms": 1798300800000,
+            "known_at_ms": 1798315200000,
+            "frozen_at_ms": 1798329600000,
+            "reference_close": 59.936,
+            "prior_mean_tr14": 0.3476428571428575
+          },
+          "event_close": 59.703,
+          "volume_ratio": 0.81889,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798336800000,
+                "close": 59.8,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.16247,
+                "max_favorable_pct": 0.13567,
+                "max_adverse_pct": 0.29647,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798344000000,
+                "close": 59.798,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.15912,
+                "max_favorable_pct": 0.54269,
+                "max_adverse_pct": 0.47736,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798354800000,
+                "close": 60.041,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.56614,
+                "max_favorable_pct": 0.54269,
+                "max_adverse_pct": 0.79393,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 5,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 59.703,
+            "event_close_ms": 1798333200000
+          }
+        },
+        {
+          "event_open_ms": 1798358400000,
+          "event_close_ms": 1798362000000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 60.324,
+            "lower": 60.26974285714285,
+            "upper": 60.378257142857144,
+            "pivot_open_ms": 1798282800000,
+            "known_at_ms": 1798297200000,
+            "frozen_at_ms": 1798358400000,
+            "reference_close": 60.234,
+            "prior_mean_tr14": 0.3617142857142862
+          },
+          "event_close": 60.471,
+          "volume_ratio": 2.0597,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798365600000,
+                "close": 60.285,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.30759,
+                "max_favorable_pct": 0.21663,
+                "max_adverse_pct": 0.31751,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 3,
+                "available_bars": 2,
+                "due_close_ms": 1798372800000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 2,
+                "due_close_ms": 1798383600000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 60.471,
+            "event_close_ms": 1798362000000
+          }
+        }
+      ],
+      "symbol": "SOLUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 6,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 2,
+      "selected": 4,
+      "events": [
+        {
+          "event_open_ms": 1798333200000,
+          "event_close_ms": 1798334100000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.04856,
+            "lower": 0.048538785714285715,
+            "upper": 0.04858121428571428,
+            "pivot_open_ms": 1798324200000,
+            "known_at_ms": 1798327800000,
+            "frozen_at_ms": 1798333200000,
+            "reference_close": 0.04863,
+            "prior_mean_tr14": 0.00014142857142857162
+          },
+          "event_close": 0.04853,
+          "volume_ratio": 1.51546,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798335000000,
+                "close": 0.04867,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.28848,
+                "max_favorable_pct": 0.04121,
+                "max_adverse_pct": 0.30909,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798336800000,
+                "close": 0.04859,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.12363,
+                "max_favorable_pct": 0.04121,
+                "max_adverse_pct": 0.32969,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798339500000,
+                "close": 0.04837,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.32969,
+                "max_favorable_pct": 0.7212,
+                "max_adverse_pct": 0.3503,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.04853,
+            "event_close_ms": 1798334100000
+          }
+        },
+        {
+          "event_open_ms": 1798344900000,
+          "event_close_ms": 1798345800000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.04846,
+            "lower": 0.048436428571428575,
+            "upper": 0.04848357142857143,
+            "pivot_open_ms": 1798333200000,
+            "known_at_ms": 1798336800000,
+            "frozen_at_ms": 1798344900000,
+            "reference_close": 0.04852,
+            "prior_mean_tr14": 0.00015714285714285816
+          },
+          "event_close": 0.0484,
+          "volume_ratio": 1.0974,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798346700000,
+                "close": 0.04844,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.08264,
+                "max_favorable_pct": 0.08264,
+                "max_adverse_pct": 0.14463,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798348500000,
+                "close": 0.04843,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.06198,
+                "max_favorable_pct": 0.14463,
+                "max_adverse_pct": 0.14463,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798351200000,
+                "close": 0.04843,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.06198,
+                "max_favorable_pct": 0.14463,
+                "max_adverse_pct": 0.16529,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.0484,
+            "event_close_ms": 1798345800000
+          }
+        },
+        {
+          "event_open_ms": 1798353900000,
+          "event_close_ms": 1798354800000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.04857,
+            "lower": 0.04855414285714286,
+            "upper": 0.048585857142857146,
+            "pivot_open_ms": 1798344000000,
+            "known_at_ms": 1798347600000,
+            "frozen_at_ms": 1798353900000,
+            "reference_close": 0.04853,
+            "prior_mean_tr14": 0.00010571428571428636
+          },
+          "event_close": 0.0486,
+          "volume_ratio": 0.32211,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798355700000,
+                "close": 0.04876,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.32922,
+                "max_favorable_pct": 0.47325,
+                "max_adverse_pct": 0.0,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798357500000,
+                "close": 0.0489,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.61728,
+                "max_favorable_pct": 0.72016,
+                "max_adverse_pct": 0.0,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798360200000,
+                "close": 0.04903,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.88477,
+                "max_favorable_pct": 0.88477,
+                "max_adverse_pct": 0.0,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.0486,
+            "event_close_ms": 1798354800000
+          }
+        },
+        {
+          "event_open_ms": 1798366500000,
+          "event_close_ms": 1798367400000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.0487,
+            "lower": 0.048675892857142855,
+            "upper": 0.048724107142857145,
+            "pivot_open_ms": 1798336800000,
+            "known_at_ms": 1798340400000,
+            "frozen_at_ms": 1798366500000,
+            "reference_close": 0.04867,
+            "prior_mean_tr14": 0.00016071428571428535
+          },
+          "event_close": 0.04878,
+          "volume_ratio": 0.75743,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798368300000,
+                "close": 0.04876,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.041,
+                "max_favorable_pct": 0.123,
+                "max_adverse_pct": 0.082,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798370100000,
+                "close": 0.0487,
+                "close_position": "INSIDE",
+                "directional_close_pct": -0.164,
+                "max_favorable_pct": 0.123,
+                "max_adverse_pct": 0.246,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 2
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 5,
+                "due_close_ms": 1798372800000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.04878,
+            "event_close_ms": 1798367400000
+          }
+        }
+      ],
+      "symbol": "DOGEUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 2,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 0,
+      "selected": 2,
+      "events": [
+        {
+          "event_open_ms": 1798329600000,
+          "event_close_ms": 1798333200000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.04882,
+            "lower": 0.04877575,
+            "upper": 0.048864250000000005,
+            "pivot_open_ms": 1798257600000,
+            "known_at_ms": 1798272000000,
+            "frozen_at_ms": 1798329600000,
+            "reference_close": 0.0489,
+            "prior_mean_tr14": 0.00029499999999999915
+          },
+          "event_close": 0.04863,
+          "volume_ratio": 0.82748,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798336800000,
+                "close": 0.04859,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.08225,
+                "max_favorable_pct": 0.34958,
+                "max_adverse_pct": 0.12338,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798344000000,
+                "close": 0.04845,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.37014,
+                "max_favorable_pct": 0.92535,
+                "max_adverse_pct": 0.14394,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798354800000,
+                "close": 0.0486,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.06169,
+                "max_favorable_pct": 0.92535,
+                "max_adverse_pct": 0.14394,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.04863,
+            "event_close_ms": 1798333200000
+          }
+        },
+        {
+          "event_open_ms": 1798362000000,
+          "event_close_ms": 1798365600000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.04882,
+            "lower": 0.04877564285714286,
+            "upper": 0.04886435714285715,
+            "pivot_open_ms": 1798257600000,
+            "known_at_ms": 1798272000000,
+            "frozen_at_ms": 1798362000000,
+            "reference_close": 0.04887,
+            "prior_mean_tr14": 0.00029571428571428457
+          },
+          "event_close": 0.04872,
+          "volume_ratio": 0.98619,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798369200000,
+                "close": 0.0487,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.04105,
+                "max_favorable_pct": 0.32841,
+                "max_adverse_pct": 0.24631,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 3,
+                "available_bars": 1,
+                "due_close_ms": 1798376400000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 1,
+                "due_close_ms": 1798387200000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.04872,
+            "event_close_ms": 1798365600000
+          }
+        }
+      ],
+      "symbol": "DOGEUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 9,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 4,
+      "selected": 5,
+      "events": [
+        {
+          "event_open_ms": 1798329600000,
+          "event_close_ms": 1798330500000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.1268,
+            "lower": 0.12672392857142856,
+            "upper": 0.12687607142857144,
+            "pivot_open_ms": 1798306200000,
+            "known_at_ms": 1798309800000,
+            "frozen_at_ms": 1798329600000,
+            "reference_close": 0.1269,
+            "prior_mean_tr14": 0.0005071428571428588
+          },
+          "event_close": 0.1265,
+          "volume_ratio": 0.85673,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798331400000,
+                "close": 0.1266,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.07905,
+                "max_favorable_pct": 0.07905,
+                "max_adverse_pct": 0.23715,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798333200000,
+                "close": 0.126,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.39526,
+                "max_favorable_pct": 0.39526,
+                "max_adverse_pct": 0.23715,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798335900000,
+                "close": 0.1263,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.1581,
+                "max_favorable_pct": 0.55336,
+                "max_adverse_pct": 0.23715,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.1265,
+            "event_close_ms": 1798330500000
+          }
+        },
+        {
+          "event_open_ms": 1798344900000,
+          "event_close_ms": 1798345800000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.1265,
+            "lower": 0.1264325,
+            "upper": 0.1265675,
+            "pivot_open_ms": 1798295400000,
+            "known_at_ms": 1798299000000,
+            "frozen_at_ms": 1798344900000,
+            "reference_close": 0.1266,
+            "prior_mean_tr14": 0.00044999999999999804
+          },
+          "event_close": 0.1263,
+          "volume_ratio": 0.28994,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798346700000,
+                "close": 0.1264,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.07918,
+                "max_favorable_pct": 0.23753,
+                "max_adverse_pct": 0.15835,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798348500000,
+                "close": 0.1261,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.15835,
+                "max_favorable_pct": 0.23753,
+                "max_adverse_pct": 0.15835,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798351200000,
+                "close": 0.1264,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": -0.07918,
+                "max_favorable_pct": 0.23753,
+                "max_adverse_pct": 0.15835,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.1263,
+            "event_close_ms": 1798345800000
+          }
+        },
+        {
+          "event_open_ms": 1798353000000,
+          "event_close_ms": 1798353900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.1267,
+            "lower": 0.12664964285714286,
+            "upper": 0.12675035714285715,
+            "pivot_open_ms": 1798336800000,
+            "known_at_ms": 1798340400000,
+            "frozen_at_ms": 1798353000000,
+            "reference_close": 0.1265,
+            "prior_mean_tr14": 0.0003357142857142864
+          },
+          "event_close": 0.127,
+          "volume_ratio": 2.20012,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798354800000,
+                "close": 0.1271,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.07874,
+                "max_favorable_pct": 0.07874,
+                "max_adverse_pct": 0.07874,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798356600000,
+                "close": 0.1271,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.07874,
+                "max_favorable_pct": 0.62992,
+                "max_adverse_pct": 0.07874,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798359300000,
+                "close": 0.1274,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.31496,
+                "max_favorable_pct": 0.62992,
+                "max_adverse_pct": 0.07874,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.127,
+            "event_close_ms": 1798353900000
+          }
+        },
+        {
+          "event_open_ms": 1798359300000,
+          "event_close_ms": 1798360200000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.1278,
+            "lower": 0.12774535714285715,
+            "upper": 0.12785464285714285,
+            "pivot_open_ms": 1798354800000,
+            "known_at_ms": 1798358400000,
+            "frozen_at_ms": 1798359300000,
+            "reference_close": 0.1274,
+            "prior_mean_tr14": 0.0003642857142857158
+          },
+          "event_close": 0.1279,
+          "volume_ratio": 1.24933,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798361100000,
+                "close": 0.128,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.07819,
+                "max_favorable_pct": 0.15637,
+                "max_adverse_pct": 0.15637,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798362900000,
+                "close": 0.1277,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.15637,
+                "max_favorable_pct": 0.15637,
+                "max_adverse_pct": 0.39093,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 3,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798365600000,
+                "close": 0.127,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.70367,
+                "max_favorable_pct": 0.15637,
+                "max_adverse_pct": 0.70367,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 3,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.1279,
+            "event_close_ms": 1798360200000
+          }
+        },
+        {
+          "event_open_ms": 1798371000000,
+          "event_close_ms": 1798371900000,
+          "state": "RESISTANCE_BREAK_CLOSE",
+          "level": {
+            "side": "RESISTANCE",
+            "pivot_price": 0.1268,
+            "lower": 0.12673785714285715,
+            "upper": 0.12686214285714284,
+            "pivot_open_ms": 1798344000000,
+            "known_at_ms": 1798347600000,
+            "frozen_at_ms": 1798371000000,
+            "reference_close": 0.1267,
+            "prior_mean_tr14": 0.00041428571428571426
+          },
+          "event_close": 0.127,
+          "volume_ratio": 0.9458,
+          "volume_cohort": "BELOW_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "15m",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 1,
+                "available_bars": 0,
+                "due_close_ms": 1798372800000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              },
+              "3": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 3,
+                "available_bars": 0,
+                "due_close_ms": 1798374600000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 0,
+                "due_close_ms": 1798377300000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "UP",
+            "event_close": 0.127,
+            "event_close_ms": 1798371900000
+          }
+        }
+      ],
+      "symbol": "ADAUSDT",
+      "timeframe": "15m",
+      "start_ms": 1798329600000,
+      "end_ms": 1798371900000,
+      "used_in_score": false
+    },
+    {
+      "candidate_breakouts": 2,
+      "ambiguous_skipped": 0,
+      "overlap_skipped": 0,
+      "selected": 2,
+      "events": [
+        {
+          "event_open_ms": 1798336800000,
+          "event_close_ms": 1798340400000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.1261,
+            "lower": 0.12597035714285712,
+            "upper": 0.12622964285714286,
+            "pivot_open_ms": 1798257600000,
+            "known_at_ms": 1798272000000,
+            "frozen_at_ms": 1798336800000,
+            "reference_close": 0.1265,
+            "prior_mean_tr14": 0.0008642857142857183
+          },
+          "event_close": 0.1257,
+          "volume_ratio": 1.23988,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798344000000,
+                "close": 0.1264,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.55688,
+                "max_favorable_pct": 0.23866,
+                "max_adverse_pct": 0.63644,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "3": {
+                "status": "AVAILABLE",
+                "required_bars": 3,
+                "available_bars": 3,
+                "due_close_ms": 1798351200000,
+                "close": 0.1264,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -0.55688,
+                "max_favorable_pct": 0.23866,
+                "max_adverse_pct": 0.8751,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              },
+              "6": {
+                "status": "AVAILABLE",
+                "required_bars": 6,
+                "available_bars": 6,
+                "due_close_ms": 1798362000000,
+                "close": 0.1278,
+                "close_position": "OPPOSITE_SIDE",
+                "directional_close_pct": -1.67064,
+                "max_favorable_pct": 0.23866,
+                "max_adverse_pct": 1.90931,
+                "all_closes_beyond_breakout": false,
+                "first_opposite_close_bar": 1,
+                "first_separate_touch_bar": 1
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.1257,
+            "event_close_ms": 1798340400000
+          }
+        },
+        {
+          "event_open_ms": 1798362000000,
+          "event_close_ms": 1798365600000,
+          "state": "SUPPORT_BREAK_CLOSE",
+          "level": {
+            "side": "SUPPORT",
+            "pivot_price": 0.1274,
+            "lower": 0.12726178571428573,
+            "upper": 0.1275382142857143,
+            "pivot_open_ms": 1798142400000,
+            "known_at_ms": 1798156800000,
+            "frozen_at_ms": 1798362000000,
+            "reference_close": 0.1278,
+            "prior_mean_tr14": 0.0009214285714285711
+          },
+          "event_close": 0.127,
+          "volume_ratio": 1.26164,
+          "volume_cohort": "AT_LEAST_PRIOR_MEAN",
+          "oi_change_pct": null,
+          "oi_source_period": "1h",
+          "outcome": {
+            "status": "OBSERVED_BREAKOUT_CLOSE",
+            "used_in_score": false,
+            "horizons": {
+              "1": {
+                "status": "AVAILABLE",
+                "required_bars": 1,
+                "available_bars": 1,
+                "due_close_ms": 1798369200000,
+                "close": 0.1266,
+                "close_position": "BEYOND_BREAKOUT_BOUNDARY",
+                "directional_close_pct": 0.31496,
+                "max_favorable_pct": 0.3937,
+                "max_adverse_pct": 0.0,
+                "all_closes_beyond_breakout": true,
+                "first_opposite_close_bar": null,
+                "first_separate_touch_bar": null
+              },
+              "3": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 3,
+                "available_bars": 1,
+                "due_close_ms": 1798376400000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              },
+              "6": {
+                "status": "PENDING_OR_MISSING_CLOSED_BARS",
+                "required_bars": 6,
+                "available_bars": 1,
+                "due_close_ms": 1798387200000,
+                "close_position": null,
+                "directional_close_pct": null,
+                "max_favorable_pct": null,
+                "max_adverse_pct": null
+              }
+            },
+            "measure_from": "EVENT_CLOSE",
+            "horizon_order": [
+              1,
+              3,
+              6
+            ],
+            "direction": "DOWN",
+            "event_close": 0.127,
+            "event_close_ms": 1798365600000
+          }
+        }
+      ],
+      "symbol": "ADAUSDT",
+      "timeframe": "1H",
+      "start_ms": 1798329600000,
+      "end_ms": 1798369200000,
+      "used_in_score": false
+    }
+  ],
+  "source_sha256": {
+    "BTCUSDT_15m.json": "486d22dfc4a50a55247ce87358d464beb6cdf7fb483873eff54b5a05b2c1990f",
+    "BTCUSDT_1H.json": "4691cdb7cca6092974666abfb5e80d9439253b63dca51d8dcdf5a48c92a9024b",
+    "ETHUSDT_15m.json": "c0da29c772dd817c9edb61672f9a4cced49478afed3b436ca347af9ff5833b0b",
+    "ETHUSDT_1H.json": "44b20d87a5e2b3bd5520d867d27012afd5831c6871af527fe9ccbd828c9ceec6",
+    "XRPUSDT_15m.json": "f95935bcf682659d346c8aea24dc70b967ec489d135a44a254792cdcdd25ad80",
+    "XRPUSDT_1H.json": "4a2663326a85b7098d816ec19f6cd4026286c82ba40b1ccbf28a2eb62b5a564b",
+    "SOLUSDT_15m.json": "d77985d3a86626f86caf51359fb5db76cc20aaaa5eed73432ab89ac5dcee0def",
+    "SOLUSDT_1H.json": "908516b34cc3199e3c493005e742140c635e8905fc5ff8e0bb4f530b5cd48edb",
+    "DOGEUSDT_15m.json": "084dbad5b75f719bdb40f049782f48e189e2c1ed1328bd47ef42ef5049098bed",
+    "DOGEUSDT_1H.json": "fb2a40ad5fe7ee1f6e1b2db2a4dc19070049d8eb27f226b345883f89dea9a303",
+    "ADAUSDT_15m.json": "f65b9fb6bdf2dd2d51e55c49459eaadd7f5b53ae5ef81d39213c040669b21c45",
+    "ADAUSDT_1H.json": "6fde74a6213c7fcb908fa544b3ab13659853b1c355729c9cebb4cf7861948ee9"
+  },
+  "score_changed": false,
+  "oi_validated": false,
+  "not_a_strategy_backtest": true,
+  "nonoverlap_within_market_frame": true,
+  "cross_market_dependence_possible": true
+}

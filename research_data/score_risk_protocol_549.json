@@ -1,0 +1,43 @@
+{
+  "protocol": {
+    "version": "5.49",
+    "parent_freeze_sha256": "7bf817701694e35fdf4c595840640a71440b2d966a600a7a8e162bc4956a71fa",
+    "reference": "first complete candle open after scan receipt; last of four closed candles",
+    "gross": "100 * side * (last close / first open - 1), unleveraged price movement",
+    "adverse": "max(0, - signed movement at most adverse observed low/high), not drawdown or stop loss",
+    "favorable": "max(0, signed movement at most favorable observed high/low)",
+    "roundtrip_cost_pct": [
+      0.0,
+      0.22,
+      0.44
+    ],
+    "cost_convention": "flat illustrative percentage of reference entry notional; no actual fees, spread, funding, fills or liquidation",
+    "adverse_thresholds_pct": [
+      0.5,
+      1.0
+    ],
+    "threshold_convention": "descriptive touch counts only, high-low order/actual fills unobserved",
+    "score_bins": [
+      "0-59",
+      "60-79",
+      "80-89",
+      "90-100"
+    ],
+    "scores": [
+      "technical_score",
+      "combined_score_524",
+      "opportunity_525"
+    ],
+    "include_nonreview_as_observations_only": true,
+    "side": "technical_side; abstain if unavailable or neutral",
+    "comparison": "recent 4-bar direction on identical nonneutral observations; reporting mode and time windows separately",
+    "no_score_change": true,
+    "no_orders": true,
+    "not_trade_return": true,
+    "secondary_protocol_after_window_open_possible_no_complete_outcome_read": true
+  },
+  "registered_ms": 1798629298224,
+  "earliest_due_ms": 1798632000000,
+  "window_already_started": true,
+  "protocol_sha256": "a00252213f7e308c150ee40f240421b5c7e9d83d03132a36e72b48183bb285bd"
+}

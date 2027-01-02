@@ -1,0 +1,78 @@
+name: BADANG 5.60 support resistance integrity and replay
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - 'badang_level_integrity_560.py'
+      - 'badang_level_rank_538.py'
+      - 'badang_reversal_path.py'
+      - 'test_level_integrity_560.py'
+      - 'research_level_replay_560.py'
+      - 'test_level_replay_560.py'
+      - 'check_live_level_560.py'
+      - '.github/workflows/badang-level-integrity-560.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m unittest -v test_level_integrity_560 test_level_replay_560 test_badang_level_rank_538 test_badang_level_strength_533 test_badang_level_context_534 test_compact_559 test_swing_context_555 test_swing_score_freeze_558
+  live_read_only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DATABASE_URL: ''
+      BADANG_TRADING_ENABLED: 'false'
+      BADANG_OI_COLLECTOR_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -r requirements.txt
+      - run: python check_live_level_560.py
+  historical_replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      DATABASE_URL: ''
+      BADANG_TRADING_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: git show a48aec385fd0572c066a2f36d5cf71c2014963f6:badang_level_rank_538.py > /tmp/baseline_level_rank_538.py
+      - run: python research_level_replay_560.py --out-dir evidence560 --baseline /tmp/baseline_level_rank_538.py
+      - run: |
+          mkdir -p verify560
+          python research_level_replay_560.py --out-dir verify560 --baseline /tmp/baseline_level_rank_538.py --reuse-source evidence560/sources.json.gz
+          cmp evidence560/summary.json verify560/summary.json
+          cmp evidence560/results.json.gz verify560/results.json.gz
+          sha256sum evidence560/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-level-integrity-560
+          path: evidence560/
+          if-no-files-found: error

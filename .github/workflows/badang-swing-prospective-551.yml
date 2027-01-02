@@ -1,0 +1,36 @@
+name: BADANG 5.51 prospective swing freeze
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - research_swing_prospective_551.py
+      - test_swing_prospective_551.py
+      - .github/workflows/badang-swing-prospective-551.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freeze:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v test_swing_alignment_550.py test_swing_prospective_551.py
+      - name: Freeze all 10 swing symbols before the future window
+        run: |
+          mkdir -p evidence551
+          python research_swing_prospective_551.py --out evidence551/swing_prospective_551_frozen.json.gz
+          sha256sum evidence551/swing_prospective_551_frozen.json.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-551-swing-freeze
+          path: evidence551/
+          if-no-files-found: error

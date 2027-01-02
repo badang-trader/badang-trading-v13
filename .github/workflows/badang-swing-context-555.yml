@@ -1,0 +1,63 @@
+name: BADANG 5.55 swing direction dashboard
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - 'badang_swing_context_555.py'
+      - 'test_swing_context_555.py'
+      - 'verify_swing_context_555.py'
+      - 'check_live_swing_555.py'
+      - 'app.py'
+      - 'badang_dashboard.py'
+      - '.github/workflows/badang-swing-context-555.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m unittest -v test_swing_context_555 test_wave_validity_553
+      - run: python verify_swing_context_555.py research_data > context555.json
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path('context555.json').read_text())
+          b=json.loads(Path('research_data/swing_context_555_summary.json').read_text())
+          assert a==b
+          print(json.dumps(a,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: badang-swing-direction-555
+          path: context555.json
+  live_read_only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DATABASE_URL: ''
+      BADANG_TRADING_ENABLED: 'false'
+      BADANG_OI_COLLECTOR_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python check_live_swing_555.py

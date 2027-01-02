@@ -1,0 +1,47 @@
+name: BADANG 5.57 actual 12h swing observation
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - .github/workflows/badang-swing-capture-557-12h.yml
+permissions:
+  contents: read
+jobs:
+  collect-12h:
+    if: github.ref_name == 'badang-514-validation-ui-bridge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Verify the existing immutable archive and acquire only the 12h stage
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence557
+          frozen=research_data/swing_prospective_551_20270101T1000Z.json.gz
+          four=research_data/swing_follow_554_4h.json.gz
+          archive=research_data/swing_follow_556_12h.json.gz
+          out=evidence557/swing_follow_556_12h.json.gz
+          if [[ -f "$archive" ]]; then
+            python research_swing_follow_556.py --frozen "$frozen" --four "$four" --stage 12 --verify "$archive"
+            cp "$archive" "$out"
+          else
+            # 5.56 guards against early or late collection and fixes endTime to stage 12.
+            python research_swing_follow_556.py --frozen "$frozen" --four "$four" --stage 12 --out "$out"
+          fi
+          sha256sum "$out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: badang-557-12h-observation
+          path: evidence557/
+          if-no-files-found: error

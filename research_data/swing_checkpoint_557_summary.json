@@ -1,0 +1,328 @@
+{
+  "archive12": "35ff75d8009dcc8e12853084e11712330c54a8a46a3dabb7cb5530be23d0546c",
+  "archive4": "1ad176a7c13d22ea19fd82f6af39949c638e254fec8be1561074f7b7f4e2a6de",
+  "common_symbols": 10,
+  "comparators": {
+    "1D_EMA": {
+      "12h": {
+        "accuracy": 0.9,
+        "correct": 9,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.7,
+        "correct": 7,
+        "n": 10
+      }
+    },
+    "4H_EMA": {
+      "12h": {
+        "accuracy": 0.6,
+        "correct": 6,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.4,
+        "correct": 4,
+        "n": 10
+      }
+    },
+    "ALWAYS_DOWN": {
+      "12h": {
+        "accuracy": 1.0,
+        "correct": 10,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.8,
+        "correct": 8,
+        "n": 10
+      }
+    },
+    "ALWAYS_UP": {
+      "12h": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.2,
+        "correct": 2,
+        "n": 10
+      }
+    },
+    "EMA": {
+      "12h": {
+        "accuracy": 0.7,
+        "correct": 7,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.5,
+        "correct": 5,
+        "n": 10
+      }
+    },
+    "OPPOSITE_EMA": {
+      "12h": {
+        "accuracy": 0.3,
+        "correct": 3,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.5,
+        "correct": 5,
+        "n": 10
+      }
+    },
+    "OPPOSITE_PRIOR4": {
+      "12h": {
+        "accuracy": 1.0,
+        "correct": 10,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.8,
+        "correct": 8,
+        "n": 10
+      }
+    },
+    "PRIOR4_PRICE": {
+      "12h": {
+        "accuracy": 0.0,
+        "correct": 0,
+        "n": 10
+      },
+      "4h": {
+        "accuracy": 0.2,
+        "correct": 2,
+        "n": 10
+      }
+    },
+    "PULLBACK": {
+      "12h": {
+        "accuracy": 0.5,
+        "correct": 1,
+        "n": 2
+      },
+      "4h": {
+        "accuracy": 0.5,
+        "correct": 1,
+        "n": 2
+      }
+    }
+  },
+  "direction_flips": 2,
+  "ema_by_alignment": {
+    "ALIGNED": {
+      "12": {
+        "accuracy": 0.8571428571428571,
+        "correct": 6,
+        "n": 7
+      },
+      "4": {
+        "accuracy": 0.5714285714285714,
+        "correct": 4,
+        "n": 7
+      }
+    },
+    "MIXED_OR_NEUTRAL": {
+      "12": {
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "n": 3
+      },
+      "4": {
+        "accuracy": 0.3333333333333333,
+        "correct": 1,
+        "n": 3
+      }
+    }
+  },
+  "freeze": "ab36cb15fbd53c688f63467266a3d629651786ba0a88515d451d4c51493ba05f",
+  "independent_time_clusters": 1,
+  "missing_from_common": [],
+  "movements": {
+    "12": {
+      "DOWN": 10
+    },
+    "4": {
+      "DOWN": 8,
+      "UP": 2
+    }
+  },
+  "not_trade_return": true,
+  "oi_cvd_status": "NOT_CAPTURED",
+  "order_authorized": false,
+  "planned_symbols": 10,
+  "score_status": "NOT_CAPTURED",
+  "symbols": [
+    {
+      "adverse12_pct": 1.8633540372670954,
+      "adverse4_pct": 1.8633540372670954,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "UP",
+      "symbol": "ADAUSDT",
+      "wave_candidates": 2,
+      "wave_touches12": 2,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 1.6209476309226867,
+      "adverse4_pct": 1.531884574278597,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "UP",
+      "symbol": "AVAXUSDT",
+      "wave_candidates": 1,
+      "wave_touches12": 0,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 0.16163499548995652,
+      "adverse4_pct": 0.16163499548995652,
+      "base_direction": "DOWN",
+      "group": "MIXED_OR_NEUTRAL",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "BTCUSDT",
+      "wave_candidates": 4,
+      "wave_touches12": 4,
+      "wave_touches4": 2
+    },
+    {
+      "adverse12_pct": 0.3427592116538092,
+      "adverse4_pct": 0.3427592116538092,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "DOGEUSDT",
+      "wave_candidates": 1,
+      "wave_touches12": 1,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 4.254596224177131,
+      "adverse4_pct": 1.3708362162696441,
+      "base_direction": "UP",
+      "group": "MIXED_OR_NEUTRAL",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "ETHUSDT",
+      "wave_candidates": 3,
+      "wave_touches12": 2,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 0.9654807565137036,
+      "adverse4_pct": 0.6348366618172285,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "LINKUSDT",
+      "wave_candidates": 2,
+      "wave_touches12": 2,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 3.903095558546432,
+      "adverse4_pct": 1.5149525654072238,
+      "base_direction": "UP",
+      "group": "MIXED_OR_NEUTRAL",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "SOLUSDT",
+      "wave_candidates": 3,
+      "wave_touches12": 2,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 11.09524102690389,
+      "adverse4_pct": 7.301606846025965,
+      "base_direction": "UP",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "STRKUSDT",
+      "wave_candidates": 2,
+      "wave_touches12": 2,
+      "wave_touches4": 1
+    },
+    {
+      "adverse12_pct": 1.8435654197243467,
+      "adverse4_pct": 1.2708072310721352,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "SUIUSDT",
+      "wave_candidates": 3,
+      "wave_touches12": 2,
+      "wave_touches4": 0
+    },
+    {
+      "adverse12_pct": 0.6661337596589378,
+      "adverse4_pct": 0.23980815347721673,
+      "base_direction": "DOWN",
+      "group": "ALIGNED",
+      "movement12": "DOWN",
+      "movement4": "DOWN",
+      "symbol": "XRPUSDT",
+      "wave_candidates": 1,
+      "wave_touches12": 1,
+      "wave_touches4": 0
+    }
+  ],
+  "used_in_score": false,
+  "version": "5.57",
+  "warning": "Post-outcome descriptive analysis of one shared market time cluster. No independent superiority, score calibration or trade win rate claim.",
+  "waves_all": {
+    "candidates": 22,
+    "new_touch_after4": 15,
+    "touch12": 18,
+    "touch4": 3
+  },
+  "waves_by_frame_direction": {
+    "1D/DOWN": {
+      "candidates": 2,
+      "new_touch_after4": 0,
+      "touch12": 0,
+      "touch4": 0
+    },
+    "1D/UP": {
+      "candidates": 4,
+      "new_touch_after4": 2,
+      "touch12": 2,
+      "touch4": 0
+    },
+    "1H/DOWN": {
+      "candidates": 1,
+      "new_touch_after4": 0,
+      "touch12": 1,
+      "touch4": 1
+    },
+    "1H/UP": {
+      "candidates": 8,
+      "new_touch_after4": 7,
+      "touch12": 8,
+      "touch4": 1
+    },
+    "4H/DOWN": {
+      "candidates": 0,
+      "new_touch_after4": 0,
+      "touch12": 0,
+      "touch4": 0
+    },
+    "4H/UP": {
+      "candidates": 7,
+      "new_touch_after4": 6,
+      "touch12": 7,
+      "touch4": 1
+    }
+  }
+}
