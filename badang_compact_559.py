@@ -32,7 +32,8 @@ CSS = """
 JS = r"""
 // 5.59: display only; same validated rank and existing candidate decision.
 function compactEscape559(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function compactPrice559(v){return typeof v==='number'&&Number.isFinite(v)&&v>0?v.toLocaleString('en-US',{maximumSignificantDigits:12}):'미확인';}
+function compactPrice559(v){if(typeof v!=='number'||!Number.isFinite(v)||v<=0)return '미확인';const opts=v>=1000?{maximumFractionDigits:2}:v>=1?{maximumFractionDigits:4}:v>=.01?{maximumFractionDigits:6}:v>=.0001?{maximumFractionDigits:8}:{maximumSignificantDigits:7};return v.toLocaleString('en-US',opts);}
+function compactRange559(lo,hi){const a=compactPrice559(lo),b=compactPrice559(hi);return a!==b?a+' ~ '+b:String(lo)+' ~ '+String(hi);}
 function compactSupportData559(x){
  const r=levelData538(x);
  if(!r||x.exchange!=='bitget'||!Number.isSafeInteger(x.analysis_as_of_ms))return null;
@@ -63,12 +64,12 @@ function compactSupport559(x){
   const overlap=g.zones.some(q=>q.ordinal!==z.ordinal&&Math.max(q.low,z.low)<=Math.min(q.high,z.high));
   const known=z.pivot_frames.length?z.pivot_frames.map(t=>tf[t]+'봉').join('·')+' 저점':'저점 근거 부족';
   const hits=z.max_separate_reactions?tf[z.reaction_count_frame]+'봉 반응 '+z.max_separate_reactions+'회':'별도 반응 없음';
-  return '<div class="compact-row"><span class="compact-order">'+z.ordinal+'차</span><span class="compact-price">'+esc(p(z.low))+' ~ '+esc(p(z.high))+'</span><span class="compact-grade '+(good?'strong':caution?'caution':'')+'">'+esc(grade)+'</span><span class="compact-evidence">'+esc(known+' · '+hits+' · 거리 '+distance)+(overlap?' · 다른 가격대와 겹침':'')+'</span></div>';
+  return '<div class="compact-row"><span class="compact-order">'+z.ordinal+'차</span><span class="compact-price">'+esc(compactRange559(z.low,z.high))+'</span><span class="compact-grade '+(good?'strong':caution?'caution':'')+'">'+esc(grade)+'</span><span class="compact-evidence">'+esc(known+' · '+hits+' · 거리 '+distance)+(overlap?' · 다른 가격대와 겹침':'')+'</span></div>';
  }).join('');
  const strong=g.has_strong?'':'<p class="compact-risk">강한 지지 근거 미확인</p>';
  const n=g.zones.length<3?'<p class="compact-note">나머지 차수는 확인된 가격대 없음</p>':'';
  const coverage=r.complete_coverage?'':'<p class="compact-risk">일부 시간봉 자료 부족 · 강한 지지로 판정하지 않음</p>';
- return '<div class="compact-support">'+head+'<p class="compact-reference">USDT · '+esc(tf[r.reference_frame])+'봉 '+esc(stamp)+' 마감 · 기준 '+esc(p(r.reference_price))+'</p>'+strong+coverage+rows+n+'<p class="compact-note">'+esc(tf[r.reference_frame])+'봉이 구간 하단 아래 마감하면 해당 지지 근거 재검토. 차수는 가격대 순서, 강도는 과거 확정봉 근거이며 실제 매수 신호가 아니에요.</p></div>';
+ return '<div class="compact-support">'+head+'<p class="compact-reference">USDT · '+esc(tf[r.reference_frame])+'봉 '+esc(stamp)+' 마감 · 기준 '+esc(p(r.reference_price))+'</p>'+strong+coverage+rows+n+'<p class="compact-note">'+esc(tf[r.reference_frame])+'봉이 구간 하단 아래 마감하면 해당 지지 근거 재검토. 가격은 표시용 반올림 · 차수는 가격대 순서 · 강도는 과거 근거로 매수 신호가 아니에요.</p></div>';
 }
 function compactSummary559(x){
  const ready=ready524(x),c=combined524(x),a=x.summary_audit_521||{},loc=a.price_location_522||{},esc=compactEscape559;
