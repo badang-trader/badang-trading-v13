@@ -1,0 +1,1121 @@
+{
+  "bands": 4706,
+  "coverage": {
+    "A/ADAUSDT/scalp": {
+      "bands": 213,
+      "missing": {},
+      "windows": 36
+    },
+    "A/ADAUSDT/swing": {
+      "bands": 69,
+      "missing": {},
+      "windows": 6
+    },
+    "A/AVAXUSDT/scalp": {
+      "bands": 212,
+      "missing": {},
+      "windows": 36
+    },
+    "A/AVAXUSDT/swing": {
+      "bands": 81,
+      "missing": {},
+      "windows": 6
+    },
+    "A/BTCUSDT/scalp": {
+      "bands": 213,
+      "missing": {},
+      "windows": 36
+    },
+    "A/BTCUSDT/swing": {
+      "bands": 75,
+      "missing": {},
+      "windows": 6
+    },
+    "A/DOGEUSDT/scalp": {
+      "bands": 211,
+      "missing": {},
+      "windows": 36
+    },
+    "A/DOGEUSDT/swing": {
+      "bands": 74,
+      "missing": {},
+      "windows": 6
+    },
+    "A/ETHUSDT/scalp": {
+      "bands": 216,
+      "missing": {},
+      "windows": 36
+    },
+    "A/ETHUSDT/swing": {
+      "bands": 78,
+      "missing": {},
+      "windows": 6
+    },
+    "A/LINKUSDT/scalp": {
+      "bands": 211,
+      "missing": {},
+      "windows": 36
+    },
+    "A/LINKUSDT/swing": {
+      "bands": 78,
+      "missing": {},
+      "windows": 6
+    },
+    "A/SOLUSDT/scalp": {
+      "bands": 212,
+      "missing": {},
+      "windows": 36
+    },
+    "A/SOLUSDT/swing": {
+      "bands": 75,
+      "missing": {},
+      "windows": 6
+    },
+    "A/STRKUSDT/scalp": {
+      "bands": 202,
+      "missing": {},
+      "windows": 36
+    },
+    "A/STRKUSDT/swing": {
+      "bands": 70,
+      "missing": {},
+      "windows": 6
+    },
+    "A/SUIUSDT/scalp": {
+      "bands": 214,
+      "missing": {},
+      "windows": 36
+    },
+    "A/SUIUSDT/swing": {
+      "bands": 71,
+      "missing": {},
+      "windows": 6
+    },
+    "A/XRPUSDT/scalp": {
+      "bands": 215,
+      "missing": {},
+      "windows": 36
+    },
+    "A/XRPUSDT/swing": {
+      "bands": 72,
+      "missing": {},
+      "windows": 6
+    },
+    "B/ADAUSDT/scalp": {
+      "bands": 143,
+      "missing": {},
+      "windows": 24
+    },
+    "B/ADAUSDT/swing": {
+      "bands": 46,
+      "missing": {},
+      "windows": 4
+    },
+    "B/AVAXUSDT/scalp": {
+      "bands": 140,
+      "missing": {},
+      "windows": 24
+    },
+    "B/AVAXUSDT/swing": {
+      "bands": 46,
+      "missing": {},
+      "windows": 4
+    },
+    "B/BTCUSDT/scalp": {
+      "bands": 138,
+      "missing": {},
+      "windows": 24
+    },
+    "B/BTCUSDT/swing": {
+      "bands": 44,
+      "missing": {},
+      "windows": 4
+    },
+    "B/DOGEUSDT/scalp": {
+      "bands": 144,
+      "missing": {},
+      "windows": 24
+    },
+    "B/DOGEUSDT/swing": {
+      "bands": 47,
+      "missing": {},
+      "windows": 4
+    },
+    "B/ETHUSDT/scalp": {
+      "bands": 139,
+      "missing": {},
+      "windows": 24
+    },
+    "B/ETHUSDT/swing": {
+      "bands": 45,
+      "missing": {},
+      "windows": 4
+    },
+    "B/LINKUSDT/scalp": {
+      "bands": 143,
+      "missing": {},
+      "windows": 24
+    },
+    "B/LINKUSDT/swing": {
+      "bands": 39,
+      "missing": {},
+      "windows": 4
+    },
+    "B/SOLUSDT/scalp": {
+      "bands": 142,
+      "missing": {},
+      "windows": 24
+    },
+    "B/SOLUSDT/swing": {
+      "bands": 47,
+      "missing": {},
+      "windows": 4
+    },
+    "B/STRKUSDT/scalp": {
+      "bands": 130,
+      "missing": {},
+      "windows": 24
+    },
+    "B/STRKUSDT/swing": {
+      "bands": 44,
+      "missing": {},
+      "windows": 4
+    },
+    "B/SUIUSDT/scalp": {
+      "bands": 142,
+      "missing": {},
+      "windows": 24
+    },
+    "B/SUIUSDT/swing": {
+      "bands": 41,
+      "missing": {},
+      "windows": 4
+    },
+    "B/XRPUSDT/scalp": {
+      "bands": 135,
+      "missing": {},
+      "windows": 24
+    },
+    "B/XRPUSDT/swing": {
+      "bands": 49,
+      "missing": {},
+      "windows": 4
+    }
+  },
+  "fetch_errors": {},
+  "protocol": {
+    "analysis_delay_bars": 1,
+    "baseline_rank_blob": "5cf48098b50fbb1889c7bd339eed83c39af31870",
+    "frames": {
+      "scalp": [
+        "5m",
+        "15m",
+        "30m",
+        "1H"
+      ],
+      "swing": [
+        "1H",
+        "4H",
+        "1D"
+      ]
+    },
+    "history_bars": 260,
+    "no_live_score_change": true,
+    "no_order": true,
+    "no_probability": true,
+    "no_trade_return": true,
+    "outcome": "first future contact; one full base bar buffer, earlier contact/gap excluded separately; gap across not rebound; evaluate contact close plus fixed follow bars; break takes precedence; rebound >=0.5 frozen ATR favorable close from near edge and final expected side; weaker hold/inside/untouched separate",
+    "periods": {
+      "A": [
+        1797724800000,
+        1797984000000
+      ],
+      "B": [
+        1798588800000,
+        1798761600000
+      ]
+    },
+    "plan": {
+      "scalp": [
+        24,
+        12,
+        6
+      ],
+      "swing": [
+        12,
+        7,
+        4
+      ]
+    },
+    "same_zone_comparison": "old and corrected rank on identical new price ladder with exact closed input",
+    "source": "Bitget USDT perpetual historical OHLCV",
+    "strata": "mode,side,group,grade; fixed distance <1,1-3,>=3 ATR; width and overlap retained; time clusters, no pooling correlated bands as independent trials",
+    "study": "fixed historical diagnostic; not prospective or independent of all prior project research",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "STRKUSDT",
+      "XRPUSDT",
+      "SUIUSDT",
+      "DOGEUSDT",
+      "AVAXUSDT",
+      "ADAUSDT",
+      "LINKUSDT"
+    ],
+    "threshold_fit": false,
+    "version": "5.60"
+  },
+  "records_sha256": "ffc2ff77078f582ee646039d16d37be575ddd4b1d64cff6a1fc1f93da36f97af",
+  "source_sha256": "2adbaa3f2f04cefdf9470dd861b7152412482466db63dbfa2fc703dfe33e439f",
+  "sources": 120,
+  "summary": {
+    "counts": {
+      "scalp/RESISTANCE/paths/1_TO_3/BASIC": {
+        "BEFORE_WINDOW": 9,
+        "BREAK_CLOSE": 37,
+        "REBOUND_HELD": 24,
+        "UNTOUCHED": 79,
+        "contact_time_clusters": 33
+      },
+      "scalp/RESISTANCE/paths/1_TO_3/LIMITED": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 42,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 16,
+        "UNTOUCHED": 58,
+        "contact_time_clusters": 27
+      },
+      "scalp/RESISTANCE/paths/1_TO_3/RECHECK": {
+        "BREAK_CLOSE": 21,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 31,
+        "contact_time_clusters": 16
+      },
+      "scalp/RESISTANCE/paths/1_TO_3/STRONG": {
+        "BEFORE_WINDOW": 5,
+        "BREAK_CLOSE": 62,
+        "REBOUND_HELD": 18,
+        "UNTOUCHED": 110,
+        "contact_time_clusters": 30
+      },
+      "scalp/RESISTANCE/paths/1_TO_3/WATCH": {
+        "BEFORE_WINDOW": 5,
+        "BREAK_CLOSE": 51,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 18,
+        "UNTOUCHED": 86,
+        "contact_time_clusters": 31
+      },
+      "scalp/RESISTANCE/paths/BASIC": {
+        "BEFORE_WINDOW": 30,
+        "BREAK_CLOSE": 63,
+        "INSIDE_END": 3,
+        "REBOUND_HELD": 33,
+        "UNTOUCHED": 207,
+        "contact_time_clusters": 37
+      },
+      "scalp/RESISTANCE/paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 12,
+        "contact_time_clusters": 0
+      },
+      "scalp/RESISTANCE/paths/GE3/BASIC": {
+        "BREAK_CLOSE": 4,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 8,
+        "UNTOUCHED": 110,
+        "contact_time_clusters": 9
+      },
+      "scalp/RESISTANCE/paths/GE3/LIMITED": {
+        "BREAK_CLOSE": 8,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 144,
+        "contact_time_clusters": 6
+      },
+      "scalp/RESISTANCE/paths/GE3/RECHECK": {
+        "BREAK_CLOSE": 4,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 54,
+        "contact_time_clusters": 6
+      },
+      "scalp/RESISTANCE/paths/GE3/STRONG": {
+        "BREAK_CLOSE": 14,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 8,
+        "UNTOUCHED": 179,
+        "contact_time_clusters": 16
+      },
+      "scalp/RESISTANCE/paths/GE3/WATCH": {
+        "BREAK_CLOSE": 21,
+        "REBOUND_HELD": 12,
+        "UNTOUCHED": 171,
+        "contact_time_clusters": 14
+      },
+      "scalp/RESISTANCE/paths/LIMITED": {
+        "BEFORE_WINDOW": 26,
+        "BREAK_CLOSE": 72,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 24,
+        "UNTOUCHED": 219,
+        "contact_time_clusters": 33
+      },
+      "scalp/RESISTANCE/paths/LT1/BASIC": {
+        "BEFORE_WINDOW": 21,
+        "BREAK_CLOSE": 22,
+        "INSIDE_END": 2,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 18,
+        "contact_time_clusters": 16
+      },
+      "scalp/RESISTANCE/paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 12,
+        "contact_time_clusters": 0
+      },
+      "scalp/RESISTANCE/paths/LT1/LIMITED": {
+        "BEFORE_WINDOW": 24,
+        "BREAK_CLOSE": 22,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 17,
+        "contact_time_clusters": 16
+      },
+      "scalp/RESISTANCE/paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 14,
+        "BREAK_CLOSE": 7,
+        "UNTOUCHED": 5,
+        "contact_time_clusters": 5
+      },
+      "scalp/RESISTANCE/paths/LT1/STRONG": {
+        "BEFORE_WINDOW": 47,
+        "BREAK_CLOSE": 14,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 11,
+        "UNTOUCHED": 20,
+        "contact_time_clusters": 18
+      },
+      "scalp/RESISTANCE/paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 19,
+        "BREAK_CLOSE": 16,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 17,
+        "contact_time_clusters": 16
+      },
+      "scalp/RESISTANCE/paths/RECHECK": {
+        "BEFORE_WINDOW": 14,
+        "BREAK_CLOSE": 32,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 90,
+        "contact_time_clusters": 21
+      },
+      "scalp/RESISTANCE/paths/STRONG": {
+        "BEFORE_WINDOW": 52,
+        "BREAK_CLOSE": 90,
+        "INSIDE_END": 2,
+        "REBOUND_HELD": 37,
+        "UNTOUCHED": 309,
+        "contact_time_clusters": 41
+      },
+      "scalp/RESISTANCE/paths/WATCH": {
+        "BEFORE_WINDOW": 24,
+        "BREAK_CLOSE": 88,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 35,
+        "UNTOUCHED": 274,
+        "contact_time_clusters": 38
+      },
+      "scalp/SUPPORT/paths/1_TO_3/BASIC": {
+        "BEFORE_WINDOW": 12,
+        "BREAK_CLOSE": 46,
+        "INSIDE_END": 5,
+        "REBOUND_HELD": 17,
+        "UNTOUCHED": 81,
+        "contact_time_clusters": 27
+      },
+      "scalp/SUPPORT/paths/1_TO_3/LIMITED": {
+        "BREAK_CLOSE": 21,
+        "REBOUND_HELD": 12,
+        "UNTOUCHED": 48,
+        "contact_time_clusters": 20
+      },
+      "scalp/SUPPORT/paths/1_TO_3/RECHECK": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 10,
+        "REBOUND_HELD": 8,
+        "UNTOUCHED": 28,
+        "contact_time_clusters": 17
+      },
+      "scalp/SUPPORT/paths/1_TO_3/STRONG": {
+        "BEFORE_WINDOW": 8,
+        "BREAK_CLOSE": 72,
+        "HELD_WEAK": 2,
+        "INSIDE_END": 7,
+        "REBOUND_HELD": 25,
+        "UNTOUCHED": 123,
+        "contact_time_clusters": 33
+      },
+      "scalp/SUPPORT/paths/1_TO_3/WATCH": {
+        "BEFORE_WINDOW": 9,
+        "BREAK_CLOSE": 44,
+        "INSIDE_END": 3,
+        "REBOUND_HELD": 13,
+        "UNTOUCHED": 91,
+        "contact_time_clusters": 23
+      },
+      "scalp/SUPPORT/paths/BASIC": {
+        "BEFORE_WINDOW": 31,
+        "BREAK_CLOSE": 70,
+        "INSIDE_END": 6,
+        "REBOUND_HELD": 33,
+        "UNTOUCHED": 253,
+        "contact_time_clusters": 40
+      },
+      "scalp/SUPPORT/paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 8,
+        "contact_time_clusters": 0
+      },
+      "scalp/SUPPORT/paths/GE3/BASIC": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 10,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 162,
+        "contact_time_clusters": 9
+      },
+      "scalp/SUPPORT/paths/GE3/LIMITED": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 12,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 103,
+        "contact_time_clusters": 6
+      },
+      "scalp/SUPPORT/paths/GE3/RECHECK": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 3,
+        "UNTOUCHED": 56,
+        "contact_time_clusters": 2
+      },
+      "scalp/SUPPORT/paths/GE3/STRONG": {
+        "BEFORE_WINDOW": 10,
+        "BREAK_CLOSE": 19,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 140,
+        "contact_time_clusters": 13
+      },
+      "scalp/SUPPORT/paths/GE3/WATCH": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 22,
+        "REBOUND_HELD": 8,
+        "UNTOUCHED": 222,
+        "contact_time_clusters": 14
+      },
+      "scalp/SUPPORT/paths/LIMITED": {
+        "BEFORE_WINDOW": 36,
+        "BREAK_CLOSE": 51,
+        "REBOUND_HELD": 21,
+        "UNTOUCHED": 168,
+        "contact_time_clusters": 32
+      },
+      "scalp/SUPPORT/paths/LT1/BASIC": {
+        "BEFORE_WINDOW": 16,
+        "BREAK_CLOSE": 14,
+        "REBOUND_HELD": 12,
+        "UNTOUCHED": 10,
+        "contact_time_clusters": 15
+      },
+      "scalp/SUPPORT/paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 8,
+        "contact_time_clusters": 0
+      },
+      "scalp/SUPPORT/paths/LT1/LIMITED": {
+        "BEFORE_WINDOW": 30,
+        "BREAK_CLOSE": 18,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 17,
+        "contact_time_clusters": 18
+      },
+      "scalp/SUPPORT/paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 9,
+        "BREAK_CLOSE": 11,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 7,
+        "contact_time_clusters": 11
+      },
+      "scalp/SUPPORT/paths/LT1/STRONG": {
+        "BEFORE_WINDOW": 33,
+        "BREAK_CLOSE": 19,
+        "INSIDE_END": 2,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 10,
+        "contact_time_clusters": 17
+      },
+      "scalp/SUPPORT/paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 23,
+        "BREAK_CLOSE": 14,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 8,
+        "contact_time_clusters": 13
+      },
+      "scalp/SUPPORT/paths/RECHECK": {
+        "BEFORE_WINDOW": 15,
+        "BREAK_CLOSE": 24,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 14,
+        "UNTOUCHED": 91,
+        "contact_time_clusters": 28
+      },
+      "scalp/SUPPORT/paths/STRONG": {
+        "BEFORE_WINDOW": 51,
+        "BREAK_CLOSE": 110,
+        "HELD_WEAK": 2,
+        "INSIDE_END": 9,
+        "REBOUND_HELD": 34,
+        "UNTOUCHED": 273,
+        "contact_time_clusters": 38
+      },
+      "scalp/SUPPORT/paths/WATCH": {
+        "BEFORE_WINDOW": 38,
+        "BREAK_CLOSE": 80,
+        "INSIDE_END": 3,
+        "REBOUND_HELD": 28,
+        "UNTOUCHED": 321,
+        "contact_time_clusters": 33
+      },
+      "swing/RESISTANCE/nearby_paths/1_TO_3/BASIC": {
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 31,
+        "contact_time_clusters": 4
+      },
+      "swing/RESISTANCE/nearby_paths/1_TO_3/LIMITED": {
+        "BEFORE_WINDOW": 3,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 8,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/nearby_paths/1_TO_3/RECHECK": {
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 4,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/nearby_paths/1_TO_3/STRONG": {
+        "BEFORE_WINDOW": 2,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 10,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/nearby_paths/1_TO_3/WATCH": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 2,
+        "REBOUND_HELD": 3,
+        "UNTOUCHED": 20,
+        "contact_time_clusters": 4
+      },
+      "swing/RESISTANCE/nearby_paths/BASIC": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 9,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 84,
+        "contact_time_clusters": 5
+      },
+      "swing/RESISTANCE/nearby_paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/nearby_paths/GE3/BASIC": {
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 50,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/nearby_paths/GE3/LIMITED": {
+        "UNTOUCHED": 23,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/nearby_paths/GE3/RECHECK": {
+        "UNTOUCHED": 8,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/nearby_paths/GE3/STRONG": {
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 41,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/nearby_paths/GE3/WATCH": {
+        "BREAK_CLOSE": 1,
+        "UNTOUCHED": 46,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/nearby_paths/LIMITED": {
+        "BEFORE_WINDOW": 8,
+        "BREAK_CLOSE": 7,
+        "INSIDE_END": 1,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 33,
+        "contact_time_clusters": 4
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/BASIC": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 3,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/LIMITED": {
+        "BEFORE_WINDOW": 5,
+        "BREAK_CLOSE": 7,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/STRONG": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 2,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/nearby_paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 3,
+        "UNTOUCHED": 1,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/nearby_paths/RECHECK": {
+        "BEFORE_WINDOW": 1,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 14,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/nearby_paths/STRONG": {
+        "BEFORE_WINDOW": 8,
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 3,
+        "UNTOUCHED": 53,
+        "contact_time_clusters": 6
+      },
+      "swing/RESISTANCE/nearby_paths/WATCH": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 4,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 67,
+        "contact_time_clusters": 5
+      },
+      "swing/RESISTANCE/paths/1_TO_3/BASIC": {
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 15,
+        "contact_time_clusters": 4
+      },
+      "swing/RESISTANCE/paths/1_TO_3/LIMITED": {
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 4,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/paths/1_TO_3/STRONG": {
+        "BEFORE_WINDOW": 2,
+        "UNTOUCHED": 9,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/1_TO_3/WATCH": {
+        "BREAK_CLOSE": 2,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 10,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/paths/BASIC": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 82,
+        "contact_time_clusters": 5
+      },
+      "swing/RESISTANCE/paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 2,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/GE3/BASIC": {
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 65,
+        "contact_time_clusters": 1
+      },
+      "swing/RESISTANCE/paths/GE3/LIMITED": {
+        "UNTOUCHED": 29,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/GE3/RECHECK": {
+        "UNTOUCHED": 5,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/GE3/STRONG": {
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 48,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/paths/GE3/WATCH": {
+        "UNTOUCHED": 44,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/LIMITED": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 36,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/paths/LT1/BASIC": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 2,
+        "contact_time_clusters": 0
+      },
+      "swing/RESISTANCE/paths/LT1/LIMITED": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 3,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/paths/LT1/STRONG": {
+        "BEFORE_WINDOW": 6,
+        "BREAK_CLOSE": 2,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 3,
+        "contact_time_clusters": 3
+      },
+      "swing/RESISTANCE/paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 3,
+        "UNTOUCHED": 1,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/paths/RECHECK": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 7,
+        "contact_time_clusters": 2
+      },
+      "swing/RESISTANCE/paths/STRONG": {
+        "BEFORE_WINDOW": 8,
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 60,
+        "contact_time_clusters": 5
+      },
+      "swing/RESISTANCE/paths/WATCH": {
+        "BEFORE_WINDOW": 3,
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 55,
+        "contact_time_clusters": 3
+      },
+      "swing/SUPPORT/nearby_paths/1_TO_3/BASIC": {
+        "BREAK_CLOSE": 11,
+        "REBOUND_HELD": 9,
+        "UNTOUCHED": 9,
+        "contact_time_clusters": 5
+      },
+      "swing/SUPPORT/nearby_paths/1_TO_3/LIMITED": {
+        "BREAK_CLOSE": 2,
+        "HELD_WEAK": 2,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 9,
+        "contact_time_clusters": 6
+      },
+      "swing/SUPPORT/nearby_paths/1_TO_3/RECHECK": {
+        "BREAK_CLOSE": 2,
+        "UNTOUCHED": 4,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/1_TO_3/STRONG": {
+        "BREAK_CLOSE": 3,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 7,
+        "contact_time_clusters": 2
+      },
+      "swing/SUPPORT/nearby_paths/1_TO_3/WATCH": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 5,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 6,
+        "contact_time_clusters": 7
+      },
+      "swing/SUPPORT/nearby_paths/BASIC": {
+        "BREAK_CLOSE": 13,
+        "REBOUND_HELD": 14,
+        "UNTOUCHED": 28,
+        "contact_time_clusters": 7
+      },
+      "swing/SUPPORT/nearby_paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/nearby_paths/GE3/BASIC": {
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 19,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/GE3/LIMITED": {
+        "UNTOUCHED": 27,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/nearby_paths/GE3/RECHECK": {
+        "UNTOUCHED": 11,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/nearby_paths/GE3/STRONG": {
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "UNTOUCHED": 38,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/GE3/WATCH": {
+        "UNTOUCHED": 75,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/nearby_paths/LIMITED": {
+        "BREAK_CLOSE": 8,
+        "HELD_WEAK": 3,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 37,
+        "contact_time_clusters": 6
+      },
+      "swing/SUPPORT/nearby_paths/LT1/BASIC": {
+        "BREAK_CLOSE": 2,
+        "REBOUND_HELD": 4,
+        "contact_time_clusters": 3
+      },
+      "swing/SUPPORT/nearby_paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/nearby_paths/LT1/LIMITED": {
+        "BREAK_CLOSE": 6,
+        "HELD_WEAK": 1,
+        "UNTOUCHED": 1,
+        "contact_time_clusters": 4
+      },
+      "swing/SUPPORT/nearby_paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 1,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/LT1/STRONG": {
+        "BREAK_CLOSE": 4,
+        "REBOUND_HELD": 3,
+        "UNTOUCHED": 3,
+        "contact_time_clusters": 4
+      },
+      "swing/SUPPORT/nearby_paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 1,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/RECHECK": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 3,
+        "UNTOUCHED": 15,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/nearby_paths/STRONG": {
+        "BREAK_CLOSE": 8,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 48,
+        "contact_time_clusters": 7
+      },
+      "swing/SUPPORT/nearby_paths/WATCH": {
+        "BEFORE_WINDOW": 4,
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 4,
+        "UNTOUCHED": 81,
+        "contact_time_clusters": 7
+      },
+      "swing/SUPPORT/paths/1_TO_3/BASIC": {
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 3,
+        "contact_time_clusters": 4
+      },
+      "swing/SUPPORT/paths/1_TO_3/LIMITED": {
+        "BREAK_CLOSE": 1,
+        "HELD_WEAK": 2,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 5,
+        "contact_time_clusters": 4
+      },
+      "swing/SUPPORT/paths/1_TO_3/RECHECK": {
+        "BREAK_CLOSE": 6,
+        "UNTOUCHED": 6,
+        "contact_time_clusters": 2
+      },
+      "swing/SUPPORT/paths/1_TO_3/STRONG": {
+        "BREAK_CLOSE": 2,
+        "UNTOUCHED": 7,
+        "contact_time_clusters": 2
+      },
+      "swing/SUPPORT/paths/1_TO_3/WATCH": {
+        "REBOUND_HELD": 5,
+        "UNTOUCHED": 1,
+        "contact_time_clusters": 5
+      },
+      "swing/SUPPORT/paths/BASIC": {
+        "BREAK_CLOSE": 7,
+        "HELD_WEAK": 1,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 31,
+        "contact_time_clusters": 6
+      },
+      "swing/SUPPORT/paths/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/GE3/BASIC": {
+        "UNTOUCHED": 28,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/GE3/LIMITED": {
+        "UNTOUCHED": 18,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/GE3/RECHECK": {
+        "BREAK_CLOSE": 1,
+        "UNTOUCHED": 6,
+        "contact_time_clusters": 1
+      },
+      "swing/SUPPORT/paths/GE3/STRONG": {
+        "UNTOUCHED": 34,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/GE3/WATCH": {
+        "UNTOUCHED": 106,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/LIMITED": {
+        "BEFORE_WINDOW": 4,
+        "BREAK_CLOSE": 10,
+        "HELD_WEAK": 2,
+        "REBOUND_HELD": 2,
+        "UNTOUCHED": 23,
+        "contact_time_clusters": 6
+      },
+      "swing/SUPPORT/paths/LT1/BASIC": {
+        "BREAK_CLOSE": 1,
+        "HELD_WEAK": 1,
+        "REBOUND_HELD": 2,
+        "contact_time_clusters": 4
+      },
+      "swing/SUPPORT/paths/LT1/CONTACT": {
+        "NOT_EXPECTED_SIDE": 1,
+        "contact_time_clusters": 0
+      },
+      "swing/SUPPORT/paths/LT1/LIMITED": {
+        "BEFORE_WINDOW": 4,
+        "BREAK_CLOSE": 9,
+        "contact_time_clusters": 5
+      },
+      "swing/SUPPORT/paths/LT1/RECHECK": {
+        "BEFORE_WINDOW": 7,
+        "BREAK_CLOSE": 2,
+        "contact_time_clusters": 2
+      },
+      "swing/SUPPORT/paths/LT1/STRONG": {
+        "BREAK_CLOSE": 4,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 2,
+        "contact_time_clusters": 5
+      },
+      "swing/SUPPORT/paths/LT1/WATCH": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 1,
+        "contact_time_clusters": 2
+      },
+      "swing/SUPPORT/paths/RECHECK": {
+        "BEFORE_WINDOW": 7,
+        "BREAK_CLOSE": 9,
+        "UNTOUCHED": 12,
+        "contact_time_clusters": 3
+      },
+      "swing/SUPPORT/paths/STRONG": {
+        "BREAK_CLOSE": 6,
+        "REBOUND_HELD": 7,
+        "UNTOUCHED": 43,
+        "contact_time_clusters": 6
+      },
+      "swing/SUPPORT/paths/WATCH": {
+        "BEFORE_WINDOW": 2,
+        "BREAK_CLOSE": 1,
+        "REBOUND_HELD": 6,
+        "UNTOUCHED": 107,
+        "contact_time_clusters": 5
+      }
+    },
+    "grade_changes": {
+      "scalp/RESISTANCE/paths/STRONG->RECHECK/BEFORE_WINDOW": 8,
+      "scalp/RESISTANCE/paths/STRONG->RECHECK/BREAK_CLOSE": 19,
+      "scalp/RESISTANCE/paths/STRONG->RECHECK/REBOUND_HELD": 2,
+      "scalp/RESISTANCE/paths/STRONG->RECHECK/UNTOUCHED": 37,
+      "scalp/RESISTANCE/paths/STRONG->WATCH/BREAK_CLOSE": 2,
+      "scalp/RESISTANCE/paths/STRONG->WATCH/UNTOUCHED": 1,
+      "scalp/RESISTANCE/paths/WATCH->RECHECK/BEFORE_WINDOW": 2,
+      "scalp/RESISTANCE/paths/WATCH->RECHECK/BREAK_CLOSE": 5,
+      "scalp/RESISTANCE/paths/WATCH->RECHECK/REBOUND_HELD": 2,
+      "scalp/RESISTANCE/paths/WATCH->RECHECK/UNTOUCHED": 12,
+      "scalp/SUPPORT/paths/STRONG->RECHECK/BEFORE_WINDOW": 5,
+      "scalp/SUPPORT/paths/STRONG->RECHECK/BREAK_CLOSE": 15,
+      "scalp/SUPPORT/paths/STRONG->RECHECK/INSIDE_END": 1,
+      "scalp/SUPPORT/paths/STRONG->RECHECK/REBOUND_HELD": 4,
+      "scalp/SUPPORT/paths/STRONG->RECHECK/UNTOUCHED": 36,
+      "scalp/SUPPORT/paths/STRONG->WATCH/BEFORE_WINDOW": 2,
+      "scalp/SUPPORT/paths/STRONG->WATCH/BREAK_CLOSE": 2,
+      "scalp/SUPPORT/paths/STRONG->WATCH/UNTOUCHED": 1,
+      "scalp/SUPPORT/paths/WATCH->RECHECK/BEFORE_WINDOW": 4,
+      "scalp/SUPPORT/paths/WATCH->RECHECK/BREAK_CLOSE": 4,
+      "scalp/SUPPORT/paths/WATCH->RECHECK/REBOUND_HELD": 2,
+      "scalp/SUPPORT/paths/WATCH->RECHECK/UNTOUCHED": 4,
+      "swing/RESISTANCE/nearby_paths/STRONG->RECHECK/UNTOUCHED": 1,
+      "swing/RESISTANCE/nearby_paths/WATCH->RECHECK/REBOUND_HELD": 1,
+      "swing/RESISTANCE/nearby_paths/WATCH->RECHECK/UNTOUCHED": 4,
+      "swing/RESISTANCE/paths/STRONG->RECHECK/UNTOUCHED": 3,
+      "swing/RESISTANCE/paths/WATCH->RECHECK/UNTOUCHED": 3,
+      "swing/SUPPORT/nearby_paths/STRONG->RECHECK/UNTOUCHED": 3,
+      "swing/SUPPORT/nearby_paths/WATCH->RECHECK/BEFORE_WINDOW": 1,
+      "swing/SUPPORT/nearby_paths/WATCH->RECHECK/UNTOUCHED": 4,
+      "swing/SUPPORT/paths/STRONG->RECHECK/BEFORE_WINDOW": 2,
+      "swing/SUPPORT/paths/STRONG->RECHECK/UNTOUCHED": 1,
+      "swing/SUPPORT/paths/WATCH->RECHECK/BEFORE_WINDOW": 2,
+      "swing/SUPPORT/paths/WATCH->RECHECK/UNTOUCHED": 1
+    },
+    "no_independent_event_count_claim": true,
+    "overlapping_bands": {
+      "scalp/RESISTANCE/paths": 8,
+      "scalp/SUPPORT/paths": 22
+    }
+  }
+}
