@@ -1,0 +1,50 @@
+name: BADANG 5.59 compact support UI
+on:
+  push:
+    branches: [badang-514-validation-ui-bridge]
+    paths:
+      - 'badang_compact_559.py'
+      - 'badang_dashboard.py'
+      - 'test_compact_559.py'
+      - 'check_live_compact_559.py'
+      - '.github/workflows/badang-compact-559.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BADANG_TRADING_ENABLED: 'false'
+      DATABASE_URL: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m unittest -v test_compact_559 test_swing_context_555 test_wave_validity_553 test_swing_score_freeze_558
+  live_read_only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DATABASE_URL: ''
+      BADANG_TRADING_ENABLED: 'false'
+      BADANG_OI_COLLECTOR_TOKEN: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -r requirements.txt
+      - run: python check_live_compact_559.py

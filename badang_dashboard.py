@@ -1,5 +1,6 @@
 """BADANG Trading v1.7.2 read-only dashboard. No DB or order execution."""
-from flask import Blueprint, Response
+from flask import Blueprint, Response, request
+from badang_compact_559 import compact_html
 
 badang_dashboard = Blueprint('badang_dashboard', __name__)
 
@@ -1238,3 +1239,12 @@ $('search').addEventListener('submit',event=>{
 @badang_dashboard.get('/dashboard')
 def dashboard():
     return Response(HTML, mimetype='text/html; charset=utf-8', headers={'Cache-Control': 'no-store'})
+
+
+@badang_dashboard.after_app_request
+def compact_analysis_pages_559(response):
+    # Presentation only: preserve the pinned analysis app and all API payloads.
+    kind = {'home': 'root', 'badang_dashboard.dashboard': 'dashboard'}.get(request.endpoint)
+    if kind and response.status_code == 200 and response.mimetype == 'text/html' and not response.direct_passthrough:
+        response.set_data(compact_html(response.get_data(as_text=True), kind))
+    return response
